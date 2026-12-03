@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert any unit instantly. Length, area, volume, temperature, mass and currency, free, fast and accurate.">
+    <meta name="theme-color" content="#333a56">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icon/favicon.png">
+    <link rel="apple-touch-icon" href="./icon/apple-touch-icon.png">
+
+    <!-- Icon & Animation Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- Project Stylesheets -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/mediaquery.css">
+
+    <title>Metric Conversion — Convert Any Unit Instantly</title>
+
+    <!-- Fallback if JavaScript is disabled -->
+    <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- =====================================================================
+         LANDING PAGE ENHANCEMENTS (Scoped to index.html)
+         ===================================================================== -->
+    <style id="landing-enhancements">
+      /* ---------- Hero Section (60fps GPU-composited) ---------- */
+      body.mc-page .homeheader {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        isolation: isolate;
+        min-height: calc(100vh - 70px);
+        min-height: calc(100svh - 70px);
+        background-attachment: scroll;
+        animation: none !important;
+      }
+
+      body.mc-page .homeheader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 56px 56px;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+        mask-image: radial-gradient(ellipse at center, #000 25%, transparent 75%);
+      }
+
+      body.mc-page .homeheader::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 32%;
+        z-index: 0;
+        pointer-events: none;
+        background: linear-gradient(to top, rgba(10, 14, 35, 0.6), transparent);
+      }
+
+      .hero-aurora {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        will-change: transform;
+        transform: translate3d(
+          calc(var(--px, 0) * var(--d, 40) * 1px),
+          calc(var(--py, 0) * var(--d, 40) * 1px + var(--sy, 0) * var(--s, -0.1) * 1px),
+          0
+        );
+      }
+
+      .orb-a {
+        width: min(52vw, 640px);
+        aspect-ratio: 1;
+        top: -14%;
+        left: -10%;
+        --d: -38;
+        --s: -0.12;
+        background: radial-gradient(circle, rgba(138, 162, 255, 0.55), rgba(138, 162, 255, 0) 65%);
+        animation: mc-orb 16s ease-in-out infinite alternate;
+      }
+
+      .orb-b {
+        width: min(46vw, 560px);
+        aspect-ratio: 1;
+        top: 8%;
+        right: -12%;
+        --d: 46;
+        --s: -0.2;
+        background: radial-gradient(circle, rgba(167, 139, 250, 0.5), rgba(167, 139, 250, 0) 65%);
+        animation: mc-orb 19s ease-in-out infinite alternate-reverse;
+      }
+
+      .orb-c {
+        width: min(40vw, 480px);
+        aspect-ratio: 1;
+        bottom: -18%;
+        left: 34%;
+        --d: -24;
+        --s: -0.06;
+        background: radial-gradient(circle, rgba(94, 234, 212, 0.35), rgba(94, 234, 212, 0) 65%);
+        animation: mc-orb 22s ease-in-out infinite alternate;
+      }
+
+      .hero-float {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        will-change: transform;
+        transform: translate3d(
+          calc(var(--px, 0) * var(--d, 30) * 1px),
+          calc(var(--py, 0) * var(--d, 30) * 1px),
+          0
+        );
+      }
+
+      .hero-float span {
+        display: block;
+        padding: 10px 16px;
+        border-radius: 16px;
+        white-space: nowrap;
+        font-size: 0.85rem;
+        color: #dfe6ff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+        animation: lp-floaty 7s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      .hero-float b {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .hf-1 { top: 22%; left: 6%; --d: -34; }
+      .hf-2 { top: 30%; right: 6%; --d: 30; }
+      .hf-2 span { animation-delay: -2s; }
+      .hf-3 { bottom: 22%; left: 10%; --d: 22; }
+      .hf-3 span { animation-delay: -4s; }
+      .hf-4 { bottom: 17%; right: 9%; --d: -28; }
+      .hf-4 span { animation-delay: -1s; }
+
+      body.mc-page .hero-section {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding: 70px 20px 110px;
+      }
+
+      body.mc-page .hero-section .hero-content {
+        position: relative;
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+        padding: clamp(32px, 5vw, 64px) clamp(22px, 4vw, 60px);
+        border-radius: 36px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        backdrop-filter: blur(20px) saturate(150%);
+        box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        animation: none !important;
+      }
+
+      body.mc-page .hero-section .hero-content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 35%, rgba(138, 162, 255, 0.45) 100%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      body.mc-page .hero-section .hero-content h1 {
+        margin: 0;
+        font-size: clamp(2.3rem, 6vw, 4.4rem);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: #fff;
+        text-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+      }
+
+      body.mc-page .hero-section .hero-content h1 span {
+        background: linear-gradient(100deg, #b9c7ff 0%, #8aa2ff 30%, #c4b5fd 60%, #5eead4 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: mc-shine 7s linear infinite;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+
+      body.mc-page .hero-section .hero-content p {
+        max-width: 620px;
+        margin: 24px auto 0;
+        font-size: clamp(1rem, 1.7vw, 1.2rem);
+        font-weight: 300;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .hero-content > a[data-aos] {
+        display: inline-block;
+      }
+
+      body.mc-page .hero-section .button44.type1 {
+        width: auto;
+        min-width: 200px;
+        height: 56px;
+        margin: 34px 0 0;
+        padding: 0 36px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        background: linear-gradient(120deg, #5b72e6 0%, #7a67f0 55%, #5b72e6 100%);
+        background-size: 200% 100%;
+        box-shadow: 0 14px 40px -10px rgba(122, 103, 240, 0.85), 0 0 60px -12px rgba(138, 162, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), background-position 0.6s var(--mc-ease);
+        will-change: transform;
+      }
+
+      body.mc-page .hero-section .button44.type1::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        left: 0;
+        top: 0;
+        width: auto;
+        height: auto;
+        border-radius: inherit;
+        visibility: visible;
+        z-index: -1;
+        transform: none;
+        background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+        background-size: 250% 100%;
+        background-position: 150% 0;
+        transition: background-position 0.9s var(--mc-ease);
+      }
+
+      body.mc-page .hero-section .button44.type1:hover {
+        transform: translateY(-4px) scale(1.03);
+        background-position: 100% 0;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 22px 54px -10px rgba(122, 103, 240, 0.95), 0 0 80px -8px rgba(138, 162, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+
+      body.mc-page .hero-section .button44.type1:hover::after {
+        visibility: visible;
+        transform: none;
+        background-position: -50% 0;
+      }
+
+      body.mc-page .hero-section .button44.type1:active {
+        transform: translateY(-1px) scale(0.99);
+      }
+
+      body.mc-page .hero-section .button44 .btn-txt,
+      body.mc-page .hero-section .button44:hover .btn-txt {
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      body.mc-page .hero-section .button44 svg {
+        width: 18px;
+        height: 18px;
+        margin-left: 10px;
+        stroke-width: 2.4;
+        transition: transform 0.35s var(--mc-ease);
+      }
+
+      body.mc-page .hero-section .button44:hover svg {
+        transform: translateX(5px);
+      }
+
+      .hero-chips {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .hero-chips li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #dfe6ff;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        transition: transform 0.35s var(--mc-ease), background 0.35s, border-color 0.35s;
+      }
+
+      .hero-chips li:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+
+      .hero-chips svg {
+        width: 15px;
+        height: 15px;
+        color: var(--mc-accent-3);
+        stroke-width: 2.8;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        z-index: 3;
+        bottom: 26px;
+        left: 50%;
+        margin-left: -13px;
+        width: 26px;
+        height: 42px;
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        border-radius: 20px;
+        transition: border-color 0.3s, transform 0.3s var(--mc-ease);
+      }
+
+      .hero-scroll:hover {
+        border-color: #fff;
+        transform: translateY(3px);
+      }
+
+      .hero-scroll span {
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 4px;
+        height: 8px;
+        margin-left: -2px;
+        border-radius: 2px;
+        background: #fff;
+        animation: lp-wheel 1.8s ease-in-out infinite;
+        will-change: transform, opacity;
+      }
+
+      /* ---------- Section 1: "Why Our Converter?" Bento Grid ---------- */
+      body.mc-page .sec1 {
+        max-width: 100%;
+        margin: 110px auto 0;
+        padding: 0;
+        scroll-margin-top: 90px;
+      }
+
+      body.mc-page .sec1 .box1 {
+        position: relative;
+        overflow: hidden;
+        width: min(1120px, 92%);
+        height: auto;
+        padding: clamp(28px, 5vw, 60px) clamp(18px, 4vw, 56px);
+        border-radius: 36px;
+        text-align: center;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.62));
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(18px);
+        box-shadow: 0 40px 90px -40px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      }
+
+      body.mc-page .sec1 .box1::before {
+        content: "";
+        position: absolute;
+        top: -160px;
+        right: -120px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(138, 162, 255, 0.28), transparent 65%);
+      }
+
+      body.mc-page .sec1 .box1::after {
+        content: "";
+        position: absolute;
+        bottom: -180px;
+        left: -120px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(167, 139, 250, 0.20), transparent 65%);
+      }
+
+      body.mc-page .box1 .view {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      body.mc-page .box1 .view > .block {
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+      }
+
+      body.mc-page .box1 .view > .block:nth-child(2),
+      body.mc-page .box1 .view > .block:nth-child(3) {
+        grid-column: span 3;
+      }
+
+      body.mc-page .box1 .view > .block:first-child,
+      body.mc-page .box1 .view > .block:last-child {
+        grid-column: 1 / -1;
+      }
+
+      body.mc-page .box1 .view h1 {
+        margin: 0 0 14px;
+        text-align: center;
+        font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        background: linear-gradient(135deg, #333a56 0%, #52658f 55%, #7b8fe0 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      body.mc-page .box1 .hdg1 {
+        position: relative;
+        overflow: hidden;
+        flex: 1;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 28px 26px 26px;
+        text-align: left;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(51, 58, 86, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 40px -26px rgba(51, 58, 86, 0.5);
+        transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.45s var(--mc-ease);
+        will-change: transform;
+      }
+
+      body.mc-page .box1 .hdg1 .mc-icon-tile {
+        margin-bottom: 16px;
+      }
+
+      body.mc-page .box1 .hdg1:hover {
+        transform: translateY(-8px);
+        border-color: rgba(138, 162, 255, 0.55);
+        box-shadow: 0 0 0 1px rgba(138, 162, 255, 0.35), 0 30px 60px -22px rgba(82, 101, 143, 0.6), 0 0 44px -10px rgba(138, 162, 255, 0.5);
+      }
+
+      body.mc-page .box1 .hdg1 h2 {
+        margin: 0 0 8px;
+        padding: 0;
+        text-align: left;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--mc-navy);
+      }
+
+      body.mc-page .box1 .hdg1 p {
+        text-align: left;
+        font-size: 0.96rem;
+        line-height: 1.7;
+        color: var(--mc-muted);
+      }
+
+      body.mc-page .box1 .hdg1 :is(h2, p, .mc-icon-tile),
+      body.mc-page .hdg2 .a :is(h3, p, .mc-icon-tile),
+      body.mc-page .container :is(.card, .card1, .card2, .card11) :is(h2, p, .mc-icon-tile) {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* CTA Button in Section 1 */
+      body.mc-page .box1 .view .block button {
+        align-self: center;
+        width: auto;
+        margin: 14px 0 0;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        background: var(--mc-grad-brand);
+        box-shadow: 0 16px 38px -12px rgba(91, 114, 230, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease);
+        will-change: transform;
+      }
+
+      body.mc-page .box1 .view .block button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 24px 50px -12px rgba(91, 114, 230, 0.95), 0 0 40px -6px rgba(167, 139, 250, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+
+      body.mc-page .box1 .view .block button:active {
+        transform: translateY(-1px);
+      }
+
+      body.mc-page .box1 .view .block button a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 34px;
+        color: #fff;
+        font-size: 1.05rem;
+        font-weight: 600;
+        list-style: none;
+        text-decoration: none;
+      }
+
+      body.mc-page .box1 .view .block button i {
+        transition: transform 0.35s var(--mc-ease);
+      }
+
+      body.mc-page .box1 .view .block button:hover i {
+        transform: translateX(6px);
+      }
+
+      body.mc-page .box1 .view .block button i:hover {
+        padding-left: 0;
+      }
+
+      /* ---------- Section Headings ---------- */
+      body.mc-page .sec2H,
+      body.mc-page .sec2H1 {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: clamp(14px, 3vw, 30px);
+        width: min(1120px, 92%);
+        margin: 110px auto 0;
+        text-align: center;
+        font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #333a56 0%, #52658f 55%, #7b8fe0 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      body.mc-page .sec2H::before,
+      body.mc-page .sec2H1::before {
+        content: "";
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, rgba(82, 101, 143, 0.6));
+      }
+
+      body.mc-page .sec2H::after,
+      body.mc-page .sec2H1::after {
+        content: "";
+        display: block;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, rgba(82, 101, 143, 0.6), transparent);
+      }
+
+      /* ---------- Section 2: "How it Works" ---------- */
+      body.mc-page .sec2 {
+        margin-top: 44px;
+      }
+
+      body.mc-page .hdg2 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: stretch;
+        width: min(1120px, 92%);
+        height: auto;
+        margin: 0 auto;
+      }
+
+      body.mc-page .hdg2 .a {
+        position: relative;
+        overflow: hidden;
+        width: auto;
+        height: auto;
+        padding: 44px 30px 34px;
+        text-align: left;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(51, 58, 86, 0.08);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 50px -26px rgba(51, 58, 86, 0.45);
+        transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.45s var(--mc-ease);
+        will-change: transform;
+      }
+
+      body.mc-page .hdg2 .a .mc-icon-tile {
+        margin-bottom: 16px;
+      }
+
+      body.mc-page .hdg2 .a:hover {
+        transform: translateY(-8px);
+        border-color: rgba(138, 162, 255, 0.55);
+        box-shadow: 0 0 0 1px rgba(138, 162, 255, 0.32), 0 34px 70px -24px rgba(82, 101, 143, 0.6), 0 0 46px -10px rgba(138, 162, 255, 0.5);
+      }
+
+      body.mc-page .hdg2 .a::after {
+        content: "";
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        bottom: 0;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--mc-grad);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.5s var(--mc-ease);
+      }
+
+      body.mc-page .hdg2 .a:hover::after {
+        transform: scaleX(1);
+      }
+
+      body.mc-page .hdg2 .a .step-no {
+        position: absolute;
+        top: 14px;
+        right: 22px;
+        z-index: 1;
+        font-size: 4.2rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(82, 101, 143, 0.24);
+        transition: -webkit-text-stroke-color 0.4s;
+      }
+
+      body.mc-page .hdg2 .a:hover .step-no {
+        -webkit-text-stroke-color: rgba(138, 162, 255, 0.7);
+      }
+
+      body.mc-page .hdg2 .a h3 {
+        margin: 0;
+        padding: 0;
+        text-align: left;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--mc-navy);
+      }
+
+      body.mc-page .hdg2 .a p {
+        width: 100%;
+        margin: 12px 0 0;
+        text-align: left;
+        font-size: 0.98rem;
+        line-height: 1.75;
+        color: var(--mc-muted);
+      }
+
+      /* ---------- Feature Cards ---------- */
+      body.mc-page .container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        width: min(1120px, 92%);
+        margin: 110px auto 0;
+        padding: 0;
+      }
+
+      body.mc-page .container > .block1,
+      body.mc-page .container > .block3 {
+        display: flex;
+      }
+
+      body.mc-page .container :is(.card, .card1, .card2, .card11) {
+        position: relative;
+        overflow: hidden;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        width: auto;
+        height: auto;
+        min-height: 250px;
+        margin: 0;
+        padding: 32px;
+        border-radius: 28px;
+        background-attachment: scroll;
+        box-shadow: 0 24px 60px -30px rgba(28, 33, 64, 0.8);
+        transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease);
+        will-change: transform;
+      }
+
+      body.mc-page .container :is(.card, .card1, .card2, .card11)::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(138, 162, 255, 0.12) 40%, rgba(167, 139, 250, 0.45));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+
+      body.mc-page .container :is(.card, .card1, .card2, .card11):hover {
+        transform: translateY(-8px);
+        box-shadow: 0 36px 80px -24px rgba(138, 162, 255, 0.55), 0 0 0 1px rgba(138, 162, 255, 0.45), 0 0 60px -14px rgba(167, 139, 250, 0.6);
+      }
+
+      body.mc-page .container :is(.card, .card1, .card2, .card11) .mc-icon-tile {
+        align-self: flex-start;
+        margin-bottom: auto;
+        color: #cdd7ff;
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      body.mc-page .container :is(.card, .card1, .card2, .card11) h2 {
+        padding: 0;
+        margin: 0 0 8px;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
+      }
+
+      body.mc-page .container :is(.card, .card1, .card2, .card11) p {
+        padding: 0;
+        font-size: 0.98rem;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      /* ---------- Demo Tool Dashboard ---------- */
+      body.mc-page .boss {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: min(1120px, 92%);
+        margin: 40px auto 0;
+        padding: clamp(40px, 7vw, 84px) clamp(16px, 4vw, 48px);
+        border-radius: 36px;
+        background: linear-gradient(135deg, #1f2447 0%, #2b3260 50%, #1d2342 100%);
+        box-shadow: 0 40px 90px -30px rgba(28, 33, 64, 0.75);
+      }
+
+      body.mc-page .boss::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 560px;
+        height: 560px;
+        top: -200px;
+        left: -140px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(138, 162, 255, 0.6), transparent 65%);
+        animation: mc-orb 14s ease-in-out infinite alternate;
+      }
+
+      body.mc-page .boss::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 520px;
+        height: 520px;
+        bottom: -200px;
+        right: -120px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(167, 139, 250, 0.55), rgba(94, 234, 212, 0.18) 45%, transparent 68%);
+        animation: mc-orb 18s ease-in-out infinite alternate-reverse;
+      }
+
+      body.mc-page .boss .car {
+        position: relative;
+        width: min(760px, 100%);
+        height: auto;
+        margin: 0;
+        padding: clamp(52px, 6vw, 60px) clamp(20px, 3.4vw, 36px) clamp(22px, 3.4vw, 36px);
+        border-radius: 28px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+        border: 1px solid rgba(255, 255, 255, 0.20);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        backdrop-filter: blur(20px) saturate(160%);
+        box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      }
+
+      body.mc-page .boss .car::before {
+        content: "";
+        position: absolute;
+        top: 22px;
+        left: 26px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff5f57;
+        box-shadow: 18px 0 0 #febc2e, 36px 0 0 #28c840;
+        opacity: 0.9;
+      }
+
+      body.mc-page .car #heading1 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: #fff;
+      }
+
+      body.mc-page .car #heading1::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--mc-accent-3);
+        animation: mc-pulse 2s infinite;
+      }
+
+      body.mc-page .car .contentt {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: clamp(10px, 2vw, 22px);
+        width: 100%;
+        margin: 26px 0 0;
+        padding: clamp(16px, 2.6vw, 26px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      body.mc-page .car .contentt1 {
+        display: block;
+        text-align: left;
+      }
+
+      body.mc-page .car .contentt1:nth-child(2) {
+        text-align: center;
+      }
+
+      body.mc-page .car .contentt1 br {
+        display: none;
+      }
+
+      body.mc-page .car .contentt1 label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        color: #aebaf0;
+      }
+
+      body.mc-page .car .contentt1 h1 {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        margin: 0;
+        border-radius: 50%;
+        font-size: 1.4rem;
+        line-height: 1;
+        color: #fff;
+        background: linear-gradient(135deg, #8aa2ff, #a78bfa);
+        box-shadow: 0 10px 26px -6px rgba(138, 162, 255, 0.75);
+      }
+
+      body.mc-page .car .contentt .contentt2 {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 14px 16px;
+        font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+        color: #fff;
+        caret-color: var(--mc-accent);
+        background: rgba(9, 13, 34, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        outline: none;
+        -moz-appearance: textfield;
+        appearance: textfield;
+        transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      }
+
+      body.mc-page .car .contentt .contentt2::-webkit-outer-spin-button,
+      body.mc-page .car .contentt .contentt2::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      body.mc-page .car .contentt .contentt2:hover {
+        border-color: rgba(138, 162, 255, 0.55);
+      }
+
+      body.mc-page .car .contentt .contentt2:focus {
+        border-color: var(--mc-accent);
+        background: rgba(9, 13, 34, 0.72);
+        animation: lp-ring 2.4s ease-in-out infinite;
+      }
+
+      .demo-presets {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      body.mc-page .demo-presets button {
+        width: auto;
+        margin: 0;
+        padding: 9px 18px;
+        cursor: pointer;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #dbe3ff;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        transition: transform 0.35s var(--mc-ease), background 0.3s, border-color 0.3s, color 0.3s, box-shadow 0.3s;
+      }
+
+      body.mc-page .demo-presets button:hover {
+        transform: translateY(-3px);
+        color: #fff;
+        background: rgba(138, 162, 255, 0.22);
+        border-color: rgba(138, 162, 255, 0.65);
+      }
+
+      body.mc-page .demo-presets button:active {
+        transform: translateY(-1px);
+      }
+
+      body.mc-page .demo-presets button.is-active {
+        color: #fff;
+        border-color: transparent;
+        background: var(--mc-grad-brand);
+        box-shadow: 0 10px 26px -8px rgba(122, 103, 240, 0.9);
+      }
+
+      .demo-result {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 22px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: rgba(9, 13, 34, 0.45);
+        border: 1px dashed rgba(255, 255, 255, 0.22);
+      }
+
+      .demo-result span {
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #aebaf0;
+      }
+
+      .demo-result strong {
+        display: inline-block;
+        font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+        font-weight: 700;
+        background: linear-gradient(90deg, #fff, #b9c7ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      .demo-result strong.pop {
+        animation: lp-pop 0.35s var(--mc-ease);
+      }
+
+      /* ---------- Landing Keyframes ---------- */
+      @keyframes lp-floaty {
+        0%, 100% { transform: translate3d(0, 0, 0); }
+        50% { transform: translate3d(0, -14px, 0); }
+      }
+
+      @keyframes lp-wheel {
+        0% { opacity: 0; transform: translate3d(0, 0, 0); }
+        30% { opacity: 1; }
+        100% { opacity: 0; transform: translate3d(0, 14px, 0); }
+      }
+
+      @keyframes lp-pop {
+        0% { transform: scale(0.94); opacity: 0.5; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      @keyframes lp-ring {
+        0%, 100% { box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.22), 0 0 28px rgba(138, 162, 255, 0.30); }
+        50% { box-shadow: 0 0 0 7px rgba(138, 162, 255, 0.12), 0 0 40px rgba(167, 139, 250, 0.40); }
+      }
+
+      /* ---------- Responsive Overrides (Overrides Legacy mediaquery.css) ---------- */
+      @media (max-width: 1180px) {
+        .hero-float { display: none; }
+      }
+
+      @media (max-width: 960px) {
+        body.mc-page .box1 .view {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        body.mc-page .box1 .view > .block:nth-child(n) {
+          grid-column: auto;
+        }
+        body.mc-page .box1 .view > .block:first-child,
+        body.mc-page .box1 .view > .block:last-child,
+        body.mc-page .box1 .view > .block:nth-child(6) {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 860px) {
+        body.mc-page .hdg2 {
+          grid-template-columns: 1fr;
+        }
+        body.mc-page .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body.mc-page .box1 .view {
+          grid-template-columns: 1fr;
+        }
+        body.mc-page .box1 .view > .block:nth-child(n) {
+          grid-column: 1 / -1;
+        }
+        body.mc-page .car .contentt {
+          grid-template-columns: 1fr;
+        }
+        body.mc-page .car .contentt1:nth-child(2) {
+          justify-self: center;
+        }
+        body.mc-page .hero-section {
+          padding: 50px 16px 100px;
+        }
+        body.mc-page .hero-section .hero-content {
+          border-radius: 26px;
+        }
+        body.mc-page .hero-section .button44.type1 {
+          width: 100%;
+        }
+        .hero-content > a[data-aos] {
+          display: block;
+        }
+      }
+
+      @media (max-height: 640px) {
+        .hero-scroll { display: none; }
+      }
+
+      /* ---------- Reduced Motion ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        .hero-orb,
+        .hero-float span,
+        .hero-scroll span,
+        body.mc-page .hero-section .hero-content h1 span,
+        body.mc-page .boss::before,
+        body.mc-page .boss::after,
+        body.mc-page .car #heading1::before,
+        body.mc-page .car .contentt .contentt2:focus {
+          animation: none !important;
+        }
+        body.mc-page .box1 .hdg1:hover,
+        body.mc-page .hdg2 .a:hover,
+        body.mc-page .container :is(.card, .card1, .card2, .card11):hover {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="mc-page">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-watcher"></div>
+
+    <!-- Navbar -->
+    <nav>
+      <div class="navbar">
+        <i class='bx bx-menu' aria-label="Open menu"></i>
+        <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+        <div class="nav-links">
+          <div class="sidebar-logo">
+            <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+            <i class='bx bx-x' aria-label="Close menu"></i>
+          </div>
+          <ul class="links">
+            <li>
+              <a href="./calculations.html">Calculations</a>
+              <i class='bx bxs-chevron-down bhindi tomato'></i>
+              <ul class="faraz bottle">
+                <li><a href="./area.html">Area</a></li>
+                <li><a href="./length.html">Length</a></li>
+                <li><a href="./volume.html">Volume</a></li>
+                <li><a href="./temperature.html">Temperature</a></li>
+                <li><a href="./mass.html">Mass</a></li>
+                <li><a href="./currency.html">Currency</a></li>
+              </ul>
+            </li>
+            <li><a href="./history.html">History</a></li>
+            <li><a href="./articles.html">Articles</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./faq.html">FAQs</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <button type="button" id="getAppBtn" class="get-app-btn" aria-label="Install Metric Conversion App">
+          <i data-lucide="download"></i>
+          <span>Get App</span>
+        </button>
+      </div>
+    </nav>
+    <!-- End of Navbar -->
+
+    <!-- Header -->
+    <header class="homeheader">
+      <div class="hero-aurora" aria-hidden="true">
+        <span class="hero-orb orb-a"></span>
+        <span class="hero-orb orb-b"></span>
+        <span class="hero-orb orb-c"></span>
+      </div>
+      <div class="hero-float hf-1" aria-hidden="true"><span><b>1 km</b> = 0.62 mi</span></div>
+      <div class="hero-float hf-2" aria-hidden="true"><span><b>100 °C</b> = 212 °F</span></div>
+      <div class="hero-float hf-3" aria-hidden="true"><span><b>1 kg</b> = 2.20 lb</span></div>
+      <div class="hero-float hf-4" aria-hidden="true"><span><b>1 L</b> = 0.26 gal</span></div>
+
+      <div class="hero-section">
+        <div class="hero-content" data-aos="zoom-in" data-aos-duration="850">
+          <span class="mc-badge" data-aos="fade-up" data-aos-delay="100">
+            <span class="dot"></span>Free online unit converter
+          </span>
+          <h1 data-aos="fade-up" data-aos-delay="150">Convert Any Unit,<br><span>Anywhere—Instantly!</span></h1>
+          <p data-aos="fade-up" data-aos-delay="250">Whether it's kilometers to miles or grams to ounces, our easy-to-use tool lets you convert any metric effortlessly.</p>
+          <a href="./calculations.html" data-aos="fade-up" data-aos-delay="350">
+            <button type="button" class="button44 type1">
+              <span class="btn-txt">Convert</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </a>
+          <ul class="hero-chips" data-aos="fade-up" data-aos-delay="450">
+            <li><i data-lucide="check"></i>100% Free</li>
+            <li><i data-lucide="check"></i>Instant results</li>
+            <li><i data-lucide="check"></i>Mobile-friendly</li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#why-us" aria-label="Scroll to features"><span></span></a>
+    </header>
+    <!-- End of Header -->
+
+    <!-- Section 1: Why Our Converter -->
+    <section class="sec1" id="why-us">
+      <div class="box1" data-aos="fade-in">
+        <div class="view">
+          <div class="block" data-aos="fade-up">
+            <h1>Why Our Converter?</h1>
+          </div>
+          <div class="block" data-aos="fade-up">
+            <div class="hdg1 fx-spotlight">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="layers"></i></span>
+              <h2>Wide range of Units:</h2>
+              <p>Convert length, weight, volume, temperature, and more.</p>
+            </div>
+          </div>
+          <div class="block" data-aos="fade-up" data-aos-delay="100">
+            <div class="hdg1 fx-spotlight">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="mouse-pointer-click"></i></span>
+              <h2>Simple Interface:</h2>
+              <p>No complicated menus or options—just input your value and get an instant result.</p>
+            </div>
+          </div>
+          <div class="block" data-aos="fade-up">
+            <div class="hdg1 fx-spotlight">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="gift"></i></span>
+              <h2>100% Free:</h2>
+              <p>Use the converter anytime, anywhere, with no subscription required.</p>
+            </div>
+          </div>
+          <div class="block" data-aos="fade-up" data-aos-delay="100">
+            <div class="hdg1 fx-spotlight">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="target"></i></span>
+              <h2>Accurate Results:</h2>
+              <p>Get precise conversions using trusted formulas and standards.</p>
+            </div>
+          </div>
+          <div class="block" data-aos="fade-up" data-aos-delay="200">
+            <div class="hdg1 fx-spotlight">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+              <h2>Mobile-Friendly:</h2>
+              <p>Perfect for on-the-go conversions while traveling, cooking, or learning.</p>
+            </div>
+          </div>
+          <div class="block" data-aos="fade-up">
+            <button type="button">
+              <a href="./calculations.html">Start Using the Tool <i class='bx bxs-chevron-right'></i></a>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- End of Section 1 -->
+
+    <!-- Section 2: How it Works -->
+    <div class="block" data-aos="fade-up">
+      <h1 class="sec2H">How it Works</h1>
+    </div>
+    <div class="block">
+      <section class="sec2">
+        <div class="hdg2">
+          <div class="a fx-spotlight" data-aos="fade-up">
+            <span class="step-no" aria-hidden="true">01</span>
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="keyboard"></i></span>
+            <h3>User Input</h3>
+            <p>Metric conversion websites allow users to input measurements like length, weight, or temperature and instantly convert them between systems. They are useful for professionals, and travelers needing quick, accurate results.</p>
+          </div>
+          <div class="a fx-spotlight" data-aos="fade-up" data-aos-delay="100">
+            <span class="step-no" aria-hidden="true">02</span>
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="cpu"></i></span>
+            <h3>Automated Process</h3>
+            <p>After inputting the values, the tool uses predefined algorithms and conversion factors to calculate the result. It applies the appropriate mathematical formula to convert between units, such as multiplying or dividing by a constant factor.</p>
+          </div>
+          <div class="a fx-spotlight" data-aos="fade-up" data-aos-delay="200">
+            <span class="step-no" aria-hidden="true">03</span>
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="badge-check"></i></span>
+            <h3>Accurate Output</h3>
+            <p>Metric conversion tools ensure precision by relying on standard conversion factors that are universally accepted. Whether converting distance, weight, or temperature, the tool delivers accurate and consistent results.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- End of Section 2 -->
+
+    <!-- Feature Cards -->
+    <div class="container">
+      <div class="block1" data-aos="fade-up">
+        <div class="card fx-spotlight">
+          <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="zap"></i></span>
+          <h2>Accuracy & Speed:</h2>
+          <p>Get fast and accurate conversions across hundreds of units.</p>
+        </div>
+      </div>
+      <div class="block3" data-aos="fade-up" data-aos-delay="100">
+        <div class="card1 fx-spotlight">
+          <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="arrow-left-right"></i></span>
+          <h2>Versatile Conversion Types:</h2>
+          <p>Convert between lengths, weights, temperatures and volumes.</p>
+        </div>
+      </div>
+      <div class="block1" data-aos="fade-up">
+        <div class="card2 fx-spotlight">
+          <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+          <h2>Mobile-Friendly:</h2>
+          <p>Access it anytime, anywhere, in whatever place on any device.</p>
+        </div>
+      </div>
+      <div class="block3" data-aos="fade-up" data-aos-delay="100">
+        <div class="card11 fx-spotlight">
+          <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="sliders-horizontal"></i></span>
+          <h2>Custom Units:</h2>
+          <p>Support for custom unit for the definitions and conversions.</p>
+        </div>
+      </div>
+    </div>
+    <!-- End of Feature Cards -->
+
+    <!-- Demo Tool -->
+    <div class="block" data-aos="fade-up">
+      <h1 class="sec2H1">Our Demo Tool</h1>
+    </div>
+    <div class="block" data-aos="zoom-in">
+      <div class="boss">
+        <div class="car">
+          <h1 id="heading1">Unit Converter</h1>
+          <div class="contentt">
+            <div class="contentt1">
+              <label for="feet">Feet</label><br>
+              <input type="number" value="1" id="feet" class="contentt2" step="any" inputmode="decimal">
+            </div>
+            <div class="contentt1">
+              <h1>=</h1>
+            </div>
+            <div class="contentt1">
+              <label for="inch">Inches</label><br>
+              <input type="number" value="12" id="inch" class="contentt2" step="any" inputmode="decimal">
+            </div>
+          </div>
+
+          <div class="demo-presets" role="group" aria-label="Quick values in feet">
+            <button type="button" data-ft="1">1 ft</button>
+            <button type="button" data-ft="5">5 ft</button>
+            <button type="button" data-ft="10">10 ft</button>
+            <button type="button" data-ft="100">100 ft</button>
+          </div>
+          <div class="demo-result" aria-live="polite">
+            <span>Result</span>
+            <strong id="demoResult">1 ft = 12 in</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End of Demo Tool -->
+
+    <!-- Footer -->
+    <footer class="mainfooter69">
+      <section class="topfooter69">
+        <div class="logobox69" data-aos="fade-up">
+          <h1 class="logotitle">Metric Conversion</h1>
+          <p>"Convert units effortlessly with our accurate metric converter."</p>
+        </div>
+
+        <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="labelfear69">Quick Links</h3>
+          <ul class="menubox6969">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./calculations.html">Calculations</a></li>
+            <li><a href="./faq.html">FAQs</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="labelfear69">Contact</h3>
+          <ul class="menubox6969">
+            <li><a href="#">Karachi, Pakistan</a></li>
+            <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+            <li><a href="tel:+923302199842">+92 3302199842</a></li>
+          </ul>
+        </div>
+
+        <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="labelfear69">Newsletter</h3>
+          <p class="newslettermessage">
+            Subscribe to our newsletter to get
+            your news, update, and special offers
+          </p>
+          <form class="inputbox69">
+            <input
+              class="emailinput69 redgreen"
+              placeholder="Enter your email"
+              type="email"
+              name="email"
+              pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+              required
+            >
+            <button class="sendbtn69" type="submit" aria-label="Subscribe">
+              <i class='bx bxs-send'></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="bottomfooter">
+        <p class="copyrighttxt69">© 2026 Metric Conversion. All Rights Reserved.</p>
+        <div class="socialmedia">
+          <ul class="hell">
+            <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+            <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+            <li><a href="#" aria-label="GitHub"><i class="fab fa-github icon"></i></a></li>
+          </ul>
+        </div>
+      </section>
+    </footer>
+    <!-- End of Footer -->
+
+    <!-- Icon + Animation Libraries -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Shared Site Script (Security, Navbar, PWA Install, Lucide, AOS, Spotlight, Toast) -->
+    <script src="./javascript/script.js"></script>
+
+    <!-- Landing-Specific 60fps Parallax & Demo Converter -->
+    <script>
+      (() => {
+        'use strict';
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const $ = (sel, ctx = document) => ctx.querySelector(sel);
+        const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+        /* ---------- 1. Hero 60fps Mouse & Scroll Parallax ---------- */
+        const hero = $('.homeheader');
+        if (hero && !reduceMotion) {
+          let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, ticking = false;
+
+          const ease = () => {
+            cx += (tx - cx) * 0.08;
+            cy += (ty - cy) * 0.08;
+            hero.style.setProperty('--px', cx.toFixed(3));
+            hero.style.setProperty('--py', cy.toFixed(3));
+            if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
+              raf = requestAnimationFrame(ease);
+            } else {
+              raf = null;
+            }
+          };
+          const kick = () => { if (!raf) raf = requestAnimationFrame(ease); };
+
+          if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            hero.addEventListener('pointermove', (e) => {
+              const r = hero.getBoundingClientRect();
+              tx = (e.clientX - r.left) / r.width - 0.5;
+              ty = (e.clientY - r.top) / r.height - 0.5;
+              kick();
+            }, { passive: true });
+            hero.addEventListener('pointerleave', () => {
+              tx = 0;
+              ty = 0;
+              kick();
+            });
+          }
+
+          window.addEventListener('scroll', () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+              const y = Math.min(window.scrollY, window.innerHeight * 1.2);
+              hero.style.setProperty('--sy', y.toFixed(1));
+              ticking = false;
+            });
+          }, { passive: true });
+        }
+
+        /* ---------- 2. Interactive Demo Converter (Feet <-> Inches) ---------- */
+        const feetEl = $('#feet');
+        const inchEl = $('#inch');
+        const outEl = $('#demoResult');
+
+        if (feetEl && inchEl && outEl) {
+          const chips = $$('.demo-presets button');
+          const fmt = (n) => String(parseFloat(n.toFixed(4)));
+
+          const convert = (source) => {
+            const src = source === 'inch' ? inchEl : feetEl;
+            const v = parseFloat(src.value);
+
+            if (!Number.isFinite(v)) {
+              outEl.textContent = 'Enter a value';
+              chips.forEach((c) => c.classList.remove('is-active'));
+              return;
+            }
+
+            if (source === 'inch') {
+              const f = v / 12;
+              feetEl.value = fmt(f);
+              outEl.textContent = `${fmt(v)} in = ${fmt(f)} ft`;
+            } else {
+              const i = v * 12;
+              inchEl.value = fmt(i);
+              outEl.textContent = `${fmt(v)} ft = ${fmt(i)} in`;
+            }
+
+            chips.forEach((c) =>
+              c.classList.toggle('is-active', source !== 'inch' && Number(c.dataset.ft) === v)
+            );
+
+            outEl.classList.remove('pop');
+            void outEl.offsetWidth;
+            outEl.classList.add('pop');
+          };
+
+          feetEl.addEventListener('input', () => convert('feet'));
+          inchEl.addEventListener('input', () => convert('inch'));
+
+          chips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+              feetEl.value = chip.dataset.ft;
+              convert('feet');
+            });
+          });
+
+          convert('feet');
+        }
+      })();
+    </script>
+  </body>
+</html>

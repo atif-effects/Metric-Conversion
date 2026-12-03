@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore in-depth articles on the SI system, metric conversions, history of the meter, U.S. customary units, and everyday measurement guides on Metric Conversion.">
+  <meta name="theme-color" content="#333a56">
+  <!-- PWA & App Icons -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon/favicon.png">
+  <link rel="apple-touch-icon" href="./icon/apple-touch-icon.png">
+
+  <!-- Icons & Animation Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"/>
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Core & Shared Glassmorphic Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/mediaquery.css">
+  <link rel="stylesheet" href="./css/theme.css">
+
+  <title>Articles | Metric Conversion</title>
+
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Scoped Articles Page Enhancements (keeps style.css, mediaquery.css & theme.css untouched) -->
+  <style id="articles-page-enhancements">
+    /* Hero Background */
+    .articles-hero-bg {
+      background-image:
+        linear-gradient(135deg, rgba(24, 29, 58, 0.90), rgba(43, 52, 96, 0.84)),
+        url(./images/math.jpg);
+    }
+
+    /* Main Wrapper Overlapping Hero */
+    .articles-main-wrap {
+      width: min(1060px, 92%);
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4vw, 44px);
+    }
+
+    /* Glassmorphic Breadcrumbs (overrides legacy position:absolute circles) */
+    body.mc-page .bread-crumbs {
+      position: relative;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.mc-page .bread-crumbs ul {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px -20px rgba(28, 33, 64, 0.45);
+    }
+
+    body.mc-page .bread-crumbs ul li {
+      width: auto;
+      margin-right: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.mc-page .bread-crumbs ul li::before {
+      content: "/";
+      position: static;
+      transform: none;
+      margin: 0 8px 0 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #9aa6c7;
+    }
+
+    body.mc-page .bread-crumbs ul li:last-child::before {
+      display: none;
+    }
+
+    body.mc-page .bread-crumbs ul li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mc-navy);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body.mc-page .bread-crumbs ul li a:hover {
+      background: rgba(138, 162, 255, 0.16);
+      color: #4f63d6;
+    }
+
+    body.mc-page .bread-crumbs ul li a i {
+      width: auto;
+      height: auto;
+      line-height: 1;
+      margin: 0;
+      font-size: 0.85rem;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.mc-page .bread-crumbs ul li.active a {
+      background: var(--mc-grad-brand);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    body.mc-page .bread-crumbs ul li.active a i {
+      color: #fff;
+    }
+
+    /* Category Filter & Quick Jump Bar */
+    .art-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 48px -28px rgba(51, 58, 86, 0.45);
+    }
+
+    .art-filter-btn {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 9px 16px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(51, 58, 86, 0.12) !important;
+      background: rgba(243, 245, 251, 0.88);
+      color: var(--mc-navy) !important;
+      font-size: 0.85rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      transition: transform 0.25s var(--mc-ease), background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .art-filter-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(138, 162, 255, 0.16);
+      border-color: rgba(138, 162, 255, 0.5) !important;
+      color: #4f63d6 !important;
+    }
+
+    .art-filter-btn.is-active {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 10px 24px -8px rgba(91, 114, 230, 0.85);
+    }
+
+    .art-search-wrap {
+      flex: 1 1 220px;
+      max-width: 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .art-search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 58, 86, 0.15);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--mc-navy);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .art-search-input::placeholder {
+      color: var(--mc-muted);
+    }
+
+    .art-search-input:focus {
+      outline: none;
+      border-color: rgba(91, 114, 230, 0.65);
+      box-shadow: 0 0 0 3px rgba(138, 162, 255, 0.22);
+    }
+
+    .art-search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--mc-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .art-empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(51, 58, 86, 0.1);
+      color: var(--mc-muted);
+    }
+
+    .art-empty-state.is-visible {
+      display: block;
+    }
+
+    /* Articles Feed */
+    .art-feed {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4vw, 44px);
+    }
+
+    /* Individual Glassmorphic Article Card (overrides legacy .artmain) */
+    body.mc-page .artmain,
+    body.mc-page article.artmain {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: clamp(24px, 4.5vw, 48px);
+      border-radius: 32px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.80));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 32px 75px -36px rgba(51, 58, 86, 0.42), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.45s;
+    }
+
+    body.mc-page .artmain:hover,
+    body.mc-page article.artmain:hover {
+      border-color: rgba(138, 162, 255, 0.5);
+      box-shadow: 0 38px 85px -30px rgba(82, 101, 143, 0.50), 0 0 0 1px rgba(138, 162, 255, 0.28);
+    }
+
+    body.mc-page .artmain.is-hidden,
+    body.mc-page article.artmain.is-hidden {
+      display: none;
+    }
+
+    /* Article Top Bar: Author + Meta Tags */
+    body.mc-page .artmain .art-profile-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(51, 58, 86, 0.09);
+    }
+
+    body.mc-page .artmain .artprofile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    body.mc-page .artmain .artprofile .artimagecontainer {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-image: url(./images/w.jpg);
+      background-size: cover;
+      background-position: center;
+      border: 2px solid rgba(138, 162, 255, 0.65);
+      box-shadow: 0 8px 20px -6px rgba(91, 114, 230, 0.55);
+      flex-shrink: 0;
+    }
+
+    body.mc-page .artmain .artprofile .heha {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    body.mc-page .artmain .artprofile .heha h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-transform: none;
+      color: var(--mc-navy);
+    }
+
+    body.mc-page .artmain .artprofile .heha p {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--mc-muted);
+      animation: none !important;
+      scale: 1 !important;
+      opacity: 1 !important;
+    }
+
+    .art-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .art-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4f63d6;
+      background: rgba(138, 162, 255, 0.16);
+      border: 1px solid rgba(138, 162, 255, 0.30);
+    }
+
+    .art-read-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mc-muted);
+      background: rgba(51, 58, 86, 0.06);
+    }
+
+    .art-read-badge svg,
+    .art-cat-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Article Title & Section Headings */
+    .art-main-title {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      background: linear-gradient(135deg, #252a44 0%, #3f4d80 60%, #5b72e6 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    body.mc-page .artmain .artcontent h4 {
+      font-size: clamp(1.15rem, 2vw, 1.38rem);
+      font-weight: 700;
+      color: var(--mc-navy);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    body.mc-page .artmain .artcontent h4::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: var(--mc-grad-brand);
+      flex-shrink: 0;
+    }
+
+    /* Reset legacy invisible scroll-timeline paragraphs */
+    body.mc-page .artmain p {
+      color: #46506e;
+      font-size: clamp(0.96rem, 1.25vw, 1.04rem);
+      line-height: 1.82;
+      margin: 0 0 16px;
+      animation: none !important;
+      scale: 1 !important;
+      opacity: 1 !important;
+    }
+
+    body.mc-page .artmain b {
+      color: var(--mc-navy);
+      font-weight: 700;
+    }
+
+    /* Clean Styled Key-Point Lists inside Articles */
+    .art-unit-list {
+      list-style: none;
+      margin: 14px 0 22px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .art-unit-list li {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(243, 245, 251, 0.85);
+      border: 1px solid rgba(51, 58, 86, 0.08);
+      font-size: 0.94rem;
+      line-height: 1.68;
+      color: #46506e;
+      transition: transform 0.3s var(--mc-ease), border-color 0.3s, background 0.3s;
+    }
+
+    .art-unit-list li:hover {
+      transform: translateY(-3px);
+      background: #fff;
+      border-color: rgba(138, 162, 255, 0.45);
+    }
+
+    .art-unit-list li strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+      color: var(--mc-navy);
+    }
+
+    .art-formula-badge {
+      display: inline-block;
+      margin: 4px 0;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #4f63d6;
+      background: rgba(138, 162, 255, 0.16);
+      border: 1px solid rgba(138, 162, 255, 0.32);
+    }
+
+    /* Article Showcase Images (overrides legacy animation: hell) */
+    body.mc-page .artmain .artcontent .art-content-image-container,
+    body.mc-page .artmain .artcontent .art-content-image-container1,
+    body.mc-page .artmain .artcontent .art-content-image-container2,
+    body.mc-page .artmain .artcontent .art-content-image-container3,
+    body.mc-page .artmain .artcontent .art-content-image-container4 {
+      width: 100%;
+      height: clamp(220px, 36vw, 380px);
+      margin: 26px 0;
+      border-radius: 22px;
+      border: 1px solid rgba(138, 162, 255, 0.28);
+      box-shadow: 0 22px 48px -22px rgba(28, 33, 64, 0.55);
+      animation: none !important;
+      scale: 1 !important;
+      opacity: 1 !important;
+      transition: transform 0.5s var(--mc-ease);
+    }
+
+    body.mc-page .artmain .artcontent [class^="art-content-image-container"]:hover {
+      transform: scale(1.01);
+    }
+
+    /* Modern Glass Blockquote */
+    body.mc-page blockquote {
+      margin: 26px 0 4px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.72;
+      color: var(--mc-navy);
+      background: linear-gradient(135deg, rgba(138, 162, 255, 0.14), rgba(167, 139, 250, 0.12));
+      border: 1px solid rgba(138, 162, 255, 0.28);
+      box-shadow: inset 4px 0 0 #5b72e6;
+    }
+
+    /* Recent Blog Section (overrides legacy giant 10rem heading & neumorphic boxes) */
+    body.mc-page .articles {
+      width: 100%;
+      background: transparent;
+      margin: 12px 0 0;
+      padding: 0;
+    }
+
+    body.mc-page .art-cards-container {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 28px 0 0;
+    }
+
+    body.mc-page .art-cards-container .card-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(51, 58, 86, 0.08);
+      box-shadow: 0 22px 50px -26px rgba(51, 58, 86, 0.45);
+      transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.4s;
+    }
+
+    body.mc-page .art-cards-container .card-container:hover {
+      transform: translateY(-8px);
+      border-color: rgba(138, 162, 255, 0.55);
+      box-shadow: 0 30px 65px -22px rgba(82, 101, 143, 0.55);
+    }
+
+    body.mc-page .art-cards-container .card-container .art-image-holder {
+      width: 100%;
+      height: 200px;
+      transition: transform 0.55s var(--mc-ease);
+    }
+
+    body.mc-page .art-cards-container .card-container:hover .art-image-holder {
+      transform: scale(1.04);
+    }
+
+    body.mc-page .art-card-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      padding: 24px;
+    }
+
+    body.mc-page .art-card-text h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      text-transform: none;
+      line-height: 1.4;
+      color: var(--mc-navy);
+      margin-bottom: 10px;
+    }
+
+    body.mc-page .art-card-text p {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: var(--mc-muted);
+      margin-bottom: 18px;
+    }
+
+    .art-read-more-link {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #4f63d6;
+    }
+
+    .art-read-more-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s var(--mc-ease);
+    }
+
+    .card-container:hover .art-read-more-link svg {
+      transform: translateX(4px);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      body.mc-page .art-cards-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .art-unit-list {
+        grid-template-columns: 1fr;
+      }
+      .art-search-wrap {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body class="mc-page">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="navbar">
+      <i class="bx bx-menu"></i>
+      <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+      <div class="nav-links">
+        <div class="sidebar-logo">
+          <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+          <i class="bx bx-x"></i>
+        </div>
+        <ul class="links">
+          <li>
+            <a href="./calculations.html">Calculations</a>
+            <i class="bx bxs-chevron-down bhindi tomato"></i>
+            <ul class="faraz bottle">
+              <li><a href="./area.html">Area</a></li>
+              <li><a href="./length.html">Length</a></li>
+              <li><a href="./volume.html">Volume</a></li>
+              <li><a href="./temperature.html">Temperature</a></li>
+              <li><a href="./mass.html">Mass</a></li>
+              <li><a href="./currency.html">Currency</a></li>
+            </ul>
+          </li>
+          <li><a href="./history.html">History</a></li>
+          <li><a href="./articles.html">Articles</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <button type="button" class="get-app-btn" id="getAppBtn" aria-label="Install Metric Conversion App">
+        <i data-lucide="download"></i>
+        <span>Get App</span>
+      </button>
+    </div>
+  </nav>
+  <!-- End of Navbar -->
+
+  <!-- Aurora Subpage Hero -->
+  <header class="mc-subhero articles-hero-bg">
+    <div class="mc-subhero-orbs" aria-hidden="true">
+      <span class="mc-orb mc-orb-1"></span>
+      <span class="mc-orb mc-orb-2"></span>
+    </div>
+    <div class="mc-subhero-inner" data-aos="fade-up">
+      <span class="mc-badge"><span class="dot"></span>Knowledge Hub &amp; Measurement Guides</span>
+      <h1>Metric <span>Articles</span></h1>
+      <p>Deep dives into the International System of Units (SI), the history of the meter, U.S. customary standards, and practical everyday conversion tips.</p>
+      <div class="mc-pill-row">
+        <span class="mc-pill"><i data-lucide="book-open"></i>5 In-Depth Guides</span>
+        <span class="mc-pill"><i data-lucide="atom"></i>SI &amp; Imperial Standards</span>
+        <span class="mc-pill"><i data-lucide="lightbulb"></i>Practical Examples</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="articles-main-wrap" id="articlesMainContent">
+
+    <!-- Breadcrumbs -->
+    <div class="bread-crumbs" data-aos="fade-up" data-aos-delay="50">
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="./articles.html">
+            <i class="fa-solid fa-newspaper"></i>
+            <span>Articles</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Category Filter & Keyword Search Bar -->
+    <div class="art-filter-bar" role="group" aria-label="Filter articles by topic" data-aos="fade-up" data-aos-delay="80">
+      <button type="button" class="art-filter-btn is-active" data-filter="all">All Articles (5)</button>
+      <button type="button" class="art-filter-btn" data-filter="si">SI System</button>
+      <button type="button" class="art-filter-btn" data-filter="variations">Metric Variations</button>
+      <button type="button" class="art-filter-btn" data-filter="meter">The Meter</button>
+      <button type="button" class="art-filter-btn" data-filter="us-units">U.S. Customary</button>
+      <button type="button" class="art-filter-btn" data-filter="everyday">Everyday Guide</button>
+      <div class="art-search-wrap">
+        <i class="fa-solid fa-magnifying-glass art-search-icon" aria-hidden="true"></i>
+        <input type="search" id="artSearchInput" class="art-search-input" placeholder="Search topic, unit, formula..." aria-label="Search articles">
+      </div>
+    </div>
+
+    <!-- Articles Feed -->
+    <div class="art-feed">
+
+      <!-- ARTICLE 1 -->
+      <article class="artmain fx-spotlight" data-category="si" data-aos="fade-up">
+        <div class="art-profile-container">
+          <div class="artprofile">
+            <div class="artimagecontainer" role="img" aria-label="Muhammad Faraz"></div>
+            <div class="heha">
+              <h3>Muhammad Faraz</h3>
+              <p>September 12, 2004</p>
+            </div>
+          </div>
+          <div class="art-meta-badges">
+            <span class="art-cat-badge"><i data-lucide="layers"></i>SI Standards</span>
+            <span class="art-read-badge"><i data-lucide="clock"></i>5 min read</span>
+          </div>
+        </div>
+
+        <h2 class="art-main-title">The SI System of Units: A Comprehensive Overview</h2>
+
+        <div class="artcontent">
+          <p>The International System of Units (SI) is the globally accepted system for measuring physical quantities. It is used by scientists, engineers, and industries to ensure standardized and consistent measurements across all disciplines. The SI system is built on seven base units, from which all other units can be derived. This system is crucial for facilitating global communication, scientific research, and technological advancements.</p>
+
+          <h4>What is the SI System?</h4>
+          <p>The SI system, formally known as the <b>Système International d'Unités</b>, was first established in 1960 by the <b>International Bureau of Weights and Measures (BIPM)</b>. It is a modern, coherent system of measurement that includes both base units and derived units, with units for fundamental physical quantities like length, mass, time, electric current, temperature, amount of substance, and luminous intensity.</p>
+          <p>SI units are used universally, allowing for clear communication across international borders in fields like science, engineering, commerce, and technology. This consistency is crucial for research, where precise measurements are essential for the reliability and reproducibility of results.</p>
+
+          <h4>The Seven Base Units of the SI System</h4>
+          <p>The foundation of the SI system is based on seven base units. These units are fundamental to defining physical quantities in science and daily life:</p>
+
+          <ul class="art-unit-list">
+            <li>
+              <strong>1. Meter (m) — Length</strong>
+              Defined as the distance light travels in a vacuum in exactly 1/299,792,458 seconds, tying length directly to the speed of light.
+            </li>
+            <li>
+              <strong>2. Kilogram (kg) — Mass</strong>
+              Defined by a fixed numerical value for the Planck constant (h = 6.62607015 × 10⁻³⁴ J·s), ensuring quantum-level reproducibility.
+            </li>
+            <li>
+              <strong>3. Second (s) — Time</strong>
+              Defined by the transition frequency of the cesium-133 atom, set at 9,192,631,770 cycles per second for extreme atomic precision.
+            </li>
+            <li>
+              <strong>4. Ampere (A) — Electric Current</strong>
+              Defined by the fixed numerical value of the elementary charge, linking electric current to fundamental electromagnetic theory.
+            </li>
+            <li>
+              <strong>5. Kelvin (K) — Temperature</strong>
+              Based on the fixed numerical value of the Boltzmann constant (k), connecting temperature directly to thermal particle energy.
+            </li>
+            <li>
+              <strong>6. Mole (mol) — Amount of Substance</strong>
+              Represents exactly 6.02214076 × 10²³ elementary entities (Avogadro's number), bridging microscopic and macroscopic chemistry.
+            </li>
+            <li>
+              <strong>7. Candela (cd) — Luminous Intensity</strong>
+              Defined by the radiation intensity emitted by a monochromatic light source in a specific direction at a set frequency.
+            </li>
+          </ul>
+
+          <h4>The Importance of the SI System</h4>
+          <p>The primary goal of the SI system is to create a universal framework for measurement that is consistent and reproducible across different scientific and industrial sectors worldwide. Without such a system, confusion and discrepancies would arise when sharing research data, manufacturing products, or engaging in international trade. The SI system ensures that a meter in New York is the same as a meter in Tokyo and that a kilogram of wheat in India weighs the same as one in Brazil.</p>
+          <p>The use of the SI system also promotes precision. By tying units to fundamental constants of nature, such as the speed of light or the Planck constant, the system provides a high level of accuracy that is continually refined as scientific understanding improves.</p>
+
+          <div class="art-content-image-container" role="img" aria-label="SI measurement instruments illustration"></div>
+
+          <h4>Applications of the SI System</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>1. Science and Research</strong>
+              SI units report experimental results so data from different researchers and labs can be compared and reproduced accurately.
+            </li>
+            <li>
+              <strong>2. Engineering</strong>
+              Engineers use SI units to design infrastructure, machines, and systems that work globally without unit conversion errors.
+            </li>
+            <li>
+              <strong>3. Healthcare</strong>
+              Medical professionals rely on SI units to measure drug dosages, radiation levels, and vital parameters safely.
+            </li>
+            <li>
+              <strong>4. International Trade</strong>
+              Meters, kilograms, and liters ensure products meet global standards and specifications across manufacturing and distribution.
+            </li>
+            <li>
+              <strong>5. Technology</strong>
+              Electronics, telecommunications, and computing rely on the second and derived SI units for exact processor synchronization.
+            </li>
+          </ul>
+
+          <h4>Conclusion</h4>
+          <p>The International System of Units (SI) is a crucial framework for accurate and consistent measurement. Its seven base units serve as the foundation for scientific research, technological development, and global commerce. With its foundation in fundamental constants of nature, the SI system ensures that our measurements are precise, reliable, and universally applicable.</p>
+
+          <blockquote>
+            "The SI system of units provides a universal standard that allows for consistency in measurements, ensuring that science, engineering, and industry can operate with precision and clarity across different regions and disciplines."
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- ARTICLE 2 -->
+      <article class="main2 artmain fx-spotlight" data-category="variations" data-aos="fade-up">
+        <div class="art-profile-container">
+          <div class="artprofile">
+            <div class="artimagecontainer" role="img" aria-label="Muhammad Faraz"></div>
+            <div class="heha">
+              <h3>Muhammad Faraz</h3>
+              <p>August 25, 2006</p>
+            </div>
+          </div>
+          <div class="art-meta-badges">
+            <span class="art-cat-badge"><i data-lucide="globe"></i>Metric Variations</span>
+            <span class="art-read-badge"><i data-lucide="clock"></i>5 min read</span>
+          </div>
+        </div>
+
+        <h2 class="art-main-title">The Metric System: Understanding Its Variations and Global Impact</h2>
+
+        <div class="artcontent">
+          <p>The Metric System is a system of measurement based on decimal relationships and is used internationally for scientific, commercial, and everyday measurements. It originated in France during the late 18th century and has since become the standard system of measurement in most countries around the world. The metric system simplifies the process of converting between different units, as all units are related by powers of ten.</p>
+
+          <h4>The Origin of the Metric System</h4>
+          <p>The metric system began in France in 1791 during the French Revolution, primarily to establish a unified and rational system for measurement that could replace the inconsistent and varied systems used across the country. The system was based on natural constants—such as the length of a meter being linked to the Earth's meridian—and decimalization, making it more logical and simpler to use than other systems.</p>
+          <p>The initial French metric system was later refined into what is now known as the International System of Units (SI), which is the modern form of the metric system. While the SI system serves as the global standard, variations such as the CGS (centimeter-gram-second) system and the MKS (meter-kilogram-second) system are also important in specialized contexts.</p>
+
+          <h4>Key Variations of the Metric System</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>1. The International System of Units (SI)</strong>
+              The most widely used modern metric standard, built on seven base units tied to natural constants for global scientific and industrial precision.
+            </li>
+            <li>
+              <strong>2. The CGS System (Centimeter-Gram-Second)</strong>
+              Used extensively in earlier physics research with cm, g, and s as base units, producing derived units like the dyne (force) and erg (energy).
+            </li>
+            <li>
+              <strong>3. The MKS System (Meter-Kilogram-Second)</strong>
+              Developed using the meter, kilogram, and second as base units—serving as the direct precursor and foundation for the modern SI system.
+            </li>
+          </ul>
+
+          <h4>Key Differences Between the Metric Systems</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>Base Units</strong>
+              SI includes temperature (Kelvin), current (Ampere), and light (Candela), whereas CGS and MKS focus primarily on length, mass, and time.
+            </li>
+            <li>
+              <strong>Derived Units</strong>
+              Force in CGS is measured in dynes, while in both MKS and SI systems force is measured in newtons.
+            </li>
+            <li>
+              <strong>Scientific &amp; Practical Use</strong>
+              SI dominates global science and trade, CGS remains useful in select electromagnetism contexts, and MKS underpins classic mechanics.
+            </li>
+          </ul>
+
+          <div class="art-content-image-container1" role="img" aria-label="Global metric system comparison"></div>
+
+          <blockquote>
+            "The metric system, with its decimal-based structure and consistent use of natural constants, has become the global standard for measurement, ensuring clarity and precision in science, industry, and daily life."
+          </blockquote>
+
+          <h4>The Global Adoption of the Metric System</h4>
+          <p>Today, the metric system is the global standard, with almost every country using it, except for a few such as the United States, which still uses the U.S. customary system alongside metric units. Its decimal-based nature makes converting between units effortless across healthcare, manufacturing, trade, and education.</p>
+          <p>For instance, in medicine a dose is prescribed in milligrams (mg), in scientific research temperature is measured in Kelvin (K), in construction distances are measured in meters, and in global trade weights are specified in kilograms.</p>
+
+          <h4>Conclusion</h4>
+          <p>While several variations such as SI, CGS, and MKS have shaped scientific history, the modern world has converged around the SI system due to its consistency, precision, and base-10 simplicity across borders and industries.</p>
+        </div>
+      </article>
+
+      <!-- ARTICLE 3 -->
+      <article class="main3 artmain fx-spotlight" data-category="meter" data-aos="fade-up">
+        <div class="art-profile-container">
+          <div class="artprofile">
+            <div class="artimagecontainer" role="img" aria-label="Muhammad Faraz"></div>
+            <div class="heha">
+              <h3>Muhammad Faraz</h3>
+              <p>December 12, 2007</p>
+            </div>
+          </div>
+          <div class="art-meta-badges">
+            <span class="art-cat-badge"><i data-lucide="ruler"></i>Length History</span>
+            <span class="art-read-badge"><i data-lucide="clock"></i>4 min read</span>
+          </div>
+        </div>
+
+        <h2 class="art-main-title">The Meter: A Fundamental Unit of Measurement in the Metric System</h2>
+
+        <div class="artcontent">
+          <p>The meter is one of the most fundamental units of measurement in the metric system, serving as the standard unit for measuring length and distance worldwide. Over the centuries, its definition has evolved from a physical artifact to an abstract, highly precise standard based on natural constants.</p>
+
+          <h4>The Origins of the Meter</h4>
+          <p>The meter was first introduced during the French Revolution in 1791 as part of the establishment of the metric system. Initially, it was defined as one ten-millionth of the distance from the North Pole to the equator, measured along a meridian passing through Paris.</p>
+          <p>To realize this standard, a platinum-iridium prototype bar—known as the "meter bar"—was created in 1799 and stored in France, serving as the physical reference for length measurements for over a century.</p>
+
+          <h4>Evolution of the Meter’s Definition</h4>
+          <p>As measurement technology advanced, scientists needed a more accurate and reproducible standard. In 1889 and later in 1960, the meter was refined using international prototypes and specific wavelengths of light, tying length closer to atomic constants rather than a physical metal bar.</p>
+
+          <blockquote>
+            "The meter, once defined by physical objects and natural landmarks, is now precisely defined by the speed of light, providing a stable and reliable standard for measuring length and distance in science, engineering, and everyday life."
+          </blockquote>
+
+          <h4>The Current Definition of the Meter</h4>
+          <p>In 1983, the definition of the meter was revised to its modern form: the distance that light travels in a vacuum in <b>1/299,792,458 seconds</b>. Because the speed of light in a vacuum is a universal constant, any laboratory in the world can reproduce the exact meter without relying on a physical artifact.</p>
+
+          <div class="art-content-image-container2" role="img" aria-label="Precision length and distance measurement"></div>
+
+          <h4>The Importance of the Meter</h4>
+          <p>Whether in physics, astronomy, construction, or everyday life, the meter serves as a universal measure of length and distance. It also defines derived units such as the square meter (m²) for area and the cubic meter (m³) for volume, remaining completely unaffected by temperature or material wear.</p>
+
+          <h4>Conclusion</h4>
+          <p>The meter's journey from a meridian survey to a speed-of-light constant reflects centuries of scientific progress, ensuring length measurements remain accurate and universally consistent across the globe.</p>
+        </div>
+      </article>
+
+      <!-- ARTICLE 4 -->
+      <article class="main3 artmain fx-spotlight" data-category="us-units" data-aos="fade-up">
+        <div class="art-profile-container">
+          <div class="artprofile">
+            <div class="artimagecontainer" role="img" aria-label="Muhammad Faraz"></div>
+            <div class="heha">
+              <h3>Muhammad Faraz</h3>
+              <p>November 4, 2009</p>
+            </div>
+          </div>
+          <div class="art-meta-badges">
+            <span class="art-cat-badge"><i data-lucide="compass"></i>U.S. Customary</span>
+            <span class="art-read-badge"><i data-lucide="clock"></i>6 min read</span>
+          </div>
+        </div>
+
+        <h2 class="art-main-title">Traditional U.S. Units: Understanding the System of Measurement in the United States</h2>
+
+        <div class="artcontent">
+          <p>The United States primarily uses the U.S. customary system for daily activities, commerce, and domestic industry. While most countries around the world have adopted the metric system, understanding traditional U.S. units of length, weight, volume, and temperature remains essential for international trade, travel, and engineering.</p>
+
+          <h4>The U.S. Customary System</h4>
+          <p>The U.S. customary system evolved from traditional English measurement units standardized during the colonial period. Although U.S. science, medicine, and aerospace rely heavily on metric units, everyday life—from road signs to grocery labels—operates within customary units.</p>
+
+          <h4>Traditional U.S. Units of Length</h4>
+          <ul class="art-unit-list">
+            <li><strong>Inch (in)</strong>Smallest standard length unit; 12 inches equal 1 foot.</li>
+            <li><strong>Foot (ft)</strong>Used for height and room dimensions; 3 feet equal 1 yard.</li>
+            <li><strong>Yard (yd)</strong>Used in sports fields and fabric; 1,760 yards equal 1 mile.</li>
+            <li><strong>Mile (mi)</strong>Used for road distances; 1 mile equals 5,280 feet (≈ 1.609 km).</li>
+          </ul>
+
+          <h4>Traditional U.S. Units of Weight and Mass</h4>
+          <ul class="art-unit-list">
+            <li><strong>Ounce (oz)</strong>Used for packaged foods and small weights; 16 ounces equal 1 pound.</li>
+            <li><strong>Pound (lb)</strong>Standard unit for body weight and groceries (≈ 0.454 kg).</li>
+            <li><strong>Short Ton</strong>Used for vehicles and bulk cargo; 1 short ton equals 2,000 pounds.</li>
+          </ul>
+
+          <div class="art-content-image-container3" role="img" aria-label="Traditional U.S. customary units"></div>
+
+          <h4>Traditional U.S. Units of Volume</h4>
+          <ul class="art-unit-list">
+            <li><strong>Teaspoon &amp; Tablespoon</strong>1 tablespoon (tbsp) equals 3 teaspoons (tsp) or 1/16 cup.</li>
+            <li><strong>Cup &amp; Pint</strong>1 pint equals 2 cups; 4 cups equal 1 quart.</li>
+            <li><strong>Quart &amp; Gallon</strong>1 gallon equals 4 quarts or 128 fluid ounces (≈ 3.785 liters).</li>
+          </ul>
+
+          <h4>Temperature &amp; Speed</h4>
+          <p>In the U.S., everyday temperature is measured in <b>Fahrenheit (°F)</b>, where water freezes at 32°F and boils at 212°F. Vehicle and road speeds are measured in <b>miles per hour (mph)</b>.</p>
+
+          <h4>Conversion &amp; Coexistence</h4>
+          <p>Conversions such as <b>1 mile ≈ 1.609 km</b>, <b>1 pound ≈ 0.454 kg</b>, and <b>1 gallon ≈ 3.785 liters</b> bridge U.S. customary units with global metric standards, allowing both systems to coexist smoothly in commerce and science.</p>
+
+          <blockquote>
+            "The traditional U.S. units of measurement remain central to everyday life in the U.S., even as the world increasingly adopts the metric system for science, trade, and industry."
+          </blockquote>
+        </div>
+      </article>
+
+      <!-- ARTICLE 5 -->
+      <article class="main3 artmain fx-spotlight" data-category="everyday" data-aos="fade-up">
+        <div class="art-profile-container">
+          <div class="artprofile">
+            <div class="artimagecontainer" role="img" aria-label="Muhammad Faraz"></div>
+            <div class="heha">
+              <h3>Muhammad Faraz</h3>
+              <p>June 9, 2012</p>
+            </div>
+          </div>
+          <div class="art-meta-badges">
+            <span class="art-cat-badge"><i data-lucide="sparkles"></i>Everyday Guide</span>
+            <span class="art-read-badge"><i data-lucide="clock"></i>5 min read</span>
+          </div>
+        </div>
+
+        <h2 class="art-main-title">Interactive Guide to Metric Conversions in Everyday Life</h2>
+
+        <div class="artcontent">
+          <p>Because the metric system is built on powers of 10, converting between metric units is fast and intuitive. Whether you are cooking from international recipes, traveling abroad, or tracking fitness goals, these everyday benchmarks make conversions effortless.</p>
+
+          <h4>1. Cooking and Baking: Converting for Recipes</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>Liters to Milliliters (L → mL)</strong>
+              1 L = 1,000 mL. Example: 0.5 L of milk equals 500 mL.
+            </li>
+            <li>
+              <strong>Grams to Kilograms (g → kg)</strong>
+              1 kg = 1,000 g. Example: 250 g of flour equals 0.25 kg.
+            </li>
+            <li>
+              <strong>Cups &amp; Teaspoons to mL</strong>
+              1 metric cup ≈ 240 mL and 1 tsp = 5 mL (2 tsp = 10 mL).
+            </li>
+          </ul>
+
+          <h4>2. Travel: Converting Units While Abroad</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>Kilometers to Miles</strong>
+              1 km = 0.621371 mi. Example: A 10 km run is about 6.2 miles.
+            </li>
+            <li>
+              <strong>Celsius to Fahrenheit</strong>
+              <span class="art-formula-badge">F = (9/5 × C) + 32</span><br>
+              Example: 25°C equals 77°F.
+            </li>
+            <li>
+              <strong>Liters to U.S. Gallons</strong>
+              1 L = 0.264172 gal. Example: A 2 L bottle is about 0.528 gallons.
+            </li>
+          </ul>
+
+          <h4>3. Fitness and Health: Body &amp; Distance Metrics</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>Kilograms to Pounds</strong>
+              1 kg = 2.20462 lbs. Example: 70 kg is approximately 154 lbs.
+            </li>
+            <li>
+              <strong>Meters to Feet</strong>
+              1 m = 3.28084 ft. Example: 5 meters equals about 16.4 feet.
+            </li>
+            <li>
+              <strong>Centimeters to Inches</strong>
+              1 cm = 0.393701 in. Example: 30 cm is about 11.8 inches.
+            </li>
+          </ul>
+
+          <div class="art-content-image-container4" role="img" aria-label="Everyday metric conversion examples"></div>
+
+          <h4>4. Shopping &amp; Everyday Room Measurements</h4>
+          <ul class="art-unit-list">
+            <li>
+              <strong>Grams to Ounces</strong>
+              1 oz = 28.3495 g. Example: A 200 g snack pack is roughly 7 ounces.
+            </li>
+            <li>
+              <strong>Liters to Quarts</strong>
+              1 L = 1.057 qt. Example: A 2-liter bottle equals about 2.11 quarts.
+            </li>
+            <li>
+              <strong>Square Meters to Square Feet</strong>
+              1 m² = 10.7639 ft². Example: A 20 m² room is roughly 215 ft².
+            </li>
+            <li>
+              <strong>Density (kg/L to lbs/gal)</strong>
+              1 kg/L = 8.3454 lbs/gal (the standard density of pure water).
+            </li>
+          </ul>
+
+          <h4>Conclusion</h4>
+          <p>By keeping these practical benchmarks handy, working across metric and imperial units in the kitchen, gym, or airport becomes second nature.</p>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="art-empty-state" id="artEmptyState" role="status" aria-live="polite">
+      <p>No matching articles found. Try clearing the search box or selecting <strong>All Articles</strong>.</p>
+    </div>
+
+    <!-- Recent Blog Section -->
+    <section class="articles" data-aos="fade-up">
+      <h2 class="mc-sec-heading">Recent Blog</h2>
+
+      <div class="art-cards-container hrwy">
+        <article class="card-container one fx-spotlight" data-blog="countries" data-aos="fade-up">
+          <div class="art-image-holder"></div>
+          <div class="art-card-text">
+            <h4>Metric Conversion in Different Countries</h4>
+            <p>Although the metric system is widely adopted worldwide, countries like the United States still primarily use the imperial system, requiring frequent metric conversions for international trade and communication.</p>
+            <span class="art-read-more-link">Read Summary <i data-lucide="arrow-right"></i></span>
+          </div>
+        </article>
+
+        <article class="card-container two fx-spotlight" data-blog="teach" data-aos="fade-up" data-aos-delay="100">
+          <div class="art-image-holder"></div>
+          <div class="art-card-text">
+            <h4>How to Teach Metric Conversions</h4>
+            <p>Teaching metric conversions involves explaining the relationships between units, using visual aids like charts, practicing real-life examples, and providing interactive exercises to reinforce understanding and accuracy.</p>
+            <span class="art-read-more-link">Read Summary <i data-lucide="arrow-right"></i></span>
+          </div>
+        </article>
+
+        <article class="card-container three fx-spotlight" data-blog="future" data-aos="fade-up" data-aos-delay="200">
+          <div class="art-image-holder"></div>
+          <div class="art-card-text">
+            <h4>Future of Metric Conversion</h4>
+            <p>The future of metric conversion looks promising, with advancements in technology such as AI and digital tools making conversions faster, more accurate, and accessible for global users everywhere.</p>
+            <span class="art-read-more-link">Read Summary <i data-lucide="arrow-right"></i></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-watcher"></div>
+
+  <!-- Footer -->
+  <footer class="mainfooter69">
+    <section class="topfooter69">
+      <div class="logobox69" data-aos="fade-up">
+        <h2 class="logotitle">Metric Conversion</h2>
+        <p>
+          "Convert units effortlessly with our accurate metric converter."
+        </p>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="labelfear69">Quick Links</h3>
+        <ul class="menubox6969">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./calculations.html">Calculations</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="labelfear69">Contact</h3>
+        <ul class="menubox6969">
+          <li><a href="#">Karachi, Pakistan</a></li>
+          <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+          <li><a href="tel:+923302199842">+92 3302199842</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="labelfear69">Newsletter</h3>
+        <p class="newslettermessage">
+          Subscribe to our newsletter to get
+          your news, update, and special offers
+        </p>
+        <form class="inputbox69">
+          <input class="emailinput69 redgreen" placeholder="Enter your email" type="email" name="email"
+            pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" required>
+          <button class="sendbtn69" type="submit" aria-label="Subscribe">
+            <i class="bx bxs-send"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bottomfooter">
+      <p class="copyrighttxt69">
+        © 2026 Metric Conversion. All Rights Reserved.
+      </p>
+      <div class="socialmedia">
+        <ul class="hell">
+          <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fab fa-github icon"></i></a></li>
+        </ul>
+      </div>
+    </section>
+  </footer>
+  <!-- End of Footer -->
+
+  <!-- Icon & Animation Libraries -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Shared Theme & Motion Controller -->
+  <script src="./javascript/script.js"></script>
+
+  <!-- Articles Filter, Search & Blog Summary Modal Script -->
+  <script>
+    (() => {
+      'use strict';
+
+      const filterBtns  = Array.from(document.querySelectorAll('.art-filter-btn'));
+      const articles    = Array.from(document.querySelectorAll('.art-feed > article.artmain'));
+      const searchInput = document.getElementById('artSearchInput');
+      const emptyState  = document.getElementById('artEmptyState');
+      const blogCards   = Array.from(document.querySelectorAll('.card-container[data-blog]'));
+
+      let activeCategory = 'all';
+      let lastTriggerEl  = null;
+
+      const applyFilters = () => {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        articles.forEach((art) => {
+          const catMatch = activeCategory === 'all' || art.dataset.category === activeCategory;
+          const textMatch = !query || art.textContent.toLowerCase().includes(query);
+          const show = catMatch && textMatch;
+          art.classList.toggle('is-hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('is-visible', visibleCount === 0);
+        }
+
+        if (window.AOS && typeof window.AOS.refresh === 'function') {
+          window.AOS.refresh();
+        }
+      };
+
+      // Category Filter
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      // Keyword Search
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      // Interactive Recent Blog Reader Modal
+      const BLOG_DETAILS = {
+        countries: {
+          title: 'Metric Conversion in Different Countries',
+          tag: 'Global Standards',
+          body: 'Over 95% of the world officially uses the metric system (SI) for daily commerce, science, and engineering. Meanwhile, the United States, Liberia, and Myanmar continue using traditional or mixed systems—making instant metric converters indispensable for aviation, cross-border shipping, pharmaceuticals, and international travel.'
+        },
+        teach: {
+          title: 'How to Teach Metric Conversions',
+          tag: 'Education & Learning',
+          body: 'The easiest way to teach metric conversions is through base-10 staircase charts (Kilo, Hecto, Deka, Base, Deci, Centi, Milli). Pairing visual place-value shifts with hands-on kitchen or classroom measurements helps students build lasting intuition instead of memorizing isolated formulas.'
+        },
+        future: {
+          title: 'Future of Metric Conversion',
+          tag: 'Smart Metrology',
+          body: 'Modern metrology has moved entirely away from physical artifacts to universal quantum and atomic constants. Combined with offline-ready Progressive Web Apps (PWAs) and real-time conversion engines, accurate unit conversion is now instant on every mobile and desktop device.'
+        }
+      };
+
+      const closeBlogModal = () => {
+        const modal = document.getElementById('mcBlogModal');
+        if (!modal || !modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+          lastTriggerEl = null;
+        }
+      };
+
+      const openBlogModal = (key, triggerEl) => {
+        const data = BLOG_DETAILS[key];
+        if (!data) return;
+        lastTriggerEl = triggerEl || null;
+
+        let modal = document.getElementById('mcBlogModal');
+        if (!modal) {
+          modal = document.createElement('div');
+          modal.id = 'mcBlogModal';
+          modal.className = 'mc-modal-backdrop';
+          modal.setAttribute('aria-hidden', 'true');
+          modal.innerHTML = `
+            <div class="mc-modal-card" role="dialog" aria-modal="true" aria-labelledby="mcBlogTitle">
+              <div class="mc-modal-top">
+                <div>
+                  <span id="mcBlogTag" style="font-size:0.78rem;font-weight:700;color:#5eead4;text-transform:uppercase;letter-spacing:0.08em;"></span>
+                  <h3 id="mcBlogTitle" style="font-size:1.25rem;font-weight:700;margin-top:4px;color:#fff;"></h3>
+                </div>
+                <button type="button" class="mc-modal-close" aria-label="Close">&times;</button>
+              </div>
+              <div class="mc-modal-steps">
+                <div class="mc-modal-step" id="mcBlogBody" style="font-size:0.95rem;line-height:1.7;"></div>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(modal);
+
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.closest('.mc-modal-close')) {
+              closeBlogModal();
+            }
+          });
+        }
+
+        modal.querySelector('#mcBlogTag').textContent = data.tag;
+        modal.querySelector('#mcBlogTitle').textContent = data.title;
+        modal.querySelector('#mcBlogBody').textContent = data.body;
+        modal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          modal.classList.add('is-open');
+          const closeBtn = modal.querySelector('.mc-modal-close');
+          if (closeBtn) closeBtn.focus();
+        });
+      };
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeBlogModal();
+        }
+      });
+
+      blogCards.forEach((card) => {
+        card.addEventListener('click', () => openBlogModal(card.dataset.blog, card));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert mass and weight units instantly — kilograms, grams, milligrams, metric tons, ounces, pounds, stones, short tons, and long tons with exact precision.">
+    <meta name="theme-color" content="#333a56">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icon/icon-512.png">
+    <link rel="apple-touch-icon" href="./icon/icon-512.png">
+
+    <!-- Icon & Animation Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- Project Stylesheets -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/mediaquery.css">
+
+    <title>Mass Converter — Metric Conversion</title>
+
+    <!-- Fallback if JavaScript is disabled -->
+    <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- =====================================================================
+         MASS PAGE ENHANCEMENTS (Scoped to mass.html)
+         ===================================================================== -->
+    <style id="mass-page-styles">
+      /* ---------- Aurora Subhero ---------- */
+      .mass-hero-bg {
+        background-image:
+          linear-gradient(135deg, rgba(24, 29, 58, 0.90), rgba(43, 52, 96, 0.84)),
+          url(./images/13.jpg);
+      }
+
+      /* Breadcrumb Pill inside Hero */
+      .mc-breadcrumb-bar {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 7px 16px;
+        margin-bottom: 18px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        color: #cfd8f6;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+
+      .mc-breadcrumb-bar a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #cfd8f6;
+        text-decoration: none;
+        transition: color 0.25s var(--mc-ease);
+      }
+
+      .mc-breadcrumb-bar a:hover {
+        color: #fff;
+      }
+
+      .mc-breadcrumb-bar .sep {
+        opacity: 0.45;
+        font-size: 0.75rem;
+      }
+
+      .mc-breadcrumb-bar .current {
+        color: var(--mc-accent-3);
+        font-weight: 600;
+      }
+
+      /* ---------- Main Layout Container (Neutralizes legacy mediaquery.css main rule) ---------- */
+      body.mc-page main.mass-main-wrap {
+        width: min(1120px, 92%);
+        margin: -54px auto 0 !important;
+        padding: 0 !important;
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(36px, 5vw, 60px);
+      }
+
+      /* ---------- Glass Converter Card ---------- */
+      .mass-converter-card {
+        position: relative;
+        border-radius: 32px;
+        padding: clamp(24px, 4.5vw, 48px);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.80));
+        border: 1px solid rgba(255, 255, 255, 0.98);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 34px 80px -34px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      }
+
+      .converter-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid rgba(51, 58, 86, 0.08);
+      }
+
+      .converter-title-group {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .converter-title-group h2 {
+        font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--mc-navy);
+      }
+
+      .converter-title-group p {
+        font-size: 0.9rem;
+        color: var(--mc-muted);
+      }
+
+      /* Quick Pair Pills */
+      .quick-pairs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      body.mc-page .pair-chip {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 7px 14px !important;
+        border-radius: 999px !important;
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        color: var(--mc-navy) !important;
+        background: rgba(51, 58, 86, 0.06);
+        border: 1px solid rgba(51, 58, 86, 0.12) !important;
+        cursor: pointer;
+        transition: transform 0.3s var(--mc-ease), background 0.3s, color 0.3s, border-color 0.3s;
+      }
+
+      body.mc-page .pair-chip:hover {
+        transform: translateY(-2px);
+        background: rgba(138, 162, 255, 0.18);
+        border-color: rgba(138, 162, 255, 0.5) !important;
+      }
+
+      body.mc-page .pair-chip.is-active {
+        background: var(--mc-grad-brand);
+        color: #fff !important;
+        border-color: transparent !important;
+        box-shadow: 0 8px 20px -6px rgba(91, 114, 230, 0.75);
+      }
+
+      /* Converter Input & Select Grid */
+      .converter-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr auto 1fr;
+        align-items: end;
+        gap: 16px;
+        margin-top: 26px;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      body.mc-page .field-group label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--mc-muted);
+      }
+
+      body.mc-page .mass-input,
+      body.mc-page .mass-select {
+        width: 100% !important;
+        height: 54px;
+        margin: 0 !important;
+        padding: 0 16px !important;
+        border-radius: 16px !important;
+        font-size: 1.05rem !important;
+        font-weight: 600 !important;
+        color: var(--mc-navy) !important;
+        background: #ffffff;
+        border: 1.5px solid rgba(51, 58, 86, 0.16) !important;
+        box-shadow: 0 8px 22px -14px rgba(51, 58, 86, 0.35);
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s, transform 0.25s var(--mc-ease);
+      }
+
+      body.mc-page .mass-input {
+        font-size: 1.25rem !important;
+        font-variant-numeric: tabular-nums;
+        -moz-appearance: textfield;
+        appearance: textfield;
+      }
+
+      body.mc-page .mass-input::-webkit-outer-spin-button,
+      body.mc-page .mass-input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      body.mc-page .mass-input:hover,
+      body.mc-page .mass-select:hover {
+        border-color: rgba(138, 162, 255, 0.75) !important;
+      }
+
+      body.mc-page .mass-input:focus,
+      body.mc-page .mass-select:focus {
+        border-color: #5b72e6 !important;
+        box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.24);
+      }
+
+      /* Swap Button */
+      body.mc-page .swap-btn {
+        width: 54px !important;
+        height: 54px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-radius: 16px !important;
+        border: 1px solid rgba(138, 162, 255, 0.4) !important;
+        background: linear-gradient(135deg, rgba(138, 162, 255, 0.18), rgba(167, 139, 250, 0.18));
+        color: #4f63d6 !important;
+        display: inline-grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 0.45s var(--mc-ease), background 0.3s, color 0.3s, box-shadow 0.3s;
+        will-change: transform;
+      }
+
+      body.mc-page .swap-btn svg {
+        width: 21px;
+        height: 21px;
+        stroke-width: 2.2;
+        transition: transform 0.45s var(--mc-ease);
+      }
+
+      body.mc-page .swap-btn:hover {
+        background: var(--mc-grad-brand);
+        color: #fff !important;
+        border-color: transparent !important;
+        box-shadow: 0 12px 28px -8px rgba(91, 114, 230, 0.8);
+      }
+
+      body.mc-page .swap-btn.is-rotated svg {
+        transform: rotate(180deg);
+      }
+
+      /* Preset Values & Action Row */
+      .preset-action-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .value-presets {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .value-presets span {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--mc-muted);
+        margin-right: 4px;
+      }
+
+      body.mc-page .val-chip {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 6px 13px !important;
+        border-radius: 10px !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        font-variant-numeric: tabular-nums;
+        color: var(--mc-navy) !important;
+        background: rgba(51, 58, 86, 0.05);
+        border: 1px solid rgba(51, 58, 86, 0.1) !important;
+        cursor: pointer;
+        transition: transform 0.25s var(--mc-ease), background 0.25s, color 0.25s;
+      }
+
+      body.mc-page .val-chip:hover {
+        transform: translateY(-2px);
+        background: rgba(138, 162, 255, 0.2);
+        color: #3a4ec6 !important;
+      }
+
+      body.mc-page #convertBtnl {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 12px 26px !important;
+        border-radius: 999px !important;
+        border: none !important;
+        background: var(--mc-grad-brand) !important;
+        background-image: var(--mc-grad-brand) !important;
+        color: #fff !important;
+        font-size: 0.94rem !important;
+        font-weight: 600 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: 0 12px 30px -10px rgba(91, 114, 230, 0.85);
+        transition: transform 0.35s var(--mc-ease), box-shadow 0.35s;
+        will-change: transform;
+      }
+
+      body.mc-page #convertBtnl:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 36px -10px rgba(91, 114, 230, 0.95);
+      }
+
+      body.mc-page #convertBtnl svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      /* Result Showcase Banner */
+      .mass-result-box {
+        margin-top: 24px;
+        padding: clamp(20px, 3vw, 28px);
+        border-radius: 24px;
+        background: linear-gradient(135deg, #1f2447 0%, #2b3260 55%, #1d2342 100%);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 18px;
+        box-shadow: 0 24px 55px -24px rgba(28, 33, 64, 0.78);
+      }
+
+      .result-readout-block {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .result-label {
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #aebaf0;
+      }
+
+      body.mc-page #outputValuel {
+        font-size: clamp(1.5rem, 3.6vw, 2.35rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        background: linear-gradient(95deg, #ffffff 0%, #c8d3ff 55%, #5eead4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        word-break: break-word;
+      }
+
+      body.mc-page #outputValuel.pop {
+        animation: mass-pop 0.32s var(--mc-ease);
+      }
+
+      .formula-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 4px;
+        padding: 5px 12px;
+        width: fit-content;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: #dbe3ff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .formula-pill svg {
+        width: 14px;
+        height: 14px;
+        color: var(--mc-accent-3);
+      }
+
+      body.mc-page .copy-result-btn {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 12px 20px !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(255, 255, 255, 0.22) !important;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff !important;
+        font-size: 0.88rem !important;
+        font-weight: 600 !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s var(--mc-ease), background 0.3s, border-color 0.3s;
+      }
+
+      body.mc-page .copy-result-btn:hover {
+        transform: translateY(-2px);
+        background: rgba(138, 162, 255, 0.26);
+        border-color: rgba(138, 162, 255, 0.65) !important;
+      }
+
+      body.mc-page .copy-result-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      /* ---------- All-Units Live Comparison Grid ---------- */
+      .all-units-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .unit-mini-card {
+        padding: 20px 22px;
+        border-radius: 22px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72));
+        border: 1px solid rgba(51, 58, 86, 0.08);
+        box-shadow: 0 18px 42px -26px rgba(51, 58, 86, 0.42);
+        cursor: pointer;
+        transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), border-color 0.35s;
+        will-change: transform;
+      }
+
+      .unit-mini-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(138, 162, 255, 0.55);
+        box-shadow: 0 26px 54px -22px rgba(82, 101, 143, 0.5), 0 0 0 1px rgba(138, 162, 255, 0.3);
+      }
+
+      .unit-mini-card.is-selected {
+        border-color: #5b72e6;
+        background: linear-gradient(180deg, rgba(238, 242, 255, 0.96), rgba(255, 255, 255, 0.88));
+        box-shadow: 0 20px 44px -20px rgba(91, 114, 230, 0.45), 0 0 0 1.5px rgba(91, 114, 230, 0.45);
+      }
+
+      .unit-mini-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .unit-mini-name {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--mc-muted);
+      }
+
+      .unit-mini-tag {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #4f63d6;
+        background: rgba(138, 162, 255, 0.16);
+      }
+
+      .unit-mini-val {
+        margin-top: 10px;
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--mc-navy);
+        word-break: break-all;
+      }
+
+      /* ---------- Quick Reference Cards ---------- */
+      .ref-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .ref-card {
+        padding: 28px 26px;
+        border-radius: 26px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72));
+        border: 1px solid rgba(51, 58, 86, 0.08);
+        box-shadow: 0 20px 48px -28px rgba(51, 58, 86, 0.42);
+        transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), border-color 0.35s;
+        will-change: transform;
+      }
+
+      .ref-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(138, 162, 255, 0.55);
+        box-shadow: 0 28px 60px -22px rgba(82, 101, 143, 0.52);
+      }
+
+      .ref-card h3 {
+        margin-top: 16px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--mc-navy);
+      }
+
+      .ref-card ul {
+        list-style: none;
+        margin-top: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .ref-card li {
+        font-size: 0.92rem;
+        color: var(--mc-muted);
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed rgba(51, 58, 86, 0.1);
+      }
+
+      .ref-card li:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .ref-card li strong {
+        color: var(--mc-navy);
+        font-weight: 600;
+      }
+
+      @keyframes mass-pop {
+        0% { transform: scale(0.96); opacity: 0.65; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 960px) {
+        .converter-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .converter-grid .field-group:first-child {
+          grid-column: 1 / -1;
+        }
+        .converter-grid .swap-btn {
+          grid-column: 1 / -1;
+          width: 100% !important;
+          height: 46px !important;
+        }
+        .all-units-grid,
+        .ref-cards-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 768px) {
+        body.mc-page main.mass-main-wrap {
+          margin: -42px auto 0 !important;
+          padding: 0 !important;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .converter-grid {
+          grid-template-columns: 1fr;
+        }
+        .all-units-grid,
+        .ref-cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .mass-result-box {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        body.mc-page .copy-result-btn {
+          width: 100% !important;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="mc-page">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-watcher"></div>
+
+    <!-- Navbar -->
+    <nav>
+      <div class="navbar">
+        <i class='bx bx-menu' aria-label="Open menu"></i>
+        <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+        <div class="nav-links">
+          <div class="sidebar-logo">
+            <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+            <i class='bx bx-x' aria-label="Close menu"></i>
+          </div>
+          <ul class="links">
+            <li>
+              <a href="./calculations.html">Calculations</a>
+              <i class='bx bxs-chevron-down bhindi tomato'></i>
+              <ul class="faraz bottle">
+                <li><a href="./area.html">Area</a></li>
+                <li><a href="./length.html">Length</a></li>
+                <li><a href="./volume.html">Volume</a></li>
+                <li><a href="./temperature.html">Temperature</a></li>
+                <li><a href="./mass.html">Mass</a></li>
+                <li><a href="./currency.html">Currency</a></li>
+              </ul>
+            </li>
+            <li><a href="./history.html">History</a></li>
+            <li><a href="./articles.html">Articles</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./faq.html">FAQs</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <button type="button" id="getAppBtn" class="get-app-btn" aria-label="Install Metric Conversion App">
+          <i data-lucide="download"></i>
+          <span>Get App</span>
+        </button>
+      </div>
+    </nav>
+    <!-- End of Navbar -->
+
+    <!-- Aurora Hero -->
+    <header class="mc-subhero mass-hero-bg">
+      <div class="mc-subhero-orbs" aria-hidden="true">
+        <span class="mc-orb mc-orb-1"></span>
+        <span class="mc-orb mc-orb-2"></span>
+      </div>
+
+      <div class="mc-subhero-inner">
+        <nav class="mc-breadcrumb-bar" aria-label="Breadcrumb" data-aos="fade-down">
+          <a href="./index.html"><i class="fa-solid fa-house"></i> Home</a>
+          <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+          <a href="./calculations.html">Calculations</a>
+          <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
+          <span class="current">Mass</span>
+        </nav>
+
+        <div data-aos="fade-up" data-aos-delay="80">
+          <span class="mc-badge"><span class="dot"></span>SI &amp; Avoirdupois Precision</span>
+        </div>
+
+        <h1 data-aos="fade-up" data-aos-delay="140">Mass <span>Conversion Tool</span></h1>
+        <p data-aos="fade-up" data-aos-delay="220">
+          Convert kilograms, grams, milligrams, metric tons, ounces, pounds, stones, short tons, and long tons in real time with exact international weight standards.
+        </p>
+
+        <div class="mc-pill-row" data-aos="fade-up" data-aos-delay="300">
+          <span class="mc-pill"><i data-lucide="scale"></i>9 Mass Units</span>
+          <span class="mc-pill"><i data-lucide="zap"></i>Instant Live Results</span>
+          <span class="mc-pill"><i data-lucide="arrow-left-right"></i>1-Click Swap &amp; Copy</span>
+        </div>
+      </div>
+    </header>
+    <!-- End of Aurora Hero -->
+
+    <!-- Main Mass Tool Content -->
+    <main class="mass-main-wrap">
+      <!-- Interactive Converter Card -->
+      <section class="mass-converter-card fx-spotlight" data-aos="zoom-in" data-aos-duration="800">
+        <div class="converter-top-bar">
+          <div class="converter-title-group">
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="scale"></i></span>
+            <div>
+              <h2>Weight &amp; Mass Calculator</h2>
+              <p>Type any value below for automatic real-time conversion</p>
+            </div>
+          </div>
+
+          <div class="quick-pairs" role="group" aria-label="Popular unit pairs">
+            <button type="button" class="pair-chip is-active" data-from="kilograms" data-to="pounds">kg &rarr; lb</button>
+            <button type="button" class="pair-chip" data-from="pounds" data-to="kilograms">lb &rarr; kg</button>
+            <button type="button" class="pair-chip" data-from="grams" data-to="ounces">g &rarr; oz</button>
+            <button type="button" class="pair-chip" data-from="ounces" data-to="grams">oz &rarr; g</button>
+            <button type="button" class="pair-chip" data-from="kilograms" data-to="grams">kg &rarr; g</button>
+          </div>
+        </div>
+
+        <div class="converter-grid">
+          <div class="field-group">
+            <label for="inputValuel">Enter Value</label>
+            <input
+              type="number"
+              id="inputValuel"
+              class="mass-input"
+              value="1"
+              step="any"
+              inputmode="decimal"
+              placeholder="Enter mass"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="inputUnitl">From Unit</label>
+            <select id="inputUnitl" class="mass-select">
+              <option value="milligrams">Milligrams (mg)</option>
+              <option value="grams">Grams (g)</option>
+              <option value="kilograms" selected>Kilograms (kg)</option>
+              <option value="metric_tons">Metric Tons (t)</option>
+              <option value="ounces">Ounces (oz)</option>
+              <option value="pounds">Pounds (lb)</option>
+              <option value="stones">Stones (st)</option>
+              <option value="short_tons">Short Tons (US 2000 lb)</option>
+              <option value="long_tons">Long Tons (UK 2240 lb)</option>
+            </select>
+          </div>
+
+          <button type="button" id="swapUnitsBtn" class="swap-btn" title="Swap From and To units" aria-label="Swap units">
+            <i data-lucide="arrow-left-right"></i>
+          </button>
+
+          <div class="field-group">
+            <label for="outputUnitl">To Unit</label>
+            <select id="outputUnitl" class="mass-select">
+              <option value="milligrams">Milligrams (mg)</option>
+              <option value="grams">Grams (g)</option>
+              <option value="kilograms">Kilograms (kg)</option>
+              <option value="metric_tons">Metric Tons (t)</option>
+              <option value="ounces">Ounces (oz)</option>
+              <option value="pounds" selected>Pounds (lb)</option>
+              <option value="stones">Stones (st)</option>
+              <option value="short_tons">Short Tons (US 2000 lb)</option>
+              <option value="long_tons">Long Tons (UK 2240 lb)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="preset-action-row">
+          <div class="value-presets" role="group" aria-label="Quick values">
+            <span>Quick Values:</span>
+            <button type="button" class="val-chip" data-val="1">1</button>
+            <button type="button" class="val-chip" data-val="5">5</button>
+            <button type="button" class="val-chip" data-val="10">10</button>
+            <button type="button" class="val-chip" data-val="50">50</button>
+            <button type="button" class="val-chip" data-val="100">100</button>
+            <button type="button" class="val-chip" data-val="1000">1000</button>
+          </div>
+
+          <button type="button" id="convertBtnl">
+            <i data-lucide="sparkles"></i>
+            <span>Convert Now</span>
+          </button>
+        </div>
+
+        <div class="mass-result-box" aria-live="polite">
+          <div class="result-readout-block">
+            <span class="result-label">Converted Result</span>
+            <p id="outputValuel">2.20462262 pounds</p>
+            <div class="formula-pill" id="formulaReadout">
+              <i data-lucide="function-square"></i>
+              <span>1 kilogram = 2.20462262 pounds</span>
+            </div>
+          </div>
+
+          <button type="button" id="copyResultBtn" class="copy-result-btn" aria-label="Copy converted result">
+            <i data-lucide="copy"></i>
+            <span id="copyBtnText">Copy Result</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Multi-Unit Comparison -->
+      <section aria-labelledby="allUnitsHeading">
+        <h2 class="mc-sec-heading" id="allUnitsHeading" data-aos="fade-up">All Units At a Glance</h2>
+        <div class="all-units-grid" id="allUnitsGrid" style="margin-top: 24px;"></div>
+      </section>
+
+      <!-- Common Reference Standards -->
+      <section aria-labelledby="refHeading">
+        <h2 class="mc-sec-heading" id="refHeading" data-aos="fade-up">Quick Reference</h2>
+        <div class="ref-cards-grid" style="margin-top: 24px;">
+          <div class="ref-card fx-spotlight" data-aos="fade-up">
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="layers"></i></span>
+            <h3>Metric (SI) Mass</h3>
+            <ul>
+              <li><span>1 Gram</span><strong>1,000 Milligrams</strong></li>
+              <li><span>1 Kilogram</span><strong>1,000 Grams</strong></li>
+              <li><span>1 Metric Ton</span><strong>1,000 Kilograms</strong></li>
+            </ul>
+          </div>
+
+          <div class="ref-card fx-spotlight" data-aos="fade-up" data-aos-delay="100">
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="weight"></i></span>
+            <h3>Imperial &amp; US Weight</h3>
+            <ul>
+              <li><span>1 Pound</span><strong>16 Ounces</strong></li>
+              <li><span>1 Stone</span><strong>14 Pounds</strong></li>
+              <li><span>1 Short Ton</span><strong>2,000 Pounds</strong></li>
+            </ul>
+          </div>
+
+          <div class="ref-card fx-spotlight" data-aos="fade-up" data-aos-delay="200">
+            <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="globe"></i></span>
+            <h3>Cross-System Bridges</h3>
+            <ul>
+              <li><span>1 Ounce</span><strong>28.3495 g</strong></li>
+              <li><span>1 Pound</span><strong>0.45359237 kg (Exact)</strong></li>
+              <li><span>1 Kilogram</span><strong>2.20462262 lb</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- End of Main Content -->
+
+    <!-- Footer -->
+    <footer class="mainfooter69">
+      <section class="topfooter69">
+        <div class="logobox69" data-aos="fade-up">
+          <h1 class="logotitle">Metric Conversion</h1>
+          <p>"Convert units effortlessly with our accurate metric converter."</p>
+        </div>
+
+        <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="labelfear69">Quick Links</h3>
+          <ul class="menubox6969">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./calculations.html">Calculations</a></li>
+            <li><a href="./faq.html">FAQs</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="labelfear69">Contact</h3>
+          <ul class="menubox6969">
+            <li><a href="#">Karachi, Pakistan</a></li>
+            <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+            <li><a href="tel:+923302199842">+92 3302199842</a></li>
+          </ul>
+        </div>
+
+        <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="labelfear69">Newsletter</h3>
+          <p class="newslettermessage">
+            Subscribe to our newsletter to get
+            your news, update, and special offers
+          </p>
+          <form class="inputbox69">
+            <input
+              class="emailinput69 redgreen"
+              placeholder="Enter your email"
+              type="email"
+              name="email"
+              pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+              required
+            >
+            <button class="sendbtn69" type="submit" aria-label="Subscribe">
+              <i class='bx bxs-send'></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="bottomfooter">
+        <p class="copyrighttxt69">© 2024 Metric Conversion. All Rights Reserved.</p>
+        <div class="socialmedia">
+          <ul class="hell">
+            <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+            <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+            <li><a href="#" aria-label="Google Plus"><i class="fab fa-google-plus-g icon"></i></a></li>
+          </ul>
+        </div>
+      </section>
+    </footer>
+    <!-- End of Footer -->
+
+    <!-- Icon + Animation Libraries -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Shared Site Script (Security, Navbar, PWA Install, Lucide, AOS, Spotlight, Toast) -->
+    <script src="./javascript/script.js"></script>
+
+    <!-- Mass Converter Logic -->
+    <script>
+      (() => {
+        'use strict';
+
+        const $ = (sel, ctx = document) => ctx.querySelector(sel);
+        const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+        // Exact international kilogram equivalents (1 lb = 0.45359237 kg)
+        const UNIT_META = {
+          milligrams:  { label: 'Milligrams',  singular: 'milligram',  abbr: 'mg',     toKg: 0.000001 },
+          grams:       { label: 'Grams',       singular: 'gram',       abbr: 'g',      toKg: 0.001 },
+          kilograms:   { label: 'Kilograms',   singular: 'kilogram',   abbr: 'kg',     toKg: 1 },
+          metric_tons: { label: 'Metric Tons', singular: 'metric ton', abbr: 't',      toKg: 1000 },
+          ounces:      { label: 'Ounces',      singular: 'ounce',      abbr: 'oz',     toKg: 0.028349523125 },
+          pounds:      { label: 'Pounds',      singular: 'pound',      abbr: 'lb',     toKg: 0.45359237 },
+          stones:      { label: 'Stones',      singular: 'stone',      abbr: 'st',     toKg: 6.35029318 },
+          short_tons:  { label: 'Short Tons',  singular: 'short ton',  abbr: 'US ton', toKg: 907.18474 },
+          long_tons:   { label: 'Long Tons',   singular: 'long ton',   abbr: 'UK ton', toKg: 1016.0469088 }
+        };
+
+        const inputEl      = $('#inputValuel');
+        const fromEl       = $('#inputUnitl');
+        const toEl         = $('#outputUnitl');
+        const outputEl     = $('#outputValuel');
+        const formulaEl    = $('#formulaReadout span');
+        const convertBtn   = $('#convertBtnl');
+        const swapBtn      = $('#swapUnitsBtn');
+        const copyBtn      = $('#copyResultBtn');
+        const copyBtnText  = $('#copyBtnText');
+        const allUnitsGrid = $('#allUnitsGrid');
+        const pairChips    = $$('.pair-chip');
+        const valChips     = $$('.val-chip');
+
+        // Clean number formatter without floating-point noise or small-value truncation
+        const formatNumber = (num) => {
+          if (!Number.isFinite(num)) return '—';
+          if (num === 0) return '0';
+          const abs = Math.abs(num);
+          if (abs >= 1e12 || (abs > 0 && abs < 1e-6)) {
+            return num.toExponential(6).replace(/\.?0+e/, 'e');
+          }
+          const rounded = Number(num.toPrecision(10));
+          return rounded.toLocaleString('en-US', { maximumFractionDigits: 8 });
+        };
+
+        // Build All-Units Live Comparison Cards once
+        const unitCardMap = {};
+        if (allUnitsGrid) {
+          Object.entries(UNIT_META).forEach(([key, meta], idx) => {
+            const card = document.createElement('div');
+            card.className = 'unit-mini-card fx-spotlight';
+            card.dataset.unit = key;
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', String((idx % 3) * 80));
+            card.title = `Click to convert into ${meta.label}`;
+            card.innerHTML = `
+              <div class="unit-mini-top">
+                <span class="unit-mini-name">${meta.label}</span>
+                <span class="unit-mini-tag">${meta.abbr}</span>
+              </div>
+              <div class="unit-mini-val" data-val-out>—</div>
+            `;
+            card.addEventListener('click', () => {
+              toEl.value = key;
+              calculate(true);
+            });
+            allUnitsGrid.appendChild(card);
+            unitCardMap[key] = card;
+          });
+        }
+
+        const updatePairChipState = (fromKey, toKey) => {
+          pairChips.forEach((chip) => {
+            chip.classList.toggle(
+              'is-active',
+              chip.dataset.from === fromKey && chip.dataset.to === toKey
+            );
+          });
+        };
+
+        const calculate = (animateResult = false) => {
+          const raw = inputEl.value.trim();
+          const val = parseFloat(raw);
+          const fromKey = fromEl.value;
+          const toKey = toEl.value;
+          const fromMeta = UNIT_META[fromKey];
+          const toMeta = UNIT_META[toKey];
+
+          updatePairChipState(fromKey, toKey);
+
+          // Update unit ratio formula readout
+          const unitRatio = fromMeta.toKg / toMeta.toKg;
+          const targetUnitWord = unitRatio === 1 ? toMeta.singular : toMeta.label.toLowerCase();
+          if (formulaEl) {
+            formulaEl.textContent = `1 ${fromMeta.singular} = ${formatNumber(unitRatio)} ${targetUnitWord}`;
+          }
+
+          if (raw === '' || !Number.isFinite(val)) {
+            outputEl.textContent = 'Enter a mass value';
+            Object.values(unitCardMap).forEach((card) => {
+              card.classList.toggle('is-selected', card.dataset.unit === toKey);
+              const valNode = card.querySelector('[data-val-out]');
+              if (valNode) valNode.textContent = '—';
+            });
+            return;
+          }
+
+          const valueInKg = val * fromMeta.toKg;
+          const converted = valueInKg / toMeta.toKg;
+          const resultUnitLabel = Math.abs(converted) === 1 ? toMeta.singular : toMeta.label.toLowerCase();
+
+          outputEl.textContent = `${formatNumber(converted)} ${resultUnitLabel}`;
+
+          if (animateResult) {
+            outputEl.classList.remove('pop');
+            void outputEl.offsetWidth;
+            outputEl.classList.add('pop');
+          }
+
+          // Sync all-units comparison cards
+          Object.entries(unitCardMap).forEach(([key, card]) => {
+            card.classList.toggle('is-selected', key === toKey);
+            const valNode = card.querySelector('[data-val-out]');
+            if (valNode) {
+              const unitVal = valueInKg / UNIT_META[key].toKg;
+              valNode.textContent = `${formatNumber(unitVal)} ${UNIT_META[key].abbr}`;
+            }
+          });
+        };
+
+        // Real-time listeners
+        inputEl.addEventListener('input', () => calculate(false));
+        fromEl.addEventListener('change', () => calculate(true));
+        toEl.addEventListener('change', () => calculate(true));
+
+        convertBtn.addEventListener('click', () => {
+          if (inputEl.value.trim() === '' || !Number.isFinite(parseFloat(inputEl.value))) {
+            inputEl.focus();
+            outputEl.textContent = 'Please enter a valid number';
+            return;
+          }
+          calculate(true);
+        });
+
+        // Swap units with smooth rotation
+        let rotated = false;
+        swapBtn.addEventListener('click', () => {
+          rotated = !rotated;
+          swapBtn.classList.toggle('is-rotated', rotated);
+          const temp = fromEl.value;
+          fromEl.value = toEl.value;
+          toEl.value = temp;
+          calculate(true);
+        });
+
+        // Popular unit pair chips
+        pairChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            fromEl.value = chip.dataset.from;
+            toEl.value = chip.dataset.to;
+            calculate(true);
+          });
+        });
+
+        // Quick preset values
+        valChips.forEach((chip) => {
+          chip.addEventListener('click', () => {
+            inputEl.value = chip.dataset.val;
+            calculate(true);
+          });
+        });
+
+        // Copy result to clipboard
+        let copyTimer = null;
+        copyBtn.addEventListener('click', async () => {
+          const text = outputEl.textContent.trim();
+          if (!text || text.startsWith('Enter') || text.startsWith('Please')) return;
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtnText.textContent = 'Copied!';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyBtnText.textContent = 'Copy Result';
+            }, 2000);
+          } catch (_) {
+            copyBtnText.textContent = 'Press Ctrl+C';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyBtnText.textContent = 'Copy Result';
+            }, 2000);
+          }
+        });
+
+        // Initial calculation on load
+        calculate(false);
+      })();
+    </script>
+  </body>
+</html>

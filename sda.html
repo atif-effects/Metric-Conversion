@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert any unit, anywhere—instantly! Free, fast, and accurate metric and imperial unit converter for length, area, volume, temperature, mass, and currency.">
+    <meta name="theme-color" content="#333a56">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icon/icon-512.png">
+    <link rel="apple-touch-icon" href="./icon/icon-512.png">
+
+    <!-- Icon & Animation Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+    <!-- Project Stylesheets -->
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <link rel="stylesheet" href="./css/mediaquery.css">
+
+    <title>Home — Metric Conversion</title>
+
+    <!-- Fallback if JavaScript is disabled -->
+    <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+    <!-- =====================================================================
+         HOME PAGE ENHANCEMENTS (Scoped to sda.html / index.html)
+         ===================================================================== -->
+    <style id="home-page-styles">
+      /* ---------- Aurora Home Hero (Overrides legacy scroll-timeline fade) ---------- */
+      body.mc-page .homeheader {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        min-height: clamp(560px, 84vh, 780px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(72px, 10vw, 120px) 20px clamp(96px, 12vw, 145px);
+        background-image:
+          linear-gradient(135deg, rgba(20, 25, 52, 0.90), rgba(40, 49, 92, 0.82)),
+          url(./images/img.jpg);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+        animation: none !important;
+      }
+
+      body.mc-page .homeheader::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 54px 54px;
+        -webkit-mask-image: radial-gradient(ellipse at center, #000 32%, transparent 78%);
+        mask-image: radial-gradient(ellipse at center, #000 32%, transparent 78%);
+      }
+
+      body.mc-page .hero-section {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 880px;
+        margin: 0 auto;
+      }
+
+      body.mc-page .hero-content {
+        width: 100%;
+        animation: none !important;
+      }
+
+      body.mc-page .hero-section h1 {
+        margin-top: 0 !important;
+        font-size: clamp(2.35rem, 6vw, 4.25rem) !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.025em;
+        line-height: 1.08;
+        color: #ffffff;
+        text-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+      }
+
+      body.mc-page .hero-section h1 span {
+        background: linear-gradient(100deg, #b9c7ff 0%, #8aa2ff 35%, #c4b5fd 68%, #5eead4 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        animation: mc-shine 7s linear infinite;
+      }
+
+      body.mc-page .hero-section p {
+        max-width: 650px !important;
+        margin: 20px auto 0 !important;
+        font-size: clamp(1rem, 1.7vw, 1.16rem) !important;
+        font-weight: 300;
+        line-height: 1.72;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .hero-cta-group {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 32px;
+      }
+
+      .mc-ghost-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: #eef2ff;
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        transition: transform 0.35s var(--mc-ease), background 0.3s, border-color 0.3s;
+      }
+
+      .mc-ghost-btn:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(138, 162, 255, 0.65);
+        color: #fff;
+      }
+
+      .mc-ghost-btn svg {
+        width: 17px;
+        height: 17px;
+        color: var(--mc-accent-3);
+      }
+
+      /* Quick Tool Jump Pills inside Hero */
+      .hero-tools-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 34px;
+      }
+
+      .hero-tool-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        font-size: 0.83rem;
+        font-weight: 500;
+        color: #e6ecff;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s var(--mc-ease), background 0.3s, border-color 0.3s, color 0.3s;
+      }
+
+      .hero-tool-pill svg {
+        width: 14px;
+        height: 14px;
+        color: var(--mc-accent-3);
+      }
+
+      .hero-tool-pill:hover {
+        transform: translateY(-2px);
+        background: rgba(138, 162, 255, 0.22);
+        border-color: rgba(138, 162, 255, 0.55);
+        color: #fff;
+      }
+
+      /* ---------- Main Page Wrapper ---------- */
+      .home-main-wrap {
+        width: min(1140px, 92%);
+        margin: -56px auto 0;
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(44px, 6vw, 76px);
+      }
+
+      /* ---------- Section 1: Why Our Converter? ---------- */
+      body.mc-page .sec1 {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+        max-width: 100% !important;
+        display: block;
+      }
+
+      body.mc-page .box1 {
+        width: 100% !important;
+        border-radius: 32px;
+        padding: clamp(28px, 4.5vw, 52px);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
+        border: 1px solid rgba(255, 255, 255, 0.98);
+        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(20px);
+        box-shadow: 0 34px 80px -34px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      }
+
+      body.mc-page .box1 h1 {
+        margin-top: 0 !important;
+        font-size: clamp(1.75rem, 3.6vw, 2.55rem) !important;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #333a56 0%, #52658f 55%, #7b8fe0 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+      }
+
+      .why-subtitle {
+        max-width: 600px;
+        margin: 10px auto 0;
+        font-size: 0.98rem;
+        color: var(--mc-muted);
+      }
+
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 34px;
+        text-align: left;
+      }
+
+      body.mc-page .box1 .hdg1 {
+        grid-column: span 2;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 26px 24px;
+        border-radius: 24px !important;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(51, 58, 86, 0.08);
+        box-shadow: 0 18px 42px -26px rgba(51, 58, 86, 0.4);
+        transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), border-color 0.35s;
+        will-change: transform;
+      }
+
+      /* Center last 2 items cleanly on 6-col desktop grid */
+      body.mc-page .box1 .hdg1:nth-child(4) {
+        grid-column: 2 / span 2;
+      }
+
+      body.mc-page .box1 .hdg1:nth-child(5) {
+        grid-column: 4 / span 2;
+      }
+
+      body.mc-page .box1 .hdg1:hover {
+        transform: translateY(-6px);
+        border-color: rgba(138, 162, 255, 0.55);
+        box-shadow: 0 26px 56px -22px rgba(82, 101, 143, 0.5), 0 0 0 1px rgba(138, 162, 255, 0.3);
+      }
+
+      body.mc-page .box1 .hdg1:hover .mc-icon-tile {
+        transform: scale(1.08) rotate(-4deg);
+        color: #fff;
+        background: var(--mc-grad-brand);
+        border-color: transparent;
+        box-shadow: 0 12px 26px -8px rgba(91, 114, 230, 0.8);
+      }
+
+      body.mc-page .box1 .hdg1 h2 {
+        margin-top: 16px;
+        padding: 0 !important;
+        text-align: left !important;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--mc-navy);
+      }
+
+      body.mc-page .box1 .hdg1 p {
+        margin-top: 8px;
+        text-align: left !important;
+        font-size: 0.93rem;
+        line-height: 1.65;
+        color: var(--mc-muted);
+      }
+
+      .why-cta-wrap {
+        margin-top: 34px;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* ---------- Section 2: How It Works (Fixes legacy fixed-height overlap) ---------- */
+      body.mc-page .sec2 {
+        margin-top: 26px !important;
+      }
+
+      body.mc-page .hdg2 {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 24px !important;
+        align-items: stretch;
+      }
+
+      body.mc-page .hdg2 .a {
+        width: 100% !important;
+        height: auto !important;
+        padding: 32px 28px;
+        border-radius: 26px !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.74));
+        border: 1px solid rgba(51, 58, 86, 0.08);
+        box-shadow: 0 22px 50px -28px rgba(51, 58, 86, 0.44);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+        transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), border-color 0.35s;
+        will-change: transform;
+      }
+
+      body.mc-page .hdg2 .a:hover {
+        transform: translateY(-7px);
+        border-color: rgba(138, 162, 255, 0.55);
+        box-shadow: 0 30px 62px -22px rgba(82, 101, 143, 0.54), 0 0 0 1px rgba(138, 162, 255, 0.3);
+      }
+
+      body.mc-page .hdg2 .a:hover .mc-icon-tile {
+        transform: scale(1.08) rotate(-4deg);
+        color: #fff;
+        background: var(--mc-grad-brand);
+        border-color: transparent;
+        box-shadow: 0 12px 26px -8px rgba(91, 114, 230, 0.8);
+      }
+
+      .step-card-head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .step-badge {
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #4f63d6;
+        background: rgba(138, 162, 255, 0.16);
+        border: 1px solid rgba(138, 162, 255, 0.32);
+      }
+
+      body.mc-page .hdg2 .a h3 {
+        margin-top: 20px !important;
+        padding: 0 !important;
+        text-align: left !important;
+        font-size: 1.32rem !important;
+        font-weight: 700;
+        color: var(--mc-navy) !important;
+      }
+
+      body.mc-page .hdg2 .a p {
+        width: 100% !important;
+        margin: 12px 0 0 !important;
+        text-align: left !important;
+        font-size: 0.96rem !important;
+        line-height: 1.75 !important;
+        color: var(--mc-muted) !important;
+      }
+
+      /* ---------- Section 3: Feature Showcase Cards (Fixes legacy 370px/1260px margin hack) ---------- */
+      body.mc-page .container {
+        width: 100% !important;
+        margin: 26px 0 0 !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 24px !important;
+      }
+
+      body.mc-page .card,
+      body.mc-page .card1,
+      body.mc-page .card2,
+      body.mc-page .card11 {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 225px;
+        margin: 0 !important;
+        padding: 32px 30px;
+        border-radius: 28px !important;
+        background-attachment: scroll !important;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 24px 55px -24px rgba(24, 29, 58, 0.65);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.35s;
+        will-change: transform;
+      }
+
+      body.mc-page .card {
+        background-image: linear-gradient(155deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.78)), url(./images/ccc.jpg);
+      }
+
+      body.mc-page .card1 {
+        background-image: linear-gradient(155deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.78)), url(./images/12.jpg);
+      }
+
+      body.mc-page .card2 {
+        background-image: linear-gradient(155deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.78)), url(./images/14.jpg);
+      }
+
+      body.mc-page .card11 {
+        background-image: linear-gradient(155deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.78)), url(./images/13.jpg);
+      }
+
+      body.mc-page .card:hover,
+      body.mc-page .card1:hover,
+      body.mc-page .card2:hover,
+      body.mc-page .card11:hover {
+        transform: translateY(-7px);
+        border-color: rgba(138, 162, 255, 0.6);
+        box-shadow: 0 32px 66px -22px rgba(24, 29, 58, 0.8), 0 0 0 1px rgba(138, 162, 255, 0.35);
+      }
+
+      .showcase-icon {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 18px;
+        border-radius: 14px;
+        display: inline-grid;
+        place-items: center;
+        color: var(--mc-accent-3);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      .showcase-icon svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      body.mc-page .card h2,
+      body.mc-page .card1 h2,
+      body.mc-page .card2 h2,
+      body.mc-page .card11 h2 {
+        padding: 0 !important;
+        font-size: 1.32rem;
+        font-weight: 700;
+        color: #ffffff !important;
+      }
+
+      body.mc-page .card p,
+      body.mc-page .card1 p,
+      body.mc-page .card2 p,
+      body.mc-page .card11 p {
+        padding: 0 !important;
+        margin-top: 8px;
+        font-size: 0.96rem;
+        line-height: 1.65;
+        color: rgba(232, 238, 255, 0.86) !important;
+      }
+
+      /* ---------- Section 4: Interactive Demo Tool (Feet <-> Inches) ---------- */
+      body.mc-page .boss {
+        margin-top: 26px;
+        display: block;
+      }
+
+      body.mc-page .car {
+        position: relative;
+        overflow: hidden;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: clamp(28px, 4.5vw, 48px);
+        border-radius: 32px !important;
+        border: 1px solid rgba(138, 162, 255, 0.28) !important;
+        background:
+          radial-gradient(650px 320px at 90% 0%, rgba(138, 162, 255, 0.24), transparent 68%),
+          radial-gradient(550px 280px at 8% 100%, rgba(94, 234, 212, 0.16), transparent 65%),
+          linear-gradient(135deg, #1f2447 0%, #2b3260 55%, #1d2342 100%) !important;
+        box-shadow: 0 34px 80px -28px rgba(24, 29, 58, 0.78) !important;
+      }
+
+      .demo-top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        text-align: left;
+      }
+
+      body.mc-page #heading1 {
+        margin-top: 0 !important;
+        text-align: left !important;
+        font-size: clamp(1.5rem, 3vw, 2.1rem) !important;
+        font-weight: 800;
+        color: #ffffff !important;
+      }
+
+      .demo-sub {
+        margin-top: 4px;
+        font-size: 0.94rem;
+        color: #cfd8f6;
+      }
+
+      .demo-live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #dbe3ff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .demo-live-pill svg {
+        width: 15px;
+        height: 15px;
+        color: var(--mc-accent-3);
+      }
+
+      body.mc-page .contentt {
+        width: 100% !important;
+        margin: 26px 0 0 !important;
+        padding: clamp(20px, 3vw, 30px) !important;
+        border-radius: 24px !important;
+        background: rgba(255, 255, 255, 0.07) !important;
+        background-image: none !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        box-shadow: none !important;
+        display: grid !important;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: end;
+        gap: 18px;
+        text-align: left !important;
+      }
+
+      body.mc-page .contentt1 {
+        display: flex !important;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      body.mc-page .contentt1 label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #aebaf0 !important;
+      }
+
+      body.mc-page .contentt2 {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 56px;
+        margin: 0 !important;
+        padding: 0 18px !important;
+        border-radius: 16px !important;
+        font-size: 1.35rem !important;
+        font-weight: 700 !important;
+        font-variant-numeric: tabular-nums;
+        text-align: left !important;
+        color: #ffffff !important;
+        background: rgba(16, 20, 44, 0.65) !important;
+        border: 1.5px solid rgba(138, 162, 255, 0.35) !important;
+        outline: none;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+
+      body.mc-page .contentt2:focus {
+        border-color: var(--mc-accent-3) !important;
+        box-shadow: 0 0 0 4px rgba(94, 234, 212, 0.2) !important;
+      }
+
+      .demo-eq-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #fff;
+        background: var(--mc-grad-brand);
+        box-shadow: 0 12px 26px -8px rgba(122, 103, 240, 0.85);
+      }
+
+      .demo-bottom-bar {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .demo-presets {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .demo-presets span {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #aebaf0;
+        margin-right: 4px;
+      }
+
+      body.mc-page .demo-preset-btn {
+        width: auto !important;
+        margin: 0 !important;
+        padding: 6px 14px !important;
+        border-radius: 999px !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        color: #e6ecff !important;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        cursor: pointer;
+        transition: transform 0.25s var(--mc-ease), background 0.25s, border-color 0.25s;
+      }
+
+      body.mc-page .demo-preset-btn:hover {
+        transform: translateY(-2px);
+        background: rgba(138, 162, 255, 0.25);
+        border-color: rgba(138, 162, 255, 0.6) !important;
+      }
+
+      /* ---------- Responsive Breakpoints ---------- */
+      @media (max-width: 960px) {
+        .why-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        body.mc-page .box1 .hdg1,
+        body.mc-page .box1 .hdg1:nth-child(4),
+        body.mc-page .box1 .hdg1:nth-child(5) {
+          grid-column: span 1;
+        }
+        body.mc-page .box1 .hdg1:last-child {
+          grid-column: 1 / -1;
+        }
+        body.mc-page .hdg2 {
+          grid-template-columns: 1fr !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .home-main-wrap {
+          margin: -42px auto 0;
+        }
+        body.mc-page .container {
+          grid-template-columns: 1fr !important;
+        }
+        body.mc-page .contentt {
+          grid-template-columns: 1fr !important;
+          justify-items: stretch;
+        }
+        .demo-eq-badge {
+          width: 100%;
+          height: 44px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        body.mc-page .box1 .hdg1:last-child {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="mc-page">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-watcher"></div>
+
+    <!-- Navbar -->
+    <nav>
+      <div class="navbar">
+        <i class='bx bx-menu' aria-label="Open menu"></i>
+        <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+        <div class="nav-links">
+          <div class="sidebar-logo">
+            <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+            <i class='bx bx-x' aria-label="Close menu"></i>
+          </div>
+          <ul class="links">
+            <li>
+              <a href="./calculations.html">Calculations</a>
+              <i class='bx bxs-chevron-down bhindi tomato'></i>
+              <ul class="faraz bottle">
+                <li><a href="./area.html">Area</a></li>
+                <li><a href="./length.html">Length</a></li>
+                <li><a href="./volume.html">Volume</a></li>
+                <li><a href="./temperature.html">Temperature</a></li>
+                <li><a href="./mass.html">Mass</a></li>
+                <li><a href="./currency.html">Currency</a></li>
+              </ul>
+            </li>
+            <li><a href="./history.html">History</a></li>
+            <li><a href="./articles.html">Articles</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./faq.html">FAQs</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <button type="button" id="getAppBtn" class="get-app-btn" aria-label="Install Metric Conversion App">
+          <i data-lucide="download"></i>
+          <span>Get App</span>
+        </button>
+      </div>
+    </nav>
+    <!-- End of Navbar -->
+
+    <!-- Aurora Hero Header -->
+    <header class="homeheader">
+      <div class="mc-subhero-orbs" aria-hidden="true">
+        <span class="mc-orb mc-orb-1"></span>
+        <span class="mc-orb mc-orb-2"></span>
+      </div>
+
+      <div class="hero-section">
+        <div class="hero-content">
+          <div data-aos="fade-down">
+            <span class="mc-badge"><span class="dot"></span>Fast, Accurate &amp; Offline-Ready Unit Converter</span>
+          </div>
+
+          <h1 data-aos="fade-up" data-aos-delay="100">Convert Any Unit,<br><span>Anywhere—Instantly!</span></h1>
+          <p data-aos="fade-up" data-aos-delay="180">
+            Whether it's kilometers to miles or grams to ounces, our easy-to-use tool lets you convert any metric effortlessly.
+          </p>
+
+          <div class="hero-cta-group" data-aos="fade-up" data-aos-delay="260">
+            <a href="./calculations.html" class="mc-primary-btn">
+              <span>Convert Now</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#demoToolSection" class="mc-ghost-btn">
+              <i data-lucide="sliders-horizontal"></i>
+              <span>Try Quick Demo</span>
+            </a>
+          </div>
+
+          <div class="hero-tools-bar" data-aos="fade-up" data-aos-delay="340">
+            <a href="./area.html" class="hero-tool-pill"><i data-lucide="square"></i>Area</a>
+            <a href="./length.html" class="hero-tool-pill"><i data-lucide="ruler"></i>Length</a>
+            <a href="./volume.html" class="hero-tool-pill"><i data-lucide="beaker"></i>Volume</a>
+            <a href="./temperature.html" class="hero-tool-pill"><i data-lucide="thermometer"></i>Temperature</a>
+            <a href="./mass.html" class="hero-tool-pill"><i data-lucide="scale"></i>Mass</a>
+            <a href="./currency.html" class="hero-tool-pill"><i data-lucide="coins"></i>Currency</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- End of Header -->
+
+    <!-- Main Content -->
+    <div class="home-main-wrap">
+      <!-- Section 1: Why Our Converter? -->
+      <section class="sec1" aria-labelledby="whyHeading">
+        <div class="box1" data-aos="fade-up">
+          <h1 id="whyHeading">Why Our Converter?</h1>
+          <p class="why-subtitle">Built for speed, clarity, and everyday precision across all measurement systems.</p>
+
+          <div class="why-grid">
+            <div class="hdg1 fx-spotlight" data-aos="fade-up" data-aos-delay="60">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="layers"></i></span>
+              <h2>Wide Range of Units</h2>
+              <p>Convert length, weight, volume, temperature, area, and currency effortlessly.</p>
+            </div>
+
+            <div class="hdg1 fx-spotlight" data-aos="fade-up" data-aos-delay="120">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="sparkles"></i></span>
+              <h2>Simple Interface</h2>
+              <p>No complicated menus or options—just input your value and get an instant result.</p>
+            </div>
+
+            <div class="hdg1 fx-spotlight" data-aos="fade-up" data-aos-delay="180">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="badge-check"></i></span>
+              <h2>100% Free</h2>
+              <p>Use the converter anytime, anywhere, with no subscription or sign-up required.</p>
+            </div>
+
+            <div class="hdg1 fx-spotlight" data-aos="fade-up" data-aos-delay="240">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="crosshair"></i></span>
+              <h2>Accurate Results</h2>
+              <p>Get precise conversions using trusted international formulas and SI standards.</p>
+            </div>
+
+            <div class="hdg1 fx-spotlight" data-aos="fade-up" data-aos-delay="300">
+              <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="smartphone"></i></span>
+              <h2>Mobile-Friendly</h2>
+              <p>Perfect for on-the-go conversions while traveling, cooking, or learning.</p>
+            </div>
+          </div>
+
+          <div class="why-cta-wrap" data-aos="fade-up" data-aos-delay="340">
+            <a href="./calculations.html" class="mc-primary-btn">
+              <span>Start Using the Tool</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- End of Section 1 -->
+
+      <!-- Section 2: How It Works -->
+      <div aria-labelledby="howHeading">
+        <h2 class="mc-sec-heading" id="howHeading" data-aos="fade-up">How It Works</h2>
+        <section class="sec2">
+          <div class="hdg2">
+            <div class="a fx-spotlight" data-aos="fade-up" data-aos-delay="60">
+              <div class="step-card-head">
+                <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="keyboard"></i></span>
+                <span class="step-badge">STEP 01</span>
+              </div>
+              <h3>User Input</h3>
+              <p>Metric conversion websites allow users to input measurements like length, weight, or temperature and instantly convert them between systems. They are useful for professionals and travelers needing quick, accurate results.</p>
+            </div>
+
+            <div class="a fx-spotlight" data-aos="fade-up" data-aos-delay="140">
+              <div class="step-card-head">
+                <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="cpu"></i></span>
+                <span class="step-badge">STEP 02</span>
+              </div>
+              <h3>Automated Process</h3>
+              <p>After inputting the values, the tool uses predefined algorithms and conversion factors to calculate the result. It applies the appropriate mathematical formula to convert between units, such as multiplying or dividing by a constant factor.</p>
+            </div>
+
+            <div class="a fx-spotlight" data-aos="fade-up" data-aos-delay="220">
+              <div class="step-card-head">
+                <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="check-circle-2"></i></span>
+                <span class="step-badge">STEP 03</span>
+              </div>
+              <h3>Accurate Output</h3>
+              <p>Metric conversion tools ensure precision by relying on standard conversion factors that are universally accepted. Whether converting distance, weight, or temperature, the tool delivers accurate and consistent results.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- End of Section 2 -->
+
+      <!-- Section 3: Feature Showcase Cards -->
+      <div aria-labelledby="featuresHeading">
+        <h2 class="mc-sec-heading" id="featuresHeading" data-aos="fade-up">Core Capabilities</h2>
+        <div class="container">
+          <div class="card fx-spotlight" data-aos="fade-up" data-aos-delay="60">
+            <span class="showcase-icon" aria-hidden="true"><i data-lucide="zap"></i></span>
+            <h2>Accuracy &amp; Speed</h2>
+            <p>Get fast and accurate conversions across dozens of metric and imperial units.</p>
+          </div>
+
+          <div class="card1 fx-spotlight" data-aos="fade-up" data-aos-delay="120">
+            <span class="showcase-icon" aria-hidden="true"><i data-lucide="grid"></i></span>
+            <h2>Versatile Conversion Types</h2>
+            <p>Convert between lengths, weights, temperatures, areas, volumes, and currencies.</p>
+          </div>
+
+          <div class="card2 fx-spotlight" data-aos="fade-up" data-aos-delay="180">
+            <span class="showcase-icon" aria-hidden="true"><i data-lucide="tablet-smartphone"></i></span>
+            <h2>Mobile-Friendly</h2>
+            <p>Access it anytime, anywhere, in whatever place on any phone, tablet, or desktop.</p>
+          </div>
+
+          <div class="card11 fx-spotlight" data-aos="fade-up" data-aos-delay="240">
+            <span class="showcase-icon" aria-hidden="true"><i data-lucide="sliders"></i></span>
+            <h2>Multi-Unit Comparisons</h2>
+            <p>View instant side-by-side results across standard definitions and unit scales.</p>
+          </div>
+        </div>
+      </div>
+      <!-- End of Cards -->
+
+      <!-- Section 4: Interactive Demo Tool -->
+      <div id="demoToolSection" aria-labelledby="demoSecHeading">
+        <h2 class="mc-sec-heading" id="demoSecHeading" data-aos="fade-up">Our Demo Tool</h2>
+        <div class="boss" data-aos="zoom-in" data-aos-duration="800">
+          <div class="car">
+            <div class="demo-top-bar">
+              <div>
+                <h3 id="heading1">Quick Length Converter</h3>
+                <p class="demo-sub">Type in either box below to convert between Feet and Inches in real time</p>
+              </div>
+              <span class="demo-live-pill"><i data-lucide="ruler"></i>1 Foot = 12 Inches</span>
+            </div>
+
+            <div class="contentt">
+              <div class="contentt1">
+                <label for="feet">Feet (ft)</label>
+                <input type="number" value="1" step="any" inputmode="decimal" id="feet" class="contentt2" placeholder="Enter feet">
+              </div>
+
+              <div class="demo-eq-badge" aria-hidden="true">=</div>
+
+              <div class="contentt1">
+                <label for="inch">Inches (in)</label>
+                <input type="number" value="12" step="any" inputmode="decimal" id="inch" class="contentt2" placeholder="Enter inches">
+              </div>
+            </div>
+
+            <div class="demo-bottom-bar">
+              <div class="demo-presets" role="group" aria-label="Quick feet presets">
+                <span>Quick Feet:</span>
+                <button type="button" class="demo-preset-btn" data-feet="1">1 ft</button>
+                <button type="button" class="demo-preset-btn" data-feet="3">3 ft (1 yd)</button>
+                <button type="button" class="demo-preset-btn" data-feet="5.5">5.5 ft</button>
+                <button type="button" class="demo-preset-btn" data-feet="10">10 ft</button>
+              </div>
+
+              <a href="./length.html" class="mc-ghost-btn">
+                <span>Open Full Length Tool</span>
+                <i data-lucide="arrow-up-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End of Demo Tool -->
+    </div>
+    <!-- End of Main Content -->
+
+    <!-- Footer -->
+    <footer class="mainfooter69">
+      <section class="topfooter69">
+        <div class="logobox69" data-aos="fade-up">
+          <h1 class="logotitle">Metric Conversion</h1>
+          <p>"Convert units effortlessly with our accurate metric converter."</p>
+        </div>
+
+        <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="labelfear69">Quick Links</h3>
+          <ul class="menubox6969">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./calculations.html">Calculations</a></li>
+            <li><a href="./faq.html">FAQs</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="labelfear69">Contact</h3>
+          <ul class="menubox6969">
+            <li><a href="#">Karachi, Pakistan</a></li>
+            <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+            <li><a href="tel:+923302199842">+92 3302199842</a></li>
+          </ul>
+        </div>
+
+        <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="labelfear69">Newsletter</h3>
+          <p class="newslettermessage">
+            Subscribe to our newsletter to get
+            your news, update, and special offers
+          </p>
+          <form class="inputbox69">
+            <input
+              class="emailinput69 redgreen"
+              placeholder="Enter your email"
+              type="email"
+              name="email"
+              pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+              required
+            >
+            <button class="sendbtn69" type="submit" aria-label="Subscribe">
+              <i class='bx bxs-send'></i>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="bottomfooter">
+        <p class="copyrighttxt69">© 2024 Metric Conversion. All Rights Reserved.</p>
+        <div class="socialmedia">
+          <ul class="hell">
+            <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+            <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+            <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+            <li><a href="#" aria-label="Google Plus"><i class="fab fa-google-plus-g icon"></i></a></li>
+          </ul>
+        </div>
+      </section>
+    </footer>
+    <!-- End of Footer -->
+
+    <!-- Icon + Animation Libraries -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Shared Site Script (Security, Navbar, PWA Install, Lucide, AOS, Spotlight, Toast) -->
+    <script src="./javascript/script.js"></script>
+
+    <!-- Demo Tool Bidirectional Script -->
+    <script>
+      (() => {
+        'use strict';
+
+        const feetInput = document.getElementById('feet');
+        const inchInput = document.getElementById('inch');
+        const presetBtns = document.querySelectorAll('.demo-preset-btn');
+
+        const cleanNumber = (val) => {
+          if (!Number.isFinite(val)) return '';
+          return String(Number(val.toPrecision(10)));
+        };
+
+        if (feetInput && inchInput) {
+          feetInput.addEventListener('input', function () {
+            if (this.value.trim() === '') {
+              inchInput.value = '';
+              return;
+            }
+            const f = parseFloat(this.value);
+            if (Number.isFinite(f)) {
+              inchInput.value = cleanNumber(f * 12);
+            }
+          });
+
+          inchInput.addEventListener('input', function () {
+            if (this.value.trim() === '') {
+              feetInput.value = '';
+              return;
+            }
+            const i = parseFloat(this.value);
+            if (Number.isFinite(i)) {
+              feetInput.value = cleanNumber(i / 12);
+            }
+          });
+
+          presetBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const f = parseFloat(btn.dataset.feet);
+              if (Number.isFinite(f)) {
+                feetInput.value = cleanNumber(f);
+                inchInput.value = cleanNumber(f * 12);
+              }
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

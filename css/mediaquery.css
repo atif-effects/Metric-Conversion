@@ -1,0 +1,329 @@
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* Navbar */
+@media (max-width: 960px) {
+  nav .navbar {
+    max-width: 100%;
+    padding: 0 22px;
+  }
+  nav .navbar .logo a {
+    font-size: 27px;
+  }
+  nav .navbar .links li {
+    padding: 0 9px;
+    white-space: nowrap;
+  }
+  nav .navbar .links li a {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 800px) {
+  .navbar .bx-menu {
+    display: block;
+    cursor: pointer;
+  }
+  nav .navbar .nav-links {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    display: block;
+    max-width: 280px;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    background: rgba(31, 36, 65, 0.96);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    line-height: 40px;
+    padding: 22px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1100;
+  }
+  .navbar .nav-links .sidebar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sidebar-logo .logo-name {
+    font-size: 25px;
+    color: #fff;
+  }
+  .sidebar-logo i,
+  .navbar .bx-menu {
+    font-size: 26px;
+    color: #fff;
+  }
+  nav .navbar .links {
+    display: block;
+    margin-top: 20px;
+  }
+  nav .navbar .links li .tomato {
+    line-height: 40px;
+    cursor: pointer;
+  }
+  nav .navbar .links li {
+    display: block;
+    padding: 4px 6px;
+  }
+  nav .navbar .links li .bottle {
+    position: relative;
+    top: 0;
+    box-shadow: none;
+    display: none;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding-left: 10px;
+  }
+  nav .navbar .links li .bottle li {
+    border-bottom: none;
+  }
+  .links li:hover .bhindi {
+    transform: rotate(0deg);
+  }
+  nav .navbar .links li:hover .faraz {
+    display: none;
+  }
+  .navbar .nav-links.show3 .links .faraz {
+    display: block;
+  }
+  .navbar .nav-links.show3 .links .bhindi {
+    transform: rotate(180deg);
+  }
+}
+
+@media (max-width: 480px) {
+  nav .navbar .nav-links {
+    max-width: 85%;
+  }
+}
+
+/* Footer */
+@media (max-width: 1024px) {
+  .mainfooter69 {
+    padding: 0 50px;
+  }
+  .logobox69 {
+    min-width: 100%;
+  }
+  .inputBoxww input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainfooter69 {
+    padding: 0 25px;
+  }
+  .bottomfooter {
+    flex-direction: column;
+    gap: 22px;
+  }
+}
+
+/* Legacy Pages Compatibility (While remaining 12 pages are upgraded one-by-one) */
+@media (max-width: 1280px) {
+  .container {
+    gap: 0;
+  }
+  .fear99::before {
+    clip-path: inset(50% 0 0 0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-section p {
+    max-width: 90%;
+    margin-left: 50px;
+  }
+  .sec1 {
+    padding-top: 80px;
+    max-width: 90%;
+    margin: auto;
+  }
+  .hdg2 .a p {
+    margin-top: 20px;
+    color: #252525;
+    text-align: center;
+    line-height: 25px;
+    font-size: 18px;
+    width: 80%;
+  }
+  .container {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    margin-left: 57px;
+  }
+  .card,
+  .card2,
+  .card11,
+  .card1 {
+    width: 94%;
+  }
+  .fear99::before {
+    clip-path: inset(46% 0 0 0);
+  }
+  .art-cards-container {
+    flex-wrap: wrap;
+    gap: 0.1rem;
+  }
+  .contactUs1 {
+    position: relative;
+    width: 100%;
+    padding: 60px 40px;
+  }
+  .inputBoxww {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .box1 .hdg1 {
+    height: 120px;
+  }
+  .sec2H {
+    font-size: 29px;
+    width: 89%;
+    margin-left: 40px;
+  }
+  .hdg2 {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 50px;
+  }
+  .hdg2 .a {
+    width: 100%;
+  }
+  .container {
+    margin-left: 45px;
+    margin-top: 1260px;
+  }
+  .sec2H1 {
+    font-size: 29px;
+    width: 88%;
+    margin-left: 45px;
+  }
+  .car {
+    width: 400px;
+    height: 450px;
+    background-color: #333a56;
+    border-radius: 30px;
+    margin-top: 80px;
+    border: 8px solid #52658f;
+    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.3);
+  }
+  .contentt {
+    display: grid;
+    background-image: linear-gradient(to bottom right, #333156, #52658f);
+  }
+  .main-card .cards .cardvv {
+    width: 60%;
+    margin: auto;
+    margin-bottom: 20px;
+  }
+  .fear99::before {
+    clip-path: inset(45% 0 0 0);
+  }
+  .cal-header-title {
+    margin-top: 40px;
+  }
+  .history-home .home-contenthis h4 {
+    font-size: 30px;
+  }
+  .time-line {
+    width: 100%;
+    padding: 0 16px;
+  }
+  main {
+    padding: 1rem;
+    margin-top: -3rem;
+  }
+  .art-cards-container {
+    flex-direction: column;
+  }
+  .art-cards-container .card-container {
+    width: 95%;
+    margin-bottom: 70px;
+  }
+  .faq {
+    flex-direction: column;
+  }
+  .faq-header2 {
+    margin-left: 0;
+    text-align: center;
+  }
+  .faq-img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 20px;
+    margin-top: 30px;
+    margin-left: 0;
+  }
+  .faq-box {
+    margin-top: 40px;
+    flex: 1;
+    min-width: 100%;
+    padding: 5% 0 4% 0;
+    border-left: 0;
+    border-top: 2px solid #333a56;
+  }
+  .formhehe,
+  .infowww {
+    width: 100%;
+  }
+  .boxhehe {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .mapwww {
+    width: 100%;
+    height: 400px;
+  }
+  .inputBoxww {
+    width: 100%;
+  }
+  .contactbody {
+    background: linear-gradient(90deg, #e8e8e8 0%, #e8e8e8 20%, #52658f 0%, #52658f 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  nav .navbar .links li a {
+    font-size: 16px;
+  }
+  .hero-section h1 {
+    margin-top: 100px;
+    font-size: 36px;
+  }
+  .hero-section p {
+    font-size: 16px;
+    margin: 20px auto 0;
+  }
+  .box1 {
+    width: 100%;
+  }
+  .car {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+  }
+  .article-heading h5 {
+    font-size: 3.5rem;
+  }
+  .faq-header2 {
+    margin-left: 0;
+    width: 100%;
+  }
+  .contactUs1 .title1212 h2 {
+    color: #e8e8e8;
+    font-weight: 500;
+    font-size: 32px;
+  }
+  .curr-converter {
+    width: 100%;
+    max-width: 330px;
+  }
+}

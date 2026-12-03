@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore all unit conversion tools in one place: Area, Length, Volume, Mass, Temperature, and Currency converters on Metric Conversion.">
+  <meta name="theme-color" content="#333a56">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Icons & Animation Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"/>
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Core & Shared Glassmorphic Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/mediaquery.css">
+  <link rel="stylesheet" href="./css/theme.css">
+
+  <title>Calculations | Metric Conversion</title>
+
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Scoped Calculations Hub Enhancements (keeps style.css, mediaquery.css & theme.css untouched) -->
+  <style id="calculations-page-enhancements">
+    /* Hero Background */
+    .calc-hero-bg {
+      background-image:
+        linear-gradient(135deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.82)),
+        url(./images/cal.jpg);
+    }
+
+    /* Main Wrapper Overlapping Hero */
+    .calc-main-wrap {
+      width: min(1140px, 92%);
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4vw, 44px);
+    }
+
+    /* Glassmorphic Breadcrumbs (overrides legacy position:absolute circles) */
+    body.mc-page .bread-crumbs {
+      position: relative;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.mc-page .bread-crumbs ul {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px -20px rgba(28, 33, 64, 0.45);
+    }
+
+    body.mc-page .bread-crumbs ul li {
+      width: auto;
+      margin-right: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.mc-page .bread-crumbs ul li::before {
+      content: "/";
+      position: static;
+      transform: none;
+      margin: 0 8px 0 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #9aa6c7;
+    }
+
+    body.mc-page .bread-crumbs ul li:last-child::before {
+      display: none;
+    }
+
+    body.mc-page .bread-crumbs ul li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mc-navy);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body.mc-page .bread-crumbs ul li a:hover {
+      background: rgba(138, 162, 255, 0.16);
+      color: #4f63d6;
+    }
+
+    body.mc-page .bread-crumbs ul li a i {
+      width: auto;
+      height: auto;
+      line-height: 1;
+      margin: 0;
+      font-size: 0.85rem;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.mc-page .bread-crumbs ul li.active a {
+      background: var(--mc-grad-brand);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    body.mc-page .bread-crumbs ul li.active a i {
+      color: #fff;
+    }
+
+    /* Search & Filter Toolbar */
+    .calc-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.80));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 55px -30px rgba(51, 58, 86, 0.45);
+    }
+
+    .calc-search-box {
+      position: relative;
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+    }
+
+    .calc-search-box svg {
+      position: absolute;
+      left: 16px;
+      width: 18px;
+      height: 18px;
+      color: #6b789c;
+      pointer-events: none;
+    }
+
+    .calc-search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(51, 58, 86, 0.14);
+      background: rgba(243, 245, 251, 0.9);
+      color: var(--mc-navy);
+      font-size: 0.92rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .calc-search-box input::placeholder {
+      color: #7d89ab;
+    }
+
+    .calc-search-box input:focus {
+      background: #fff;
+      border-color: var(--mc-accent);
+      box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.22);
+    }
+
+    .calc-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-filter-btn {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 9px 16px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(51, 58, 86, 0.12) !important;
+      background: rgba(243, 245, 251, 0.88);
+      color: var(--mc-navy) !important;
+      font-size: 0.84rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      transition: transform 0.25s var(--mc-ease), background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .calc-filter-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(138, 162, 255, 0.16);
+      border-color: rgba(138, 162, 255, 0.5) !important;
+      color: #4f63d6 !important;
+    }
+
+    .calc-filter-btn.is-active {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 10px 24px -8px rgba(91, 114, 230, 0.85);
+    }
+
+    /* 6-Card Bento Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .calc-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 26px 28px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.80));
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 65px -34px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.4s;
+    }
+
+    .calc-card:hover {
+      transform: translateY(-9px);
+      border-color: rgba(138, 162, 255, 0.6);
+      box-shadow: 0 36px 75px -24px rgba(82, 101, 143, 0.55), 0 0 0 1px rgba(138, 162, 255, 0.35);
+    }
+
+    .calc-card.is-hidden {
+      display: none;
+    }
+
+    .calc-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .calc-cat-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #4f63d6;
+      background: rgba(138, 162, 255, 0.16);
+      border: 1px solid rgba(138, 162, 255, 0.3);
+    }
+
+    .calc-benchmark {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--mc-muted);
+      background: rgba(51, 58, 86, 0.06);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .calc-img-orb {
+      width: 96px;
+      height: 96px;
+      margin: 6px auto 18px;
+      padding: 18px;
+      border-radius: 26px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(138, 162, 255, 0.18), rgba(167, 139, 250, 0.16));
+      border: 1px solid rgba(138, 162, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 30px -16px rgba(91, 114, 230, 0.55);
+      transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease);
+    }
+
+    .calc-card:hover .calc-img-orb {
+      transform: scale(1.07) rotate(-3deg);
+      box-shadow: 0 18px 36px -14px rgba(91, 114, 230, 0.75);
+    }
+
+    .calc-img-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .calc-card h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--mc-navy);
+      margin-bottom: 8px;
+    }
+
+    .calc-card p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--mc-muted);
+      margin-bottom: 16px;
+    }
+
+    .calc-unit-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .calc-unit-tags span {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--mc-slate);
+      background: rgba(243, 245, 251, 0.95);
+      border: 1px solid rgba(51, 58, 86, 0.09);
+    }
+
+    .calc-card-btn {
+      margin-top: auto;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: var(--mc-grad-brand);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 28px -10px rgba(91, 114, 230, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.35s var(--mc-ease), box-shadow 0.35s var(--mc-ease), filter 0.3s;
+    }
+
+    .calc-card-btn svg {
+      width: 17px;
+      height: 17px;
+      transition: transform 0.35s var(--mc-ease);
+    }
+
+    .calc-card-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 18px 36px -10px rgba(122, 103, 240, 0.95);
+    }
+
+    .calc-card-btn:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* Empty Search State */
+    .calc-empty-state {
+      display: none;
+      text-align: center;
+      padding: 42px 24px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(51, 58, 86, 0.1);
+    }
+
+    .calc-empty-state.is-visible {
+      display: block;
+    }
+
+    .calc-empty-state h3 {
+      font-size: 1.2rem;
+      color: var(--mc-navy);
+      margin-bottom: 6px;
+    }
+
+    .calc-empty-state p {
+      color: var(--mc-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Quick Instant Sandbox Strip */
+    .calc-sandbox {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: clamp(28px, 4.5vw, 44px);
+      background: linear-gradient(135deg, #1f2447 0%, #2b3260 55%, #1d2342 100%);
+      box-shadow: 0 34px 80px -28px rgba(28, 33, 64, 0.78);
+      color: #fff;
+    }
+
+    .calc-sandbox-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .calc-sandbox-head h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .calc-sandbox-head p {
+      font-size: 0.92rem;
+      color: #c5d0f5;
+      margin-top: 4px;
+    }
+
+    .calc-sandbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr auto 1.1fr;
+      align-items: end;
+      gap: 14px;
+    }
+
+    .calc-field label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #aebaf0;
+    }
+
+    .calc-field input,
+    .calc-field select {
+      width: 100%;
+      margin: 0;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(9, 13, 34, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .calc-field select option {
+      background: #1f2447;
+      color: #fff;
+    }
+
+    .calc-field input:focus,
+    .calc-field select:focus {
+      border-color: var(--mc-accent);
+      box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.24);
+    }
+
+    .calc-eq-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #8aa2ff, #a78bfa);
+      box-shadow: 0 10px 24px -6px rgba(138, 162, 255, 0.75);
+      margin-bottom: 2px;
+    }
+
+    .calc-sandbox-foot {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(9, 13, 34, 0.45);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .calc-sandbox-out {
+      font-size: clamp(1.02rem, 2vw, 1.25rem);
+      font-weight: 700;
+      color: #5eead4;
+    }
+
+    .calc-sandbox-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #b9c7ff;
+      transition: color 0.25s;
+    }
+
+    .calc-sandbox-link:hover {
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .calc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .calc-sandbox-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .calc-eq-badge {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="mc-page">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="navbar">
+      <i class="bx bx-menu"></i>
+      <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+      <div class="nav-links">
+        <div class="sidebar-logo">
+          <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+          <i class="bx bx-x"></i>
+        </div>
+        <ul class="links">
+          <li>
+            <a href="./calculations.html">Calculations</a>
+            <i class="bx bxs-chevron-down bhindi tomato"></i>
+            <ul class="faraz bottle">
+              <li><a href="./area.html">Area</a></li>
+              <li><a href="./length.html">Length</a></li>
+              <li><a href="./volume.html">Volume</a></li>
+              <li><a href="./temperature.html">Temperature</a></li>
+              <li><a href="./mass.html">Mass</a></li>
+              <li><a href="./currency.html">Currency</a></li>
+            </ul>
+          </li>
+          <li><a href="./history.html">History</a></li>
+          <li><a href="./articles.html">Articles</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <button type="button" class="get-app-btn" id="getAppBtn" aria-label="Install Metric Conversion App">
+        <i data-lucide="download"></i>
+        <span>Get App</span>
+      </button>
+    </div>
+  </nav>
+  <!-- End of Navbar -->
+
+  <!-- Aurora Subpage Hero -->
+  <header class="mc-subhero calc-hero-bg">
+    <div class="mc-subhero-orbs" aria-hidden="true">
+      <span class="mc-orb mc-orb-1"></span>
+      <span class="mc-orb mc-orb-2"></span>
+    </div>
+    <div class="mc-subhero-inner" data-aos="fade-up">
+      <span class="mc-badge"><span class="dot"></span>All-in-One Measurement Suite</span>
+      <h1>Effortless <span>Conversion Hub</span></h1>
+      <p>Choose a dedicated converter below to calculate area, length, volume, mass, temperature, or currency with instant precision.</p>
+      <div class="mc-pill-row">
+        <span class="mc-pill"><i data-lucide="grid"></i>6 Dedicated Calculators</span>
+        <span class="mc-pill"><i data-lucide="zap"></i>Real-Time Accuracy</span>
+        <span class="mc-pill"><i data-lucide="smartphone"></i>100% Free &amp; Mobile-Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="calc-main-wrap">
+
+    <!-- Breadcrumbs -->
+    <div class="bread-crumbs" data-aos="fade-up" data-aos-delay="50">
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="./calculations.html">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Calculations</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Search & Category Filter Bar -->
+    <div class="calc-toolbar" data-aos="fade-up" data-aos-delay="80">
+      <div class="calc-search-box">
+        <i data-lucide="search"></i>
+        <input type="search" id="calcSearchInput" placeholder="Search unit or tool (e.g. km, acre, celsius, kg, usd)..." aria-label="Search converters">
+      </div>
+      <div class="calc-filter-pills" role="group" aria-label="Filter conversion tools">
+        <button type="button" class="calc-filter-btn is-active" data-group="all">All Tools (6)</button>
+        <button type="button" class="calc-filter-btn" data-group="dimensions">Dimensions</button>
+        <button type="button" class="calc-filter-btn" data-group="physics">Mass &amp; Temp</button>
+        <button type="button" class="calc-filter-btn" data-group="finance">Finance</button>
+      </div>
+    </div>
+
+    <!-- 6-Card Conversion Hub Grid -->
+    <section class="calc-grid" id="calcGrid" aria-label="Available Unit Converters">
+
+      <!-- 1. Area -->
+      <article class="calc-card fx-spotlight" data-group="dimensions" data-keywords="area square meter feet acre hectare marla kanal land" data-aos="fade-up">
+        <div class="calc-card-top">
+          <span class="calc-cat-pill">Dimensions</span>
+          <span class="calc-benchmark">1 ha = 2.47 ac</span>
+        </div>
+        <div class="calc-img-orb">
+          <img src="./images/area.png" alt="Area Converter Icon">
+        </div>
+        <h2>Area</h2>
+        <p>Convert land, room, and surface measurements across metric and imperial area units.</p>
+        <div class="calc-unit-tags">
+          <span>m²</span>
+          <span>ft²</span>
+          <span>Acre</span>
+          <span>Hectare</span>
+        </div>
+        <a href="./area.html" class="calc-card-btn">
+          <span>Convert Area</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- 2. Length -->
+      <article class="calc-card fx-spotlight" data-group="dimensions" data-keywords="length distance meter kilometer mile inch foot yard centimeter" data-aos="fade-up" data-aos-delay="80">
+        <div class="calc-card-top">
+          <span class="calc-cat-pill">Dimensions</span>
+          <span class="calc-benchmark">1 km = 0.62 mi</span>
+        </div>
+        <div class="calc-img-orb">
+          <img src="./images/height.png" alt="Length Converter Icon">
+        </div>
+        <h2>Length</h2>
+        <p>Switch seamlessly between millimeters, meters, kilometers, inches, feet, yards, and miles.</p>
+        <div class="calc-unit-tags">
+          <span>m</span>
+          <span>km</span>
+          <span>ft / in</span>
+          <span>Miles</span>
+        </div>
+        <a href="./length.html" class="calc-card-btn">
+          <span>Convert Length</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- 3. Volume -->
+      <article class="calc-card fx-spotlight" data-group="dimensions" data-keywords="volume capacity liter milliliter gallon cup pint cubic meter liquid" data-aos="fade-up" data-aos-delay="160">
+        <div class="calc-card-top">
+          <span class="calc-cat-pill">Capacity</span>
+          <span class="calc-benchmark">1 gal = 3.78 L</span>
+        </div>
+        <div class="calc-img-orb">
+          <img src="./images/volume.png" alt="Volume Converter Icon">
+        </div>
+        <h2>Volume</h2>
+        <p>Measure liquids, cooking ingredients, and container capacities from milliliters to gallons.</p>
+        <div class="calc-unit-tags">
+          <span>Liter</span>
+          <span>mL</span>
+          <span>Gallon</span>
+          <span>m³</span>
+        </div>
+        <a href="./volume.html" class="calc-card-btn">
+          <span>Convert Volume</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- 4. Mass -->
+      <article class="calc-card fx-spotlight" data-group="physics" data-keywords="mass weight kilogram gram milligram pound ounce ton" data-aos="fade-up">
+        <div class="calc-card-top">
+          <span class="calc-cat-pill">Weight</span>
+          <span class="calc-benchmark">1 kg = 2.20 lb</span>
+        </div>
+        <div class="calc-img-orb">
+          <img src="./images/mass.png" alt="Mass Converter Icon">
+        </div>
+        <h2>Mass</h2>
+        <p>Calculate exact weights across grams, kilograms, metric tons, ounces, and pounds.</p>
+        <div class="calc-unit-tags">
+          <span>kg</span>
+          <span>g / mg</span>
+          <span>Pound</span>
+          <span>Ounce</span>
+        </div>
+        <a href="./mass.html" class="calc-card-btn">
+          <span>Convert Mass</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- 5. Temperature -->
+      <article class="calc-card fx-spotlight" data-group="physics" data-keywords="temperature celsius fahrenheit kelvin weather heat cold" data-aos="fade-up" data-aos-delay="80">
+        <div class="calc-card-top">
+          <span class="calc-cat-pill">Thermal</span>
+          <span class="calc-benchmark">100 °C = 212 °F</span>
+        </div>
+        <div class="calc-img-orb">
+          <img src="./images/temp.png" alt="Temperature Converter Icon">
+        </div>
+        <h2>Temperature</h2>
+        <p>Translate weather, cooking, and scientific temperatures between Celsius, Fahrenheit, and Kelvin.</p>
+        <div class="calc-unit-tags">
+          <span>Celsius (°C)</span>
+          <span>Fahrenheit (°F)</span>
+          <span>Kelvin (K)</span>
+        </div>
+        <a href="./temperature.html" class="calc-card-btn">
+          <span>Convert Temperature</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </article>
+
+      <!-- 6. Currency -->
+      <article class="calc-card fx-spotlight" data-group="finance" data-keywords="currency money exchange rate usd pkr eur gbp aed sar" data-aos="fade-up" data-aos-delay="160">
+        <div class="calc-card-top">
+          <span class="calc-cat-pill">Finance</span>
+          <span class="calc-benchmark">Multi-Currency</span>
+        </div>
+        <div class="calc-img-orb">
+          <img src="./images/currency.png" alt="Currency Converter Icon">
+        </div>
+        <h2>Currency</h2>
+        <p>Convert international currencies quickly for travel budgets, online shopping, and global trade.</p>
+        <div class="calc-unit-tags">
+          <span>USD</span>
+          <span>PKR</span>
+          <span>EUR</span>
+          <span>GBP</span>
+        </div>
+        <a href="./currency.html" class="calc-card-btn">
+          <span>Convert Currency</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </article>
+
+    </section>
+
+    <!-- Empty State for Search -->
+    <div class="calc-empty-state" id="calcEmptyState">
+      <h3>No matching converter found</h3>
+      <p>Try searching for terms like <b>length</b>, <b>kg</b>, <b>acre</b>, <b>celsius</b>, or <b>currency</b>.</p>
+    </div>
+
+    <!-- Quick Instant Multi-Category Preview -->
+    <section class="calc-sandbox" data-aos="fade-up">
+      <div class="calc-sandbox-head">
+        <div>
+          <h2>Quick Instant Check</h2>
+          <p>Run a fast everyday calculation right here, or open the full converter for complete unit lists.</p>
+        </div>
+      </div>
+
+      <div class="calc-sandbox-grid">
+        <div class="calc-field">
+          <label for="quickCat">Category</label>
+          <select id="quickCat">
+            <option value="length">Length (km → mi)</option>
+            <option value="mass">Mass (kg → lb)</option>
+            <option value="temp">Temperature (°C → °F)</option>
+            <option value="area">Area (m² → ft²)</option>
+            <option value="volume">Volume (L → gal)</option>
+          </select>
+        </div>
+
+        <div class="calc-field">
+          <label for="quickInput" id="quickInputLabel">Kilometers (km)</label>
+          <input type="number" id="quickInput" value="10" step="any" inputmode="decimal">
+        </div>
+
+        <div class="calc-eq-badge" aria-hidden="true">=</div>
+
+        <div class="calc-field">
+          <label for="quickOutput" id="quickOutputLabel">Miles (mi)</label>
+          <input type="number" id="quickOutput" value="6.2137" step="any" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="calc-sandbox-foot">
+        <span class="calc-sandbox-out" id="quickSummary">10 km = 6.2137 mi</span>
+        <a href="./length.html" class="calc-sandbox-link" id="quickFullLink">
+          <span>Open Full Length Converter</span>
+          <i data-lucide="arrow-up-right"></i>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-watcher"></div>
+
+  <!-- Footer -->
+  <footer class="mainfooter69">
+    <section class="topfooter69">
+      <div class="logobox69" data-aos="fade-up">
+        <h1 class="logotitle">Metric Conversion</h1>
+        <p>
+          "Convert units effortlessly with our accurate metric converter."
+        </p>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="labelfear69">Quick Links</h3>
+        <ul class="menubox6969">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./calculations.html">Calculations</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="labelfear69">Contact</h3>
+        <ul class="menubox6969">
+          <li><a href="#">Karachi, Pakistan</a></li>
+          <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+          <li><a href="tel:+023302199842">+92 3302199842</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="labelfear69">Newsletter</h3>
+        <p class="newslettermessage">
+          Subscribe to our newsletter to get
+          your news, update, and special offers
+        </p>
+        <form class="inputbox69">
+          <input class="emailinput69 redgreen" placeholder="Enter your email" type="email" name="email"
+            pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" required>
+          <button class="sendbtn69" type="submit" aria-label="Subscribe">
+            <i class="bx bxs-send"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bottomfooter">
+      <p class="copyrighttxt69">
+        © 2024 Metric Conversion. All Rights Reserved.
+      </p>
+      <div class="socialmedia">
+        <ul class="hell">
+          <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+          <li><a href="#" aria-label="Google Plus"><i class="fab fa-google-plus-g icon"></i></a></li>
+        </ul>
+      </div>
+    </section>
+  </footer>
+  <!-- End of Footer -->
+
+  <!-- Icon & Animation Libraries -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Shared Theme & Motion Controller -->
+  <script src="./javascript/script.js"></script>
+
+  <!-- Hub Search, Filter & Quick Sandbox Script -->
+  <script>
+    (() => {
+      'use strict';
+
+      const searchInput = document.getElementById('calcSearchInput');
+      const filterBtns  = Array.from(document.querySelectorAll('.calc-filter-btn'));
+      const cards       = Array.from(document.querySelectorAll('.calc-card'));
+      const emptyState  = document.getElementById('calcEmptyState');
+
+      let activeGroup = 'all';
+
+      const applyFilters = () => {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const groupMatch = activeGroup === 'all' || card.dataset.group === activeGroup;
+          const haystack = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const queryMatch = !query || haystack.includes(query);
+          const show = groupMatch && queryMatch;
+
+          card.classList.toggle('is-hidden', !show);
+          if (show) visibleCount++;
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle('is-visible', visibleCount === 0);
+        }
+
+        if (window.AOS && typeof window.AOS.refresh === 'function') {
+          window.AOS.refresh();
+        }
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeGroup = btn.dataset.group;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      // Quick Instant Check Sandbox
+      const catEl      = document.getElementById('quickCat');
+      const inEl       = document.getElementById('quickInput');
+      const outEl      = document.getElementById('quickOutput');
+      const inLabel    = document.getElementById('quickInputLabel');
+      const outLabel   = document.getElementById('quickOutputLabel');
+      const summaryEl  = document.getElementById('quickSummary');
+      const fullLinkEl = document.getElementById('quickFullLink');
+
+      const MODES = {
+        length: {
+          inName: 'Kilometers (km)',
+          outName: 'Miles (mi)',
+          inUnit: 'km',
+          outUnit: 'mi',
+          defaultVal: 10,
+          link: './length.html',
+          linkText: 'Open Full Length Converter',
+          toOut: (v) => v * 0.621371,
+          toIn: (v) => v / 0.621371
+        },
+        mass: {
+          inName: 'Kilograms (kg)',
+          outName: 'Pounds (lb)',
+          inUnit: 'kg',
+          outUnit: 'lb',
+          defaultVal: 5,
+          link: './mass.html',
+          linkText: 'Open Full Mass Converter',
+          toOut: (v) => v * 2.20462,
+          toIn: (v) => v / 2.20462
+        },
+        temp: {
+          inName: 'Celsius (°C)',
+          outName: 'Fahrenheit (°F)',
+          inUnit: '°C',
+          outUnit: '°F',
+          defaultVal: 25,
+          link: './temperature.html',
+          linkText: 'Open Full Temperature Converter',
+          toOut: (v) => (v * 9) / 5 + 32,
+          toIn: (v) => ((v - 32) * 5) / 9
+        },
+        area: {
+          inName: 'Square Meters (m²)',
+          outName: 'Square Feet (ft²)',
+          inUnit: 'm²',
+          outUnit: 'ft²',
+          defaultVal: 20,
+          link: './area.html',
+          linkText: 'Open Full Area Converter',
+          toOut: (v) => v * 10.7639,
+          toIn: (v) => v / 10.7639
+        },
+        volume: {
+          inName: 'Liters (L)',
+          outName: 'U.S. Gallons (gal)',
+          inUnit: 'L',
+          outUnit: 'gal',
+          defaultVal: 4,
+          link: './volume.html',
+          linkText: 'Open Full Volume Converter',
+          toOut: (v) => v * 0.264172,
+          toIn: (v) => v / 0.264172
+        }
+      };
+
+      const fmt = (n) => String(parseFloat(n.toFixed(4)));
+
+      const updateSandbox = (source = 'in') => {
+        if (!catEl || !inEl || !outEl) return;
+        const m = MODES[catEl.value] || MODES.length;
+
+        if (source === 'in') {
+          const val = parseFloat(inEl.value);
+          if (!Number.isFinite(val)) {
+            outEl.value = '';
+            summaryEl.textContent = 'Enter a number to convert';
+            return;
+          }
+          const res = m.toOut(val);
+          outEl.value = fmt(res);
+          summaryEl.textContent = `${fmt(val)} ${m.inUnit} = ${fmt(res)} ${m.outUnit}`;
+        } else {
+          const val = parseFloat(outEl.value);
+          if (!Number.isFinite(val)) {
+            inEl.value = '';
+            summaryEl.textContent = 'Enter a number to convert';
+            return;
+          }
+          const res = m.toIn(val);
+          inEl.value = fmt(res);
+          summaryEl.textContent = `${fmt(res)} ${m.inUnit} = ${fmt(val)} ${m.outUnit}`;
+        }
+      };
+
+      if (catEl) {
+        catEl.addEventListener('change', () => {
+          const m = MODES[catEl.value] || MODES.length;
+          inLabel.textContent = m.inName;
+          outLabel.textContent = m.outName;
+          inEl.value = m.defaultVal;
+          fullLinkEl.href = m.link;
+          fullLinkEl.querySelector('span').textContent = m.linkText;
+          updateSandbox('in');
+        });
+      }
+
+      if (inEl) inEl.addEventListener('input', () => updateSandbox('in'));
+      if (outEl) outEl.addEventListener('input', () => updateSandbox('out'));
+      updateSandbox('in');
+    })();
+  </script>
+</body>
+</html>

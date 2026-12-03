@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with the Metric Conversion team in Karachi, Pakistan for unit requests, feedback, and technical support.">
+  <meta name="theme-color" content="#333a56">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Icons & Animation Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"/>
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Core & Shared Glassmorphic Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/mediaquery.css">
+  <link rel="stylesheet" href="./css/theme.css">
+
+  <title>Contact Us | Metric Conversion</title>
+
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Scoped Contact Page Enhancements (keeps style.css, mediaquery.css & theme.css untouched) -->
+  <style id="contact-page-enhancements">
+    /* Hero Background */
+    .contact-hero-bg {
+      background-image:
+        linear-gradient(135deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.82)),
+        url(./images/ccc.jpg);
+    }
+
+    /* Main Wrapper Overlapping Hero */
+    .contact-main-wrap {
+      width: min(1140px, 92%);
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(26px, 4vw, 40px);
+    }
+
+    /* Glassmorphic Breadcrumbs (overrides legacy position:absolute circles) */
+    body.mc-page .bread-crumbs {
+      position: relative;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.mc-page .bread-crumbs ul {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px -20px rgba(28, 33, 64, 0.45);
+    }
+
+    body.mc-page .bread-crumbs ul li {
+      width: auto;
+      margin-right: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.mc-page .bread-crumbs ul li::before {
+      content: "/";
+      position: static;
+      transform: none;
+      margin: 0 8px 0 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #9aa6c7;
+    }
+
+    body.mc-page .bread-crumbs ul li:last-child::before {
+      display: none;
+    }
+
+    body.mc-page .bread-crumbs ul li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mc-navy);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body.mc-page .bread-crumbs ul li a:hover {
+      background: rgba(138, 162, 255, 0.16);
+      color: #4f63d6;
+    }
+
+    body.mc-page .bread-crumbs ul li a i {
+      width: auto;
+      height: auto;
+      line-height: 1;
+      margin: 0;
+      font-size: 0.85rem;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.mc-page .bread-crumbs ul li.active a {
+      background: var(--mc-grad-brand);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    body.mc-page .bread-crumbs ul li.active a i {
+      color: #fff;
+    }
+
+    /* 3 Quick Contact Channel Cards */
+    .contact-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .contact-quick-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px 24px 22px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 55px -30px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), border-color 0.35s;
+    }
+
+    .contact-quick-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(138, 162, 255, 0.55);
+      box-shadow: 0 32px 68px -24px rgba(82, 101, 143, 0.52);
+    }
+
+    .contact-quick-card h3 {
+      margin-top: 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--mc-navy);
+    }
+
+    .contact-quick-card p {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: var(--mc-muted);
+      line-height: 1.5;
+    }
+
+    .contact-quick-action {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-quick-action a {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #4f63d6;
+      transition: color 0.25s;
+    }
+
+    .contact-quick-action a:hover {
+      color: var(--mc-navy);
+    }
+
+    .copy-email-btn {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 5px 11px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(138, 162, 255, 0.38) !important;
+      background: rgba(138, 162, 255, 0.14);
+      color: #4f63d6 !important;
+      font-size: 0.76rem !important;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+
+    .copy-email-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .copy-email-btn:hover {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+
+    /* Main Contact Workspace (Form Left + Info & Map Right) */
+    .contact-workspace {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    /* Form Card */
+    .contact-form-card {
+      border-radius: 30px;
+      padding: clamp(26px, 4vw, 42px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 32px 75px -34px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+    }
+
+    .contact-form-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      font-weight: 800;
+      color: var(--mc-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .contact-form-head p {
+      margin-top: 6px;
+      font-size: 0.94rem;
+      color: var(--mc-muted);
+      line-height: 1.6;
+    }
+
+    /* Topic Selector Pills */
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 22px;
+    }
+
+    .topic-pill {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 7px 14px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(51, 58, 86, 0.14) !important;
+      background: rgba(243, 245, 251, 0.9);
+      color: var(--mc-navy) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .topic-pill:hover {
+      background: rgba(138, 162, 255, 0.16);
+      border-color: rgba(138, 162, 255, 0.5) !important;
+      color: #4f63d6 !important;
+    }
+
+    .topic-pill.is-active {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    /* Form Fields Grid */
+    .contact-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .c-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .c-field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .c-field-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .c-field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: none;
+      color: var(--mc-navy);
+    }
+
+    .c-char-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #7d89ab;
+    }
+
+    .c-field input,
+    .c-field textarea {
+      width: 100% !important;
+      padding: 13px 40px 13px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(51, 58, 86, 0.16);
+      background: rgba(243, 245, 251, 0.85);
+      color: var(--mc-navy);
+      font-size: 16px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .c-field textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .c-field input::placeholder,
+    .c-field textarea::placeholder {
+      color: #8793b4;
+      font-weight: 400;
+    }
+
+    .c-field input:focus,
+    .c-field textarea:focus {
+      background: #fff;
+      border-color: var(--mc-accent);
+      box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.22);
+    }
+
+    /* Validation icon placement */
+    .c-field .redgreen:invalid:not(:placeholder-shown) {
+      border-color: #ef4444;
+      background-position: calc(100% - 14px) 15px;
+    }
+
+    .c-field .redgreen:valid:not(:placeholder-shown) {
+      border-color: #10b981;
+      background-position: calc(100% - 14px) 15px;
+    }
+
+    .contact-submit-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .contact-submit-btn {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 14px 32px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      font-size: 0.98rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 14px 34px -10px rgba(91, 114, 230, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.35s var(--mc-ease), box-shadow 0.35s var(--mc-ease), filter 0.3s;
+    }
+
+    .contact-submit-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.35s var(--mc-ease);
+    }
+
+    .contact-submit-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.07);
+      box-shadow: 0 20px 42px -10px rgba(122, 103, 240, 0.98);
+    }
+
+    .contact-submit-btn:hover svg {
+      transform: translate(3px, -2px);
+    }
+
+    .contact-privacy-note {
+      font-size: 0.8rem;
+      color: var(--mc-muted);
+    }
+
+    /* Form Success Confirmation Banner */
+    .contact-success-box {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #065f46;
+      font-size: 0.92rem;
+      font-weight: 500;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .contact-success-box.is-visible {
+      display: flex;
+    }
+
+    .contact-success-box svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: #059669;
+      margin-top: 2px;
+    }
+
+    /* Right Column: Info Card + Map Card */
+    .contact-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-info-card {
+      border-radius: 30px;
+      padding: clamp(26px, 3.6vw, 36px);
+      background: linear-gradient(145deg, #1f2447 0%, #2b3260 55%, #1d2342 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 70px -26px rgba(28, 33, 64, 0.75);
+      color: #fff;
+    }
+
+    .contact-info-card h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .contact-info-sub {
+      font-size: 0.88rem;
+      color: #c2cdf2;
+      margin-bottom: 24px;
+      line-height: 1.55;
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .contact-info-badge {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #5eead4;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .contact-info-badge svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .contact-info-text span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9eace6;
+      margin-bottom: 2px;
+    }
+
+    .contact-info-text p,
+    .contact-info-text a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #f4f6ff;
+      line-height: 1.5;
+      transition: color 0.25s;
+    }
+
+    .contact-info-text a:hover {
+      color: #8aa2ff;
+    }
+
+    /* Social Icons Row (replaces broken ion-icon tags) */
+    .contact-social-row {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-social-row a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #e6ecff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.95rem;
+      transition: transform 0.35s var(--mc-ease), background 0.3s, border-color 0.3s;
+    }
+
+    .contact-social-row a:hover {
+      transform: translateY(-4px);
+      background: var(--mc-grad-brand);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Map Card */
+    .contact-map-card {
+      flex: 1;
+      min-height: 270px;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow: 0 28px 65px -32px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+    }
+
+    .contact-map-bar {
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid rgba(51, 58, 86, 0.08);
+    }
+
+    .contact-map-bar span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--mc-navy);
+    }
+
+    .contact-map-bar span svg {
+      width: 15px;
+      height: 15px;
+      color: #4f63d6;
+    }
+
+    .contact-map-bar a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4f63d6;
+    }
+
+    .contact-map-bar a svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .contact-map-card iframe {
+      width: 100%;
+      flex: 1;
+      min-height: 230px;
+      border: 0;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .contact-quick-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .contact-fields-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="mc-page">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="navbar">
+      <i class="bx bx-menu"></i>
+      <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+      <div class="nav-links">
+        <div class="sidebar-logo">
+          <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+          <i class="bx bx-x"></i>
+        </div>
+        <ul class="links">
+          <li>
+            <a href="./calculations.html">Calculations</a>
+            <i class="bx bxs-chevron-down bhindi tomato"></i>
+            <ul class="faraz bottle">
+              <li><a href="./area.html">Area</a></li>
+              <li><a href="./length.html">Length</a></li>
+              <li><a href="./volume.html">Volume</a></li>
+              <li><a href="./temperature.html">Temperature</a></li>
+              <li><a href="./mass.html">Mass</a></li>
+              <li><a href="./currency.html">Currency</a></li>
+            </ul>
+          </li>
+          <li><a href="./history.html">History</a></li>
+          <li><a href="./articles.html">Articles</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <button type="button" class="get-app-btn" id="getAppBtn" aria-label="Install Metric Conversion App">
+        <i data-lucide="download"></i>
+        <span>Get App</span>
+      </button>
+    </div>
+  </nav>
+  <!-- End of Navbar -->
+
+  <!-- Aurora Subpage Hero -->
+  <header class="mc-subhero contact-hero-bg">
+    <div class="mc-subhero-orbs" aria-hidden="true">
+      <span class="mc-orb mc-orb-1"></span>
+      <span class="mc-orb mc-orb-2"></span>
+    </div>
+    <div class="mc-subhero-inner" data-aos="fade-up">
+      <span class="mc-badge"><span class="dot"></span>Support, Feedback &amp; Unit Requests</span>
+      <h1>Get In <span>Touch</span></h1>
+      <p>Have a question about a formula, want to suggest a new measurement unit, or spotted something we can improve? Drop us a message below.</p>
+      <div class="mc-pill-row">
+        <span class="mc-pill"><i data-lucide="headphones"></i>Friendly Team Support</span>
+        <span class="mc-pill"><i data-lucide="clock"></i>Replies Within 24 Hours</span>
+        <span class="mc-pill"><i data-lucide="map-pin"></i>Karachi, Pakistan</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="contact-main-wrap">
+
+    <!-- Breadcrumbs -->
+    <div class="bread-crumbs" data-aos="fade-up" data-aos-delay="50">
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="./contact.html">
+            <i class="fa-solid fa-phone"></i>
+            <span>Contact</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 3 Quick Contact Channel Cards -->
+    <section class="contact-quick-grid" aria-label="Quick Contact Channels">
+      <div class="contact-quick-card fx-spotlight" data-aos="fade-up">
+        <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="mail"></i></span>
+        <h3>Email Support</h3>
+        <p>Send detailed feedback, bug reports, or conversion formula queries directly.</p>
+        <div class="contact-quick-action">
+          <a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a>
+          <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="ourteam@gmail.com">
+            <i data-lucide="copy"></i>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-quick-card fx-spotlight" data-aos="fade-up" data-aos-delay="80">
+        <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="phone"></i></span>
+        <h3>Phone Helpline</h3>
+        <p>Available Monday to Saturday during campus hours for quick assistance.</p>
+        <div class="contact-quick-action">
+          <a href="tel:+923212504990">+92 321 2504990</a>
+        </div>
+      </div>
+
+      <div class="contact-quick-card fx-spotlight" data-aos="fade-up" data-aos-delay="160">
+        <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+        <h3>Campus Location</h3>
+        <p>Aptech Learning (Metro Star Gate), Shahrah-e-Faisal, Karachi, Pakistan.</p>
+        <div class="contact-quick-action">
+          <a href="#campusMap">View on Map ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Contact Form & Info + Map Workspace -->
+    <section class="contact-workspace">
+
+      <!-- Left: Message Form -->
+      <div class="contact-form-card" data-aos="fade-up">
+        <div class="contact-form-head">
+          <h2>Send a Message</h2>
+          <p>Select a topic and fill out your details — our team will get back to you promptly.</p>
+        </div>
+
+        <div class="topic-pills" role="group" aria-label="Message Topic">
+          <button type="button" class="topic-pill is-active" data-topic="General Inquiry">General Inquiry</button>
+          <button type="button" class="topic-pill" data-topic="New Unit Request">New Unit Request</button>
+          <button type="button" class="topic-pill" data-topic="Report an Issue">Report an Issue</button>
+          <button type="button" class="topic-pill" data-topic="Feedback">Feedback</button>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <input type="hidden" id="contactTopic" name="topic" value="General Inquiry">
+
+          <div class="contact-fields-grid">
+            <div class="c-field">
+              <div class="c-field-top">
+                <label for="firstName">First Name</label>
+              </div>
+              <input id="firstName" name="firstName" class="redgreen" type="text" placeholder="e.g. Atif" required minlength="2" pattern="[A-Za-z\s]{2,40}" autocomplete="given-name">
+            </div>
+
+            <div class="c-field">
+              <div class="c-field-top">
+                <label for="lastName">Last Name</label>
+              </div>
+              <input id="lastName" name="lastName" class="redgreen" type="text" placeholder="e.g. Ansari" required minlength="2" pattern="[A-Za-z\s]{2,40}" autocomplete="family-name">
+            </div>
+
+            <div class="c-field">
+              <div class="c-field-top">
+                <label for="userEmail">Email Address</label>
+              </div>
+              <input id="userEmail" name="email" class="redgreen" type="email" placeholder="you@example.com" required pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" autocomplete="email">
+            </div>
+
+            <div class="c-field">
+              <div class="c-field-top">
+                <label for="userPhone">Mobile Number</label>
+              </div>
+              <input id="userPhone" name="phone" class="redgreen" type="tel" placeholder="+92 300 1234567" required pattern="[+0-9\s\-]{7,18}" autocomplete="tel">
+            </div>
+
+            <div class="c-field is-full">
+              <div class="c-field-top">
+                <label for="userMessage">Message</label>
+                <span class="c-char-count" id="charCount">0 / 500</span>
+              </div>
+              <textarea id="userMessage" name="message" class="redgreen" placeholder="Write your message here (minimum 10 characters)..." required minlength="10" maxlength="500"></textarea>
+            </div>
+          </div>
+
+          <div class="contact-submit-row">
+            <button type="submit" class="contact-submit-btn">
+              <span>Send Message</span>
+              <i data-lucide="send"></i>
+            </button>
+            <span class="contact-privacy-note">Your contact details are never shared.</span>
+          </div>
+
+          <div class="contact-success-box" id="contactSuccessBox" role="status" aria-live="polite">
+            <i data-lucide="check-circle-2"></i>
+            <div id="contactSuccessText">Thank you! Your message has been received.</div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Contact Info Card + Map Card -->
+      <div class="contact-side-stack">
+
+        <div class="contact-info-card" data-aos="fade-up" data-aos-delay="100">
+          <h3>Contact Information</h3>
+          <p class="contact-info-sub">Reach out via phone, email, or visit our team at Aptech Learning Metro Star Gate.</p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <span class="contact-info-badge" aria-hidden="true"><i data-lucide="map-pin"></i></span>
+              <div class="contact-info-text">
+                <span>Address</span>
+                <p>Aptech Learning (MSG), Karachi, Pakistan.</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-badge" aria-hidden="true"><i data-lucide="mail"></i></span>
+              <div class="contact-info-text">
+                <span>Email</span>
+                <a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-badge" aria-hidden="true"><i data-lucide="phone"></i></span>
+              <div class="contact-info-text">
+                <span>Phone</span>
+                <a href="tel:+923212504990">+92 321 2504990</a>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <span class="contact-info-badge" aria-hidden="true"><i data-lucide="clock"></i></span>
+              <div class="contact-info-text">
+                <span>Support Hours</span>
+                <p>Mon – Sat: 9:00 AM – 6:00 PM (PKT)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-social-row" aria-label="Social Links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-map-card" id="campusMap" data-aos="fade-up" data-aos-delay="160">
+          <div class="contact-map-bar">
+            <span><i data-lucide="map-pin"></i>Aptech Metro Star Gate</span>
+            <a href="https://maps.google.com/?q=Aptech+Metro+Star+Gate+Karachi" target="_blank" rel="noopener noreferrer">
+              <span>Open Maps</span>
+              <i data-lucide="external-link"></i>
+            </a>
+          </div>
+          <iframe
+            title="Aptech Metro Star Gate Location Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.314135127806!2d67.1492499768431!3d24.88726427791188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb339999415e0c3%3A0x36742eee0fd9c291!2sAptech%20Metro%20Star%20Gate!5e0!3m2!1sen!2s!4v1734104289127!5m2!1sen!2s"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-watcher"></div>
+
+  <!-- Footer -->
+  <footer class="mainfooter69">
+    <section class="topfooter69">
+      <div class="logobox69" data-aos="fade-up">
+        <h1 class="logotitle">Metric Conversion</h1>
+        <p>
+          "Convert units effortlessly with our accurate metric converter."
+        </p>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="labelfear69">Quick Links</h3>
+        <ul class="menubox6969">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./calculations.html">Calculations</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="labelfear69">Contact</h3>
+        <ul class="menubox6969">
+          <li><a href="#">Karachi, Pakistan</a></li>
+          <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+          <li><a href="tel:+023302199842">+92 3302199842</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="labelfear69">Newsletter</h3>
+        <p class="newslettermessage">
+          Subscribe to our newsletter to get
+          your news, update, and special offers
+        </p>
+        <form class="inputbox69">
+          <input class="emailinput69 redgreen" placeholder="Enter your email" type="email" name="email"
+            pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" required>
+          <button class="sendbtn69" type="submit" aria-label="Subscribe">
+            <i class="bx bxs-send"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bottomfooter">
+      <p class="copyrighttxt69">
+        © 2024 Metric Conversion. All Rights Reserved.
+      </p>
+      <div class="socialmedia">
+        <ul class="hell">
+          <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+          <li><a href="#" aria-label="Google Plus"><i class="fab fa-google-plus-g icon"></i></a></li>
+        </ul>
+      </div>
+    </section>
+  </footer>
+  <!-- End of Footer -->
+
+  <!-- Icon & Animation Libraries -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Shared Theme & Motion Controller -->
+  <script src="./javascript/script.js"></script>
+
+  <!-- Contact Page Interactions -->
+  <script>
+    (() => {
+      'use strict';
+
+      const notify = (msg) => {
+        let toast = document.getElementById('mcToast');
+        if (!toast) {
+          toast = document.createElement('div');
+          toast.id = 'mcToast';
+          toast.className = 'mc-toast';
+          document.body.appendChild(toast);
+        }
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('show'), 3200);
+      };
+
+      // Topic Pills
+      const topicPills = Array.from(document.querySelectorAll('.topic-pill'));
+      const topicInput = document.getElementById('contactTopic');
+
+      topicPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          topicPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          if (topicInput) topicInput.value = pill.dataset.topic || 'General Inquiry';
+        });
+      });
+
+      // Live Character Counter
+      const msgEl   = document.getElementById('userMessage');
+      const countEl = document.getElementById('charCount');
+      if (msgEl && countEl) {
+        const updateCount = () => {
+          countEl.textContent = `${msgEl.value.length} / 500`;
+        };
+        msgEl.addEventListener('input', updateCount);
+        updateCount();
+      }
+
+      // One-Click Copy Email
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email || 'ourteam@gmail.com';
+          try {
+            await navigator.clipboard.writeText(email);
+            const label = copyBtn.querySelector('span');
+            if (label) label.textContent = 'Copied!';
+            notify(`Copied ${email} to clipboard`);
+            setTimeout(() => {
+              if (label) label.textContent = 'Copy';
+            }, 2200);
+          } catch (_) {
+            notify(email);
+          }
+        });
+      }
+
+      // Contact Form Submission
+      const form       = document.getElementById('contactForm');
+      const successBox = document.getElementById('contactSuccessBox');
+      const successTxt = document.getElementById('contactSuccessText');
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const firstName = (document.getElementById('firstName')?.value || 'Friend').trim();
+          const topic     = topicInput ? topicInput.value : 'General Inquiry';
+
+          if (successTxt) {
+            successTxt.textContent = `Thanks, ${firstName}! Your "${topic}" message has been sent to our team. We will respond within 24 hours.`;
+          }
+          if (successBox) {
+            successBox.classList.add('is-visible');
+          }
+
+          notify('Message sent successfully!');
+          form.reset();
+          if (countEl) countEl.textContent = '0 / 500';
+          topicPills.forEach((p, idx) => p.classList.toggle('is-active', idx === 0));
+          if (topicInput) topicInput.value = 'General Inquiry';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "id": "./index.html",
+  "name": "Metric Conversion",
+  "short_name": "Metric",
+  "description": "Convert any unit instantly — length, area, volume, temperature, mass, and currency.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#1c2140",
+  "theme_color": "#333a56",
+  "categories": ["utilities", "productivity", "education"],
+  "icons": [
+    {
+      "src": "./icon/favicon.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Area Converter",
+      "short_name": "Area",
+      "url": "./area.html",
+      "icons": [{ "src": "./icon/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Length Converter",
+      "short_name": "Length",
+      "url": "./length.html",
+      "icons": [{ "src": "./icon/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+    },
+    {
+      "name": "Currency Converter",
+      "short_name": "Currency",
+      "url": "./currency.html",
+      "icons": [{ "src": "./icon/icon-512.png", "sizes": "512x512", "type": "image/png" }]
+    }
+  ]
+}

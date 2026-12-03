@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert area units instantly — square meters, square feet, acres, hectares, square miles, and more on Metric Conversion.">
+  <meta name="theme-color" content="#333a56">
+  <!-- PWA & App Icons -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./icon/favicon.png">
+  <link rel="apple-touch-icon" href="./icon/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Icons & Animation Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Core & Shared Glassmorphic Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/mediaquery.css">
+  <link rel="stylesheet" href="./css/theme.css">
+
+  <title>Area Converter | Metric Conversion</title>
+
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Scoped Area Page Enhancements (keeps style.css, mediaquery.css & theme.css untouched) -->
+  <style id="area-page-enhancements">
+    /* Hero background */
+    .area-hero-bg {
+      background-image:
+        linear-gradient(135deg, rgba(24, 29, 58, 0.90), rgba(43, 52, 96, 0.84)),
+        url(./images/ccc.jpg);
+    }
+
+    /* Main layout container overlapping hero slightly */
+    .area-main-wrap {
+      width: min(1040px, 92%);
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4vw, 44px);
+    }
+
+    /* Glassmorphic Breadcrumbs (overrides legacy position:absolute circles) */
+    body.mc-page .bread-crumbs {
+      position: relative;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.mc-page .bread-crumbs ul {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px -20px rgba(28, 33, 64, 0.45);
+    }
+
+    body.mc-page .bread-crumbs ul li {
+      width: auto;
+      margin-right: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.mc-page .bread-crumbs ul li::before {
+      content: "/";
+      position: static;
+      transform: none;
+      margin: 0 8px 0 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #9aa6c7;
+    }
+
+    body.mc-page .bread-crumbs ul li:last-child::before {
+      display: none;
+    }
+
+    body.mc-page .bread-crumbs ul li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mc-navy);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body.mc-page .bread-crumbs ul li a:hover {
+      background: rgba(138, 162, 255, 0.16);
+      color: #4f63d6;
+    }
+
+    body.mc-page .bread-crumbs ul li a i {
+      width: auto;
+      height: auto;
+      line-height: 1;
+      margin: 0;
+      font-size: 0.85rem;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.mc-page .bread-crumbs ul li.active a {
+      background: var(--mc-grad-brand);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    body.mc-page .bread-crumbs ul li.active a i {
+      background: transparent;
+      color: #fff;
+    }
+
+    /* Area Tool Wrapper (overrides legacy 100vh .lengthtool) */
+    body.mc-page .lengthtool {
+      display: block;
+      height: auto;
+      margin-top: 0;
+      color: var(--mc-ink);
+    }
+
+    body.mc-page .containerlt {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 32px;
+      overflow: hidden;
+      cursor: default;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.80));
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 36px 85px -34px rgba(28, 33, 64, 0.48), 0 0 0 1px rgba(51, 58, 86, 0.06);
+      transition: transform 0.45s var(--mc-ease), box-shadow 0.45s var(--mc-ease), border-color 0.45s;
+    }
+
+    body.mc-page .containerlt:hover {
+      border-color: rgba(138, 162, 255, 0.55);
+      box-shadow: 0 42px 95px -30px rgba(82, 101, 143, 0.55), 0 0 0 1px rgba(138, 162, 255, 0.30);
+    }
+
+    /* Tool Header Banner */
+    body.mc-page .headerlt {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 4vw, 36px) clamp(20px, 4vw, 40px);
+      background: linear-gradient(135deg, #1f2447 0%, #2d3566 55%, #23294d 100%);
+      border-radius: 0;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    body.mc-page .headerlt::after {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: -80px;
+      top: -140px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(138, 162, 255, 0.35), transparent 68%);
+    }
+
+    .area-tool-title-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .area-tool-badge-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--mc-grad-brand);
+      box-shadow: 0 12px 28px -8px rgba(122, 103, 240, 0.85);
+      flex-shrink: 0;
+    }
+
+    .area-tool-badge-icon svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    body.mc-page .headerlt h1 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      margin: 0;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    body.mc-page .headerlt p {
+      font-size: 0.92rem;
+      margin: 4px 0 0;
+      color: #c9d3f8;
+    }
+
+    .area-live-pill {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #dbe3ff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .area-live-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mc-accent-3);
+      animation: mc-pulse 2s infinite;
+    }
+
+    /* Tool Body (overrides legacy trt.jpg background) */
+    body.mc-page .mainlt {
+      background: transparent;
+      padding: clamp(24px, 4vw, 40px);
+    }
+
+    body.mc-page .conversion-formlt {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Value Input Row */
+    body.mc-page .input-grouplt label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mc-navy);
+    }
+
+    .area-unit-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--mc-muted);
+    }
+
+    body.mc-page .input-grouplt input,
+    body.mc-page .input-grouplt select {
+      width: 100%;
+      margin: 0;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--mc-navy);
+      background: rgba(243, 245, 251, 0.85);
+      border: 1.5px solid rgba(51, 58, 86, 0.14);
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    body.mc-page .input-grouplt input {
+      font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+      font-variant-numeric: tabular-nums;
+    }
+
+    body.mc-page .input-grouplt input:hover,
+    body.mc-page .input-grouplt select:hover {
+      border-color: rgba(138, 162, 255, 0.65);
+      background: #fff;
+    }
+
+    body.mc-page .input-grouplt input:focus,
+    body.mc-page .input-grouplt select:focus {
+      background: #fff;
+      border-color: #6b82f0;
+      box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.22);
+    }
+
+    /* From -> Swap -> To Grid */
+    .area-units-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 14px;
+    }
+
+    .area-swap-btn {
+      width: 48px !important;
+      height: 48px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 14px !important;
+      border: 1.5px solid rgba(138, 162, 255, 0.45) !important;
+      background: linear-gradient(135deg, rgba(138, 162, 255, 0.16), rgba(167, 139, 250, 0.16));
+      color: #4f63d6 !important;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.35s var(--mc-ease), background 0.3s, color 0.3s, box-shadow 0.3s;
+    }
+
+    .area-swap-btn svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.4s var(--mc-ease);
+    }
+
+    .area-swap-btn:hover {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 12px 26px -8px rgba(91, 114, 230, 0.75);
+    }
+
+    .area-swap-btn:hover svg {
+      transform: rotate(180deg);
+    }
+
+    /* Quick Presets */
+    .area-presets-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .area-presets-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mc-muted);
+      margin-right: 4px;
+    }
+
+    .area-preset-chip {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 7px 14px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(51, 58, 86, 0.14) !important;
+      background: rgba(243, 245, 251, 0.9);
+      color: var(--mc-navy) !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      transition: transform 0.25s var(--mc-ease), background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .area-preset-chip:hover {
+      transform: translateY(-2px);
+      background: rgba(138, 162, 255, 0.18);
+      border-color: rgba(138, 162, 255, 0.55) !important;
+      color: #4f63d6 !important;
+    }
+
+    .area-preset-chip.is-active {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.85);
+    }
+
+    /* Primary Convert Button (preserves #convertBtnl ID) */
+    body.mc-page #convertBtnl {
+      width: 100%;
+      margin: 4px 0 0;
+      padding: 15px 28px;
+      border: none;
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      background: var(--mc-grad-brand);
+      box-shadow: 0 16px 36px -12px rgba(91, 114, 230, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: transform 0.35s var(--mc-ease), box-shadow 0.35s var(--mc-ease), filter 0.3s;
+    }
+
+    body.mc-page #convertBtnl:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.06);
+      box-shadow: 0 22px 46px -12px rgba(91, 114, 230, 0.95);
+    }
+
+    body.mc-page #convertBtnl:active {
+      transform: translateY(-1px);
+    }
+
+    body.mc-page #convertBtnl svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Result Display Card */
+    body.mc-page .result {
+      margin-top: 4px;
+      padding: 22px 24px;
+      border-radius: 20px;
+      text-align: left;
+      background: linear-gradient(145deg, #1f2447 0%, #2a315e 100%);
+      border: 1px solid rgba(138, 162, 255, 0.28);
+      box-shadow: 0 20px 48px -22px rgba(24, 29, 58, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .area-result-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    body.mc-page .result h2 {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #aebaf0;
+    }
+
+    body.mc-page .result p#outputValuel {
+      margin: 2px 0 0;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+      background: linear-gradient(95deg, #ffffff 0%, #c7d4ff 55%, #5eead4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      word-break: break-word;
+    }
+
+    .area-formula-note {
+      font-size: 0.84rem;
+      color: #c2ccf2;
+      margin-top: 2px;
+    }
+
+    .area-copy-btn {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 10px 18px !important;
+      border-radius: 12px !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff !important;
+      font-size: 0.86rem !important;
+      font-weight: 600 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.25s var(--mc-ease), border-color 0.25s;
+    }
+
+    .area-copy-btn:hover {
+      background: rgba(138, 162, 255, 0.24);
+      border-color: rgba(138, 162, 255, 0.6) !important;
+      transform: translateY(-2px);
+    }
+
+    .area-copy-btn svg {
+      width: 16px;
+      height: 16px;
+      color: var(--mc-accent-3);
+    }
+
+    /* Quick Reference Bento Cards */
+    .area-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .area-ref-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.90), rgba(255, 255, 255, 0.72));
+      border: 1px solid rgba(51, 58, 86, 0.08);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 48px -28px rgba(51, 58, 86, 0.42);
+      transition: transform 0.4s var(--mc-ease), box-shadow 0.4s var(--mc-ease), border-color 0.4s;
+    }
+
+    .area-ref-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(138, 162, 255, 0.55);
+      box-shadow: 0 28px 60px -22px rgba(82, 101, 143, 0.52);
+    }
+
+    .area-ref-card h3 {
+      margin-top: 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--mc-navy);
+    }
+
+    .area-ref-card p {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--mc-muted);
+    }
+
+    .area-ref-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4f63d6;
+      background: rgba(138, 162, 255, 0.16);
+      border: 1px solid rgba(138, 162, 255, 0.28);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .area-ref-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .area-units-grid {
+        grid-template-columns: 1fr;
+      }
+      .area-swap-btn {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+      .area-swap-btn:hover {
+        transform: rotate(270deg);
+      }
+      body.mc-page .result {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .area-copy-btn {
+        width: 100% !important;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body class="mc-page">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-watcher"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="navbar">
+      <i class="bx bx-menu" aria-label="Open menu"></i>
+      <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+      <div class="nav-links">
+        <div class="sidebar-logo">
+          <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+          <i class="bx bx-x" aria-label="Close menu"></i>
+        </div>
+        <ul class="links">
+          <li>
+            <a href="./calculations.html">Calculations</a>
+            <i class="bx bxs-chevron-down bhindi tomato"></i>
+            <ul class="faraz bottle">
+              <li><a href="./area.html">Area</a></li>
+              <li><a href="./length.html">Length</a></li>
+              <li><a href="./volume.html">Volume</a></li>
+              <li><a href="./temperature.html">Temperature</a></li>
+              <li><a href="./mass.html">Mass</a></li>
+              <li><a href="./currency.html">Currency</a></li>
+            </ul>
+          </li>
+          <li><a href="./history.html">History</a></li>
+          <li><a href="./articles.html">Articles</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <button type="button" class="get-app-btn" id="getAppBtn" aria-label="Install Metric Conversion App">
+        <i data-lucide="download"></i>
+        <span>Get App</span>
+      </button>
+    </div>
+  </nav>
+  <!-- End of Navbar -->
+
+  <!-- Aurora Subpage Hero -->
+  <header class="mc-subhero area-hero-bg">
+    <div class="mc-subhero-orbs" aria-hidden="true">
+      <span class="mc-orb mc-orb-1"></span>
+      <span class="mc-orb mc-orb-2"></span>
+    </div>
+    <div class="mc-subhero-inner" data-aos="fade-up">
+      <span class="mc-badge"><span class="dot"></span>Surface &amp; Land Measurement Tool</span>
+      <h1>Area <span>Conversion</span></h1>
+      <p>Convert effortlessly between square meters, square feet, acres, hectares, square miles, and more with instant precision.</p>
+      <div class="mc-pill-row">
+        <span class="mc-pill"><i data-lucide="zap"></i>Real-time results</span>
+        <span class="mc-pill"><i data-lucide="layers"></i>9 standard units</span>
+        <span class="mc-pill"><i data-lucide="check-circle-2"></i>100% Free</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="area-main-wrap">
+
+    <!-- Breadcrumbs -->
+    <div class="bread-crumbs" data-aos="fade-up" data-aos-delay="50">
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="./calculations.html">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Calculations</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="./area.html">
+            <i class="fa-solid fa-chart-area"></i>
+            <span>Area</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Area Conversion Tool -->
+    <section class="lengthtool" data-aos="zoom-in" data-aos-delay="100">
+      <div class="containerlt fx-spotlight">
+        <header class="headerlt">
+          <div class="area-tool-title-group">
+            <span class="area-tool-badge-icon" aria-hidden="true">
+              <i data-lucide="scaling"></i>
+            </span>
+            <div>
+              <h1>Area Conversion Tool</h1>
+              <p>Enter any area value and switch units in real time</p>
+            </div>
+          </div>
+          <span class="area-live-pill"><span class="dot"></span>Auto-Sync Active</span>
+        </header>
+
+        <div class="mainlt">
+          <div class="conversion-formlt">
+            <!-- Value Input -->
+            <div class="input-grouplt">
+              <label for="inputValuel">
+                <span>Enter Area Value</span>
+                <span class="area-unit-hint">Supports decimals &amp; large numbers</span>
+              </label>
+              <input type="number" id="inputValuel" value="1" min="0" step="any" inputmode="decimal" placeholder="Enter area value">
+            </div>
+
+            <!-- From & To Selectors with Swap -->
+            <div class="area-units-grid">
+              <div class="input-grouplt">
+                <label for="inputUnitl">From Unit</label>
+                <select id="inputUnitl">
+                  <option value="square_inches">Square Inches (in²)</option>
+                  <option value="square_millimeters">Square Millimeters (mm²)</option>
+                  <option value="square_feet">Square Feet (ft²)</option>
+                  <option value="square_meters" selected>Square Meters (m²)</option>
+                  <option value="square_yards">Square Yards (yd²)</option>
+                  <option value="acres">Acres (ac)</option>
+                  <option value="hectares">Hectares (ha)</option>
+                  <option value="square_miles">Square Miles (mi²)</option>
+                  <option value="square_kilometers">Square Kilometers (km²)</option>
+                </select>
+              </div>
+
+              <button type="button" class="area-swap-btn" id="swapUnitsBtn" title="Swap units" aria-label="Swap From and To units">
+                <i data-lucide="arrow-left-right"></i>
+              </button>
+
+              <div class="input-grouplt">
+                <label for="outputUnitl">To Unit</label>
+                <select id="outputUnitl">
+                  <option value="square_inches">Square Inches (in²)</option>
+                  <option value="square_millimeters">Square Millimeters (mm²)</option>
+                  <option value="square_feet" selected>Square Feet (ft²)</option>
+                  <option value="square_meters">Square Meters (m²)</option>
+                  <option value="square_yards">Square Yards (yd²)</option>
+                  <option value="acres">Acres (ac)</option>
+                  <option value="hectares">Hectares (ha)</option>
+                  <option value="square_miles">Square Miles (mi²)</option>
+                  <option value="square_kilometers">Square Kilometers (km²)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Quick Presets -->
+            <div class="area-presets-wrap" role="group" aria-label="Popular area conversions">
+              <span class="area-presets-label">Quick Presets:</span>
+              <button type="button" class="area-preset-chip is-active" data-val="1" data-from="square_meters" data-to="square_feet">1 m² → ft²</button>
+              <button type="button" class="area-preset-chip" data-val="1" data-from="acres" data-to="square_feet">1 Acre → ft²</button>
+              <button type="button" class="area-preset-chip" data-val="1" data-from="hectares" data-to="acres">1 Hectare → Acres</button>
+              <button type="button" class="area-preset-chip" data-val="1" data-from="square_yards" data-to="square_feet">1 yd² → ft²</button>
+              <button type="button" class="area-preset-chip" data-val="1" data-from="square_miles" data-to="square_kilometers">1 mi² → km²</button>
+            </div>
+
+            <!-- Convert Action Button -->
+            <button type="button" id="convertBtnl">
+              <i data-lucide="calculator"></i>
+              <span>Convert Area</span>
+            </button>
+
+            <!-- Live Result Box -->
+            <div class="result" aria-live="polite">
+              <div class="area-result-info">
+                <h2>Converted Value</h2>
+                <p id="outputValuel">10.76391 Square Feet (ft²)</p>
+                <span class="area-formula-note" id="formulaNote">1 m² = 10.76391 ft²</span>
+              </div>
+              <button type="button" class="area-copy-btn" id="copyResultBtn" aria-label="Copy converted result">
+                <i data-lucide="copy"></i>
+                <span>Copy Result</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Reference Guide -->
+    <h2 class="mc-sec-heading" data-aos="fade-up">Quick Area Reference</h2>
+    <section class="area-ref-grid">
+      <article class="area-ref-card fx-spotlight" data-aos="fade-up">
+        <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="home"></i></span>
+        <h3>Real Estate &amp; Plots</h3>
+        <p>Room dimensions and residential plots are most commonly measured in square feet, square yards, and square meters.</p>
+        <span class="area-ref-tag">1 yd² = 9 ft²</span>
+      </article>
+
+      <article class="area-ref-card fx-spotlight" data-aos="fade-up" data-aos-delay="100">
+        <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="trees"></i></span>
+        <h3>Agricultural Land</h3>
+        <p>Farms and large estates use acres in imperial regions and hectares across metric countries worldwide.</p>
+        <span class="area-ref-tag">1 ha ≈ 2.4711 acres</span>
+      </article>
+
+      <article class="area-ref-card fx-spotlight" data-aos="fade-up" data-aos-delay="200">
+        <span class="mc-icon-tile" aria-hidden="true"><i data-lucide="globe"></i></span>
+        <h3>Geographic Regions</h3>
+        <p>Cities, forests, and national territories are measured in square kilometers and square miles.</p>
+        <span class="area-ref-tag">1 mi² ≈ 2.59 km²</span>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mainfooter69">
+    <section class="topfooter69">
+      <div class="logobox69" data-aos="fade-up">
+        <h1 class="logotitle">Metric Conversion</h1>
+        <p>
+          "Convert units effortlessly with our accurate metric converter."
+        </p>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="labelfear69">Quick Links</h3>
+        <ul class="menubox6969">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./calculations.html">Calculations</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="labelfear69">Contact</h3>
+        <ul class="menubox6969">
+          <li><a href="#">Karachi, Pakistan</a></li>
+          <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+          <li><a href="tel:+923302199842">+92 3302199842</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="labelfear69">Newsletter</h3>
+        <p class="newslettermessage">
+          Subscribe to our newsletter to get
+          your news, update, and special offers
+        </p>
+        <form class="inputbox69">
+          <input class="emailinput69 redgreen" placeholder="Enter your email" type="email" name="email"
+            pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" required>
+          <button class="sendbtn69" type="submit" aria-label="Subscribe">
+            <i class="bx bxs-send"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bottomfooter">
+      <p class="copyrighttxt69">
+        © 2026 Metric Conversion. All Rights Reserved.
+      </p>
+      <div class="socialmedia">
+        <ul class="hell">
+          <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fab fa-github icon"></i></a></li>
+        </ul>
+      </div>
+    </section>
+  </footer>
+  <!-- End of Footer -->
+
+  <!-- Icon & Animation Libraries -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Shared Theme & Motion Controller -->
+  <script src="./javascript/script.js"></script>
+
+  <!-- Area Conversion Logic -->
+  <script>
+    (() => {
+      'use strict';
+
+      const inputValEl   = document.getElementById('inputValuel');
+      const inputUnitEl  = document.getElementById('inputUnitl');
+      const outputUnitEl = document.getElementById('outputUnitl');
+      const convertBtn   = document.getElementById('convertBtnl');
+      const outputValEl  = document.getElementById('outputValuel');
+      const formulaNote  = document.getElementById('formulaNote');
+      const swapBtn      = document.getElementById('swapUnitsBtn');
+      const copyBtn      = document.getElementById('copyResultBtn');
+      const presetChips  = Array.from(document.querySelectorAll('.area-preset-chip'));
+
+      // Exact conversion factors relative to 1 Square Meter (m²)
+      const UNIT_DATA = {
+        square_inches:      { toSqM: 0.00064516,       label: 'Square Inches',      symbol: 'in²' },
+        square_millimeters: { toSqM: 0.000001,         label: 'Square Millimeters', symbol: 'mm²' },
+        square_feet:        { toSqM: 0.09290304,       label: 'Square Feet',        symbol: 'ft²' },
+        square_meters:      { toSqM: 1,                label: 'Square Meters',      symbol: 'm²'  },
+        square_yards:       { toSqM: 0.83612736,       label: 'Square Yards',       symbol: 'yd²' },
+        acres:              { toSqM: 4046.8564224,     label: 'Acres',              symbol: 'ac'  },
+        hectares:           { toSqM: 10000,            label: 'Hectares',           symbol: 'ha'  },
+        square_miles:       { toSqM: 2589988.110336,   label: 'Square Miles',       symbol: 'mi²' },
+        square_kilometers:  { toSqM: 1000000,          label: 'Square Kilometers',  symbol: 'km²' }
+      };
+
+      const formatNumber = (num) => {
+        if (!Number.isFinite(num)) return '0';
+        if (num === 0) return '0';
+        const abs = Math.abs(num);
+        if (abs >= 1e12 || (abs > 0 && abs < 1e-6)) {
+          return num.toExponential(6).replace(/\.?0+e/, 'e');
+        }
+        return parseFloat(num.toFixed(6)).toLocaleString('en-US', {
+          maximumFractionDigits: 6
+        });
+      };
+
+      const syncPresetHighlight = (val, from, to) => {
+        presetChips.forEach((chip) => {
+          const match =
+            Number(chip.dataset.val) === val &&
+            chip.dataset.from === from &&
+            chip.dataset.to === to;
+          chip.classList.toggle('is-active', match);
+        });
+      };
+
+      const convertArea = (explicitTrigger = false) => {
+        const raw = inputValEl.value.trim();
+        const inputValue = parseFloat(raw);
+        const fromKey = inputUnitEl.value;
+        const toKey = outputUnitEl.value;
+        const fromMeta = UNIT_DATA[fromKey];
+        const toMeta = UNIT_DATA[toKey];
+
+        if (raw === '' || Number.isNaN(inputValue) || inputValue < 0) {
+          outputValEl.textContent = '---';
+          formulaNote.textContent = inputValue < 0
+            ? 'Area cannot be negative — enter 0 or a positive value.'
+            : 'Enter a valid number above to see the converted area.';
+          syncPresetHighlight(NaN, fromKey, toKey);
+          if (explicitTrigger) inputValEl.focus();
+          return;
+        }
+
+        const valueInSqMeters = inputValue * fromMeta.toSqM;
+        const convertedValue = valueInSqMeters / toMeta.toSqM;
+        const unitRatio = fromMeta.toSqM / toMeta.toSqM;
+
+        outputValEl.textContent = `${formatNumber(convertedValue)} ${toMeta.label} (${toMeta.symbol})`;
+        formulaNote.textContent = `1 ${fromMeta.symbol} = ${formatNumber(unitRatio)} ${toMeta.symbol}`;
+        syncPresetHighlight(inputValue, fromKey, toKey);
+      };
+
+      // Convert button & live auto-sync events
+      convertBtn.addEventListener('click', () => convertArea(true));
+      inputValEl.addEventListener('input', () => convertArea(false));
+      inputUnitEl.addEventListener('change', () => convertArea(false));
+      outputUnitEl.addEventListener('change', () => convertArea(false));
+
+      inputValEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          convertArea(true);
+        }
+      });
+
+      // Swap From & To units
+      if (swapBtn) {
+        swapBtn.addEventListener('click', () => {
+          const temp = inputUnitEl.value;
+          inputUnitEl.value = outputUnitEl.value;
+          outputUnitEl.value = temp;
+          convertArea(false);
+        });
+      }
+
+      // Quick presets
+      presetChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          inputValEl.value = chip.dataset.val;
+          inputUnitEl.value = chip.dataset.from;
+          outputUnitEl.value = chip.dataset.to;
+          convertArea(false);
+        });
+      });
+
+      // Copy result to clipboard
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const text = outputValEl.textContent;
+          if (!text || text === '---') return;
+          try {
+            await navigator.clipboard.writeText(text);
+            const labelSpan = copyBtn.querySelector('span');
+            if (labelSpan) {
+              const prev = labelSpan.textContent;
+              labelSpan.textContent = 'Copied!';
+              setTimeout(() => { labelSpan.textContent = prev; }, 1800);
+            }
+          } catch (_) {}
+        });
+      }
+
+      // Initial render
+      convertArea(false);
+    })();
+  </script>
+</body>
+</html>

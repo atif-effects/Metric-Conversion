@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Frequently Asked Questions about Metric Conversion — scientific notation, nautical units, rainfall conversion, ton differences, temperature scales, and offline app usage.">
+  <meta name="theme-color" content="#333a56">
+  <link rel="manifest" href="./manifest.json">
+
+  <!-- Icons & Animation Libraries -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"/>
+  <link href="https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Core & Shared Glassmorphic Styles -->
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/mediaquery.css">
+  <link rel="stylesheet" href="./css/theme.css">
+
+  <title>FAQs | Metric Conversion</title>
+
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+
+  <!-- Scoped FAQ Page Enhancements (keeps style.css, mediaquery.css & theme.css untouched) -->
+  <style id="faq-page-enhancements">
+    /* Hero Background */
+    .faq-hero-bg {
+      background-image:
+        linear-gradient(135deg, rgba(24, 29, 58, 0.88), rgba(43, 52, 96, 0.82)),
+        url(./images/math2.jpg);
+    }
+
+    /* Main Content Container Overlapping Hero */
+    .faq-main-wrap {
+      width: min(1140px, 92%);
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(26px, 4vw, 38px);
+    }
+
+    /* Glassmorphic Breadcrumbs (overrides legacy position:absolute circles) */
+    body.mc-page .bread-crumbs {
+      position: relative;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    body.mc-page .bread-crumbs ul {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px -20px rgba(28, 33, 64, 0.45);
+    }
+
+    body.mc-page .bread-crumbs ul li {
+      width: auto;
+      margin-right: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    body.mc-page .bread-crumbs ul li::before {
+      content: "/";
+      position: static;
+      transform: none;
+      margin: 0 6px 0 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #9aa6c7;
+    }
+
+    body.mc-page .bread-crumbs ul li:last-child::before {
+      display: none;
+    }
+
+    body.mc-page .bread-crumbs ul li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--mc-navy);
+      transition: background 0.25s, color 0.25s;
+    }
+
+    body.mc-page .bread-crumbs ul li a:hover {
+      background: rgba(138, 162, 255, 0.16);
+      color: #4f63d6;
+    }
+
+    body.mc-page .bread-crumbs ul li a i {
+      width: auto;
+      height: auto;
+      line-height: 1;
+      margin: 0;
+      font-size: 0.85rem;
+      background: transparent;
+      color: inherit;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    body.mc-page .bread-crumbs ul li.active a {
+      background: var(--mc-grad-brand);
+      color: #fff;
+      box-shadow: 0 8px 20px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    body.mc-page .bread-crumbs ul li.active a i {
+      color: #fff;
+    }
+
+    /* Split Workspace: Sticky Left Visual/Help Card + Right Accordion Feed */
+    .faq-workspace {
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Sticky Column */
+    .faq-side-col {
+      position: sticky;
+      top: 94px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .faq-side-card {
+      border-radius: 30px;
+      padding: clamp(22px, 3vw, 30px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.80));
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 70px -34px rgba(51, 58, 86, 0.45), 0 0 0 1px rgba(51, 58, 86, 0.06);
+    }
+
+    .faq-side-media {
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border: 1px solid rgba(138, 162, 255, 0.3);
+      box-shadow: 0 18px 40px -20px rgba(28, 33, 64, 0.55);
+    }
+
+    .faq-side-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--mc-ease);
+    }
+
+    .faq-side-card:hover .faq-side-media img {
+      transform: scale(1.04);
+    }
+
+    .faq-side-copy {
+      margin-top: 20px;
+    }
+
+    .faq-side-copy h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #333a56 0%, #52658f 60%, #6f84e3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .faq-side-copy p {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--mc-muted);
+    }
+
+    .faq-quick-stats {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .faq-stat-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(243, 245, 251, 0.92);
+      border: 1px solid rgba(51, 58, 86, 0.09);
+    }
+
+    .faq-stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #4f63d6;
+    }
+
+    .faq-stat-box span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--mc-muted);
+    }
+
+    /* Dark Glass Support Card */
+    .faq-support-card {
+      border-radius: 28px;
+      padding: 24px 26px;
+      background: linear-gradient(145deg, #1f2447 0%, #2b3260 65%, #1d2342 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      box-shadow: 0 24px 55px -26px rgba(28, 33, 64, 0.72);
+    }
+
+    .faq-support-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .faq-support-card h3 svg {
+      width: 19px;
+      height: 19px;
+      color: var(--mc-accent-3);
+    }
+
+    .faq-support-card p {
+      margin-top: 9px;
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: #c9d2f2;
+    }
+
+    .faq-support-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .faq-support-actions .mc-primary-btn {
+      padding: 11px 20px;
+      font-size: 0.88rem;
+    }
+
+    .faq-ghost-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #e6ecff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .faq-ghost-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .faq-ghost-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Right Column: Search, Category Filters & Accordion List */
+    .faq-main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .faq-controls-card {
+      border-radius: 26px;
+      padding: 20px 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 55px -30px rgba(51, 58, 86, 0.42), 0 0 0 1px rgba(51, 58, 86, 0.06);
+    }
+
+    .faq-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-search-icon {
+      position: absolute;
+      left: 16px;
+      width: 18px;
+      height: 18px;
+      color: var(--mc-muted);
+      pointer-events: none;
+    }
+
+    .faq-search-box input {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 13px 44px 13px 44px !important;
+      border-radius: 15px !important;
+      border: 1.5px solid rgba(51, 58, 86, 0.15) !important;
+      background: rgba(243, 245, 251, 0.9);
+      color: var(--mc-navy) !important;
+      font-size: 0.95rem !important;
+      font-weight: 500 !important;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .faq-search-box input:focus {
+      background: #fff;
+      border-color: var(--mc-accent) !important;
+      box-shadow: 0 0 0 4px rgba(138, 162, 255, 0.22);
+    }
+
+    .faq-clear-btn {
+      position: absolute;
+      right: 12px;
+      width: 28px !important;
+      height: 28px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      border: none !important;
+      background: rgba(51, 58, 86, 0.1);
+      color: var(--mc-navy) !important;
+      display: none;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .faq-clear-btn.is-visible {
+      display: grid;
+    }
+
+    .faq-clear-btn:hover {
+      background: rgba(51, 58, 86, 0.2);
+    }
+
+    .faq-clear-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .faq-filter-bar {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .faq-cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .faq-cat-chip {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 6px 13px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(51, 58, 86, 0.13) !important;
+      background: rgba(243, 245, 251, 0.92);
+      color: var(--mc-navy) !important;
+      font-size: 0.79rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .faq-cat-chip:hover {
+      background: rgba(138, 162, 255, 0.16);
+      color: #4f63d6 !important;
+    }
+
+    .faq-cat-chip.is-active {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 8px 18px -8px rgba(91, 114, 230, 0.8);
+    }
+
+    .faq-toggle-all {
+      width: auto !important;
+      margin: 0 !important;
+      padding: 6px 12px !important;
+      border-radius: 999px !important;
+      border: 1px solid rgba(138, 162, 255, 0.35) !important;
+      background: rgba(138, 162, 255, 0.12);
+      color: #4f63d6 !important;
+      font-size: 0.78rem !important;
+      font-weight: 700 !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .faq-toggle-all svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .faq-toggle-all:hover {
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      border-color: transparent !important;
+    }
+
+    /* Accordion Cards */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.80));
+      border: 1px solid rgba(51, 58, 86, 0.09);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 18px 42px -28px rgba(51, 58, 86, 0.45);
+      transition: transform 0.35s var(--mc-ease), border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(138, 162, 255, 0.48);
+      box-shadow: 0 24px 52px -26px rgba(82, 101, 143, 0.5);
+    }
+
+    .faq-item.is-open {
+      background: #ffffff;
+      border-color: rgba(91, 114, 230, 0.55);
+      box-shadow: 0 26px 58px -24px rgba(82, 101, 143, 0.55), 0 0 0 1px rgba(138, 162, 255, 0.28);
+    }
+
+    .faq-item.is-hidden {
+      display: none;
+    }
+
+    .faq-q-btn {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 20px 22px !important;
+      border: none !important;
+      background: transparent !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-q-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .faq-num-badge {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #4f63d6;
+      background: rgba(138, 162, 255, 0.16);
+      border: 1px solid rgba(138, 162, 255, 0.32);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .faq-item.is-open .faq-num-badge {
+      background: var(--mc-grad-brand);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .faq-q-text {
+      font-size: clamp(0.98rem, 1.4vw, 1.07rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--mc-navy);
+      transition: color 0.25s;
+    }
+
+    .faq-item.is-open .faq-q-text {
+      color: #4f63d6;
+    }
+
+    .faq-chevron-pill {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(243, 245, 251, 0.95);
+      border: 1px solid rgba(51, 58, 86, 0.1);
+      color: var(--mc-navy);
+      transition: transform 0.35s var(--mc-ease), background 0.3s, color 0.3s;
+    }
+
+    .faq-chevron-pill svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .faq-item.is-open .faq-chevron-pill {
+      transform: rotate(180deg);
+      background: rgba(138, 162, 255, 0.18);
+      color: #4f63d6;
+    }
+
+    /* Smooth Grid Row Accordion Body */
+    .faq-a-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--mc-ease);
+    }
+
+    .faq-item.is-open .faq-a-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-a-inner {
+      overflow: hidden;
+    }
+
+    .faq-a-content {
+      padding: 0 22px 22px 70px;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: var(--mc-muted);
+    }
+
+    .faq-a-content strong {
+      color: var(--mc-navy);
+      font-weight: 700;
+    }
+
+    .faq-formula-chip {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #4f63d6;
+      background: rgba(138, 162, 255, 0.14);
+      border: 1px solid rgba(138, 162, 255, 0.3);
+    }
+
+    /* Empty Search State */
+    .faq-empty-state {
+      display: none;
+      text-align: center;
+      padding: 36px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(51, 58, 86, 0.1);
+    }
+
+    .faq-empty-state.is-visible {
+      display: block;
+    }
+
+    .faq-empty-state h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--mc-navy);
+    }
+
+    .faq-empty-state p {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--mc-muted);
+    }
+
+    .faq-reset-btn {
+      width: auto !important;
+      margin: 16px auto 0 !important;
+      padding: 10px 22px !important;
+      border-radius: 999px !important;
+      border: none !important;
+      background: var(--mc-grad-brand);
+      color: #fff !important;
+      font-size: 0.86rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .faq-workspace {
+        grid-template-columns: 1fr;
+      }
+      .faq-side-col {
+        position: static;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .faq-a-content {
+        padding: 0 20px 20px 20px;
+      }
+      .faq-q-btn {
+        padding: 16px 18px !important;
+      }
+    }
+  </style>
+</head>
+<body class="mc-page">
+
+  <!-- Navbar -->
+  <nav>
+    <div class="navbar">
+      <i class="bx bx-menu"></i>
+      <div class="logo"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></div>
+      <div class="nav-links">
+        <div class="sidebar-logo">
+          <span class="logo-img"><a href="./index.html"><img src="./images/logo.svg" alt="Metric Conversion Logo"></a></span>
+          <i class="bx bx-x"></i>
+        </div>
+        <ul class="links">
+          <li>
+            <a href="./calculations.html">Calculations</a>
+            <i class="bx bxs-chevron-down bhindi tomato"></i>
+            <ul class="faraz bottle">
+              <li><a href="./area.html">Area</a></li>
+              <li><a href="./length.html">Length</a></li>
+              <li><a href="./volume.html">Volume</a></li>
+              <li><a href="./temperature.html">Temperature</a></li>
+              <li><a href="./mass.html">Mass</a></li>
+              <li><a href="./currency.html">Currency</a></li>
+            </ul>
+          </li>
+          <li><a href="./history.html">History</a></li>
+          <li><a href="./articles.html">Articles</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <button type="button" class="get-app-btn" id="getAppBtn" aria-label="Install Metric Conversion App">
+        <i data-lucide="download"></i>
+        <span>Get App</span>
+      </button>
+    </div>
+  </nav>
+  <!-- End of Navbar -->
+
+  <!-- Aurora Subpage Hero -->
+  <header class="mc-subhero faq-hero-bg">
+    <div class="mc-subhero-orbs" aria-hidden="true">
+      <span class="mc-orb mc-orb-1"></span>
+      <span class="mc-orb mc-orb-2"></span>
+    </div>
+    <div class="mc-subhero-inner" data-aos="fade-up">
+      <span class="mc-badge"><span class="dot"></span>Help Center &amp; Conversion Guides</span>
+      <h1>Frequently Asked <span>Questions</span></h1>
+      <p>Clear answers on scientific notation, nautical units, rainfall formulas, ton distinctions, temperature parity, and using Metric Conversion anywhere.</p>
+      <div class="mc-pill-row">
+        <span class="mc-pill"><i data-lucide="search"></i>Instant Question Search</span>
+        <span class="mc-pill"><i data-lucide="book-open"></i>Exact Conversion Formulas</span>
+        <span class="mc-pill"><i data-lucide="sparkles"></i>Quick Reference Guide</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="faq-main-wrap">
+
+    <!-- Breadcrumbs -->
+    <div class="bread-crumbs" data-aos="fade-up" data-aos-delay="50">
+      <ul>
+        <li>
+          <a href="./index.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="./faq.html">
+            <i class="fa-solid fa-question"></i>
+            <span>FAQ</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- FAQ Split Workspace -->
+    <section class="faq-workspace">
+
+      <!-- Left Sticky Column -->
+      <aside class="faq-side-col">
+        <div class="faq-side-card fx-spotlight" data-aos="fade-up">
+          <div class="faq-side-media">
+            <img src="./images/faqs-concept.jpg" alt="Metric Conversion Frequently Asked Questions Concept">
+          </div>
+          <div class="faq-side-copy">
+            <h2>Have Questions?</h2>
+            <p>Browse our most common unit conversion questions, formulas, and measurement rules—or filter by topic to jump directly to what you need.</p>
+            <div class="faq-quick-stats">
+              <div class="faq-stat-box">
+                <strong>6+</strong>
+                <span>Unit Converters</span>
+              </div>
+              <div class="faq-stat-box">
+                <strong>160+</strong>
+                <span>Live Currencies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-support-card" data-aos="fade-up" data-aos-delay="100">
+          <h3><i data-lucide="message-circle-question"></i>Still Need Help?</h3>
+          <p>Can't find the unit or conversion formula you are looking for? Reach out to our team or explore all live calculators.</p>
+          <div class="faq-support-actions">
+            <a href="./contact.html" class="mc-primary-btn">
+              <span>Contact Us</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="./calculations.html" class="faq-ghost-link">
+              <i data-lucide="calculator"></i>
+              <span>All Tools</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Accordion Column -->
+      <div class="faq-main-col" data-aos="fade-up" data-aos-delay="60">
+
+        <!-- Search & Filter Controls -->
+        <div class="faq-controls-card">
+          <div class="faq-search-box">
+            <i data-lucide="search" class="faq-search-icon"></i>
+            <input type="search" id="faqSearchInput" placeholder="Search questions, units, or formulas..." aria-label="Search Frequently Asked Questions">
+            <button type="button" class="faq-clear-btn" id="faqClearBtn" aria-label="Clear search">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <div class="faq-filter-bar">
+            <div class="faq-cat-chips" id="faqCategoryChips" role="group" aria-label="Filter FAQs by category">
+              <button type="button" class="faq-cat-chip is-active" data-cat="all">All</button>
+              <button type="button" class="faq-cat-chip" data-cat="math">Math &amp; Notation</button>
+              <button type="button" class="faq-cat-chip" data-cat="units">Units &amp; Mass</button>
+              <button type="button" class="faq-cat-chip" data-cat="weather">Weather &amp; Temp</button>
+              <button type="button" class="faq-cat-chip" data-cat="tools">Tools &amp; App</button>
+            </div>
+
+            <button type="button" class="faq-toggle-all" id="faqToggleAllBtn">
+              <i data-lucide="chevrons-up-down"></i>
+              <span>Expand All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Accordion Items -->
+        <div class="faq-list" id="faqAccordionList">
+
+          <!-- FAQ 1 -->
+          <article class="faq-item is-open" data-category="math">
+            <button type="button" class="faq-q-btn" aria-expanded="true">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">01</span>
+                <span class="faq-q-text">How do I enter numbers in Scientific Notation?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>To express numbers in scientific notation, write them as a decimal number (mantissa) between <strong>1 and 10</strong> multiplied by <strong>10 raised to an exponent</strong>. When typing into digital calculators, you can also use <strong>E-notation</strong> (such as <code>4.5e3</code>).</p>
+                  <span class="faq-formula-chip">4,500 = 4.5 × 10³ &nbsp;|&nbsp; 0.00012 = 1.2 × 10⁻⁴</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ 2 -->
+          <article class="faq-item" data-category="units">
+            <button type="button" class="faq-q-btn" aria-expanded="false">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">02</span>
+                <span class="faq-q-text">What is a knot? What is a nautical mile?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>A <strong>knot</strong> is a unit of <strong>speed</strong> equal to one nautical mile per hour (approx. 1.852 km/h or 1.151 mph), commonly used in maritime and aviation navigation. A <strong>nautical mile</strong> is a unit of <strong>distance</strong> based on one minute of latitude along any meridian, equal to exactly <strong>1,852 meters</strong>.</p>
+                  <span class="faq-formula-chip">1 Nautical Mile = 1,852 m &nbsp;|&nbsp; 1 Knot = 1.852 km/h</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ 3 -->
+          <article class="faq-item" data-category="weather">
+            <button type="button" class="faq-q-btn" aria-expanded="false">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">03</span>
+                <span class="faq-q-text">What about rainfall? How do I convert between inches of rain and millimeters of rain?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>Rainfall measures the depth of liquid precipitation accumulated over a flat surface, typically recorded in inches (US) or millimeters (metric). Because 1 inch equals exactly 25.4 millimeters, converting between them is straightforward:</p>
+                  <span class="faq-formula-chip">mm = inches × 25.4 &nbsp;|&nbsp; inches = mm ÷ 25.4</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ 4 -->
+          <article class="faq-item" data-category="units">
+            <button type="button" class="faq-q-btn" aria-expanded="false">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">04</span>
+                <span class="faq-q-text">What is the difference between the long ton, short ton, and metric ton?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>Although they share similar names, each ton represents a distinct standard of mass:</p>
+                  <p style="margin-top:8px;">
+                    • <strong>Long Ton (UK Imperial Ton):</strong> 2,240 pounds (<strong>1,016.05 kg</strong>)<br>
+                    • <strong>Short Ton (US Ton):</strong> 2,000 pounds (<strong>907.18 kg</strong>)<br>
+                    • <strong>Metric Ton (Tonne):</strong> 2,204.62 pounds (<strong>1,000 kg</strong>)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ 5 -->
+          <article class="faq-item" data-category="weather">
+            <button type="button" class="faq-q-btn" aria-expanded="false">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">05</span>
+                <span class="faq-q-text">At what temperature are Celsius and Fahrenheit the same?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>Celsius and Fahrenheit intersect at exactly <strong>-40°</strong> — meaning <strong>-40°C is equal to -40°F</strong>. You can verify this anytime in our <a href="./temperature.html" style="color:#4f63d6;font-weight:600;text-decoration:underline;">Temperature Converter</a>.</p>
+                  <span class="faq-formula-chip">(-40°C × 9/5) + 32 = -40°F</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ 6 -->
+          <article class="faq-item" data-category="tools">
+            <button type="button" class="faq-q-btn" aria-expanded="false">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">06</span>
+                <span class="faq-q-text">How accurate are the exchange rates in the Currency Converter?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>Our <a href="./currency.html" style="color:#4f63d6;font-weight:600;text-decoration:underline;">Currency Converter</a> fetches live mid-market foreign exchange rates across 160+ world currencies and caches them locally for instant calculations even on slow connections.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FAQ 7 -->
+          <article class="faq-item" data-category="tools">
+            <button type="button" class="faq-q-btn" aria-expanded="false">
+              <span class="faq-q-left">
+                <span class="faq-num-badge">07</span>
+                <span class="faq-q-text">Can I install Metric Conversion as an app on my phone or PC?</span>
+              </span>
+              <span class="faq-chevron-pill" aria-hidden="true"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-a-panel">
+              <div class="faq-a-inner">
+                <div class="faq-a-content">
+                  <p>Yes! Metric Conversion is a Progressive Web App (PWA). Click the <strong>Get App</strong> button in the top navigation bar on Android, iOS, or desktop Chrome/Edge to install it directly on your home screen for fast, offline-ready unit conversions.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="faq-empty-state" id="faqEmptyState">
+          <h3>No matching questions found</h3>
+          <p>Try searching a different unit or keyword, or reset filters to view all FAQs.</p>
+          <button type="button" class="faq-reset-btn" id="faqResetBtn">Show All Questions</button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-watcher"></div>
+
+  <!-- Footer -->
+  <footer class="mainfooter69">
+    <section class="topfooter69">
+      <div class="logobox69" data-aos="fade-up">
+        <h1 class="logotitle">Metric Conversion</h1>
+        <p>
+          "Convert units effortlessly with our accurate metric converter."
+        </p>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="labelfear69">Quick Links</h3>
+        <ul class="menubox6969">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./calculations.html">Calculations</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./about.html">About Us</a></li>
+          <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="labelfear69">Contact</h3>
+        <ul class="menubox6969">
+          <li><a href="#">Karachi, Pakistan</a></li>
+          <li><a href="mailto:ourteam@gmail.com">ourteam@gmail.com</a></li>
+          <li><a href="tel:+023302199842">+92 3302199842</a></li>
+        </ul>
+      </div>
+
+      <div class="labelfear newsletterbox" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="labelfear69">Newsletter</h3>
+        <p class="newslettermessage">
+          Subscribe to our newsletter to get
+          your news, update, and special offers
+        </p>
+        <form class="inputbox69">
+          <input class="emailinput69 redgreen" placeholder="Enter your email" type="email" name="email"
+            pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$" required>
+          <button class="sendbtn69" type="submit" aria-label="Subscribe">
+            <i class="bx bxs-send"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="bottomfooter">
+      <p class="copyrighttxt69">
+        © 2024 Metric Conversion. All Rights Reserved.
+      </p>
+      <div class="socialmedia">
+        <ul class="hell">
+          <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f icon"></i></a></li>
+          <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter icon"></i></a></li>
+          <li><a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in icon"></i></a></li>
+          <li><a href="#" aria-label="Google Plus"><i class="fab fa-google-plus-g icon"></i></a></li>
+        </ul>
+      </div>
+    </section>
+  </footer>
+  <!-- End of Footer -->
+
+  <!-- Icon & Animation Libraries -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- Shared Theme & Motion Controller -->
+  <script src="./javascript/script.js"></script>
+
+  <!-- Interactive FAQ Accordion, Search & Filter Controller -->
+  <script>
+    (() => {
+      'use strict';
+
+      const items = Array.from(document.querySelectorAll('#faqAccordionList .faq-item'));
+      const searchInput = document.getElementById('faqSearchInput');
+      const clearBtn = document.getElementById('faqClearBtn');
+      const catChips = Array.from(document.querySelectorAll('#faqCategoryChips .faq-cat-chip'));
+      const toggleAllBtn = document.getElementById('faqToggleAllBtn');
+      const emptyState = document.getElementById('faqEmptyState');
+      const resetBtn = document.getElementById('faqResetBtn');
+
+      let activeCategory = 'all';
+
+      const setItemOpen = (item, open) => {
+        item.classList.toggle('is-open', open);
+        const btn = item.querySelector('.faq-q-btn');
+        if (btn) btn.setAttribute('aria-expanded', String(open));
+      };
+
+      const updateToggleAllLabel = () => {
+        if (!toggleAllBtn) return;
+        const visibleItems = items.filter((el) => !el.classList.contains('is-hidden'));
+        const allOpen = visibleItems.length > 0 && visibleItems.every((el) => el.classList.contains('is-open'));
+        const label = toggleAllBtn.querySelector('span');
+        if (label) label.textContent = allOpen ? 'Collapse All' : 'Expand All';
+      };
+
+      const filterFaqs = () => {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        if (clearBtn) clearBtn.classList.toggle('is-visible', query.length > 0);
+
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const catMatch = activeCategory === 'all' || item.dataset.category === activeCategory;
+          const textMatch = !query || item.textContent.toLowerCase().includes(query);
+          const show = catMatch && textMatch;
+
+          item.classList.toggle('is-hidden', !show);
+          if (show) {
+            visibleCount++;
+            if (query.length >= 2) setItemOpen(item, true);
+          }
+        });
+
+        if (emptyState) emptyState.classList.toggle('is-visible', visibleCount === 0);
+        updateToggleAllLabel();
+      };
+
+      // Single Accordion Item Click
+      items.forEach((item) => {
+        const btn = item.querySelector('.faq-q-btn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const willOpen = !item.classList.contains('is-open');
+          setItemOpen(item, willOpen);
+          updateToggleAllLabel();
+        });
+      });
+
+      // Live Search Input
+      if (searchInput) {
+        searchInput.addEventListener('input', filterFaqs);
+      }
+
+      // Clear Search Button
+      if (clearBtn && searchInput) {
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = '';
+          filterFaqs();
+          searchInput.focus();
+        });
+      }
+
+      // Category Filter Chips
+      catChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeCategory = chip.dataset.cat || 'all';
+          catChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+          filterFaqs();
+        });
+      });
+
+      // Expand All / Collapse All Button
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const visibleItems = items.filter((el) => !el.classList.contains('is-hidden'));
+          const shouldOpenAll = !visibleItems.every((el) => el.classList.contains('is-open'));
+          visibleItems.forEach((el) => setItemOpen(el, shouldOpenAll));
+          updateToggleAllLabel();
+        });
+      }
+
+      // Reset Empty State Button
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (searchInput) searchInput.value = '';
+          activeCategory = 'all';
+          catChips.forEach((c) => c.classList.toggle('is-active', c.dataset.cat === 'all'));
+          filterFaqs();
+        });
+      }
+
+      updateToggleAllLabel();
+    })();
+  </script>
+</body>
+</html>
